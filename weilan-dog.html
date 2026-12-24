@@ -1,0 +1,2377 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="蔚蓝机器狗元旦三年级30分钟互动科普演示：身体结构、语音与大语言模型动画、陀螺仪平衡与真实物理16狗并行强化学习实验室">
+<title>蔚蓝机器狗的秘密 · 元旦三年级科技小课堂</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231664d6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: hsl(210 25% 98%);
+  --surface: hsl(0 0% 100%);
+  --surface-alt: hsl(214 24% 94%);
+  --border: hsl(214 18% 84%);
+  --text: hsl(220 26% 14%);
+  --muted: hsl(218 12% 42%);
+  --accent: hsl(217 85% 48%);
+  --accent-soft: hsl(217 85% 95%);
+  --accent-contrast: hsl(0 0% 100%);
+  --ok: hsl(148 64% 34%);
+  --ok-soft: hsl(148 60% 93%);
+  --warn: hsl(34 90% 42%);
+  --warn-soft: hsl(38 92% 93%);
+  --bad: hsl(356 72% 48%);
+  --bad-soft: hsl(356 75% 94%);
+  --radius: 10px;
+  --space: 8px;
+  --font: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-theme="dark"] {
+  --bg: hsl(222 24% 9%);
+  --surface: hsl(222 20% 13%);
+  --surface-alt: hsl(222 18% 18%);
+  --border: hsl(222 15% 26%);
+  --text: hsl(216 20% 93%);
+  --muted: hsl(216 12% 66%);
+  --accent: hsl(217 90% 62%);
+  --accent-soft: hsl(217 45% 20%);
+  --accent-contrast: hsl(222 24% 9%);
+  --ok: hsl(148 58% 52%);
+  --ok-soft: hsl(148 35% 18%);
+  --warn: hsl(38 90% 58%);
+  --warn-soft: hsl(38 40% 19%);
+  --bad: hsl(356 80% 64%);
+  --bad-soft: hsl(356 42% 20%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Top progress bar */
+.progress-track { height: 4px; background: var(--surface-alt); width: 100%; flex: 0 0 auto; }
+.progress-fill { height: 100%; background: var(--accent); width: 8.33%; transition: width 180ms ease; }
+
+/* Main slide stage */
+.stage {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px 10px;
+  overflow-y: auto;
+}
+.slide {
+  display: none;
+  width: 100%;
+  max-width: 1120px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 28px;
+}
+.slide.active { display: block; }
+
+/* Typography */
+.kicker {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: clamp(22px, 2.8vw, 32px); line-height: 1.25; margin: 0 0 12px; }
+h3 { font-size: 18px; line-height: 1.3; margin: 0 0 8px; }
+p { margin: 0 0 12px; font-size: 17px; color: var(--muted); }
+.lead { font-size: clamp(17px, 1.8vw, 21px); color: var(--muted); margin-bottom: 20px; }
+strong { color: var(--text); }
+
+/* Layout helpers (8px grid) */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.grid-2-wide { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 20px; align-items: stretch; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Flat panels */
+.panel {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.panel-plain {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.badge.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.badge.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.badge.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.badge.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+/* Buttons & inputs */
+button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+button:hover { border-color: var(--accent); color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button.primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+button.primary:hover { filter: brightness(1.06); color: var(--accent-contrast); }
+button.active-tab {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+button.active-tab:hover {
+  filter: brightness(1.06);
+  color: var(--accent-contrast);
+}
+button.active-tab strong,
+button.active-tab span {
+  color: var(--accent-contrast) !important;
+}
+button.danger {
+  background: var(--bad-soft);
+  color: var(--bad);
+  border-color: var(--bad);
+}
+button.small { font-size: 13px; padding: 5px 10px; }
+label { font-size: 14px; font-weight: 600; color: var(--text); }
+input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-alt); font-weight: 700; color: var(--text); }
+td { color: var(--text); }
+td.muted-cell { color: var(--muted); }
+
+/* Anatomy SVG */
+.viz-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.hotspot { cursor: pointer; }
+.hotspot circle.hit { fill: transparent; }
+.hotspot circle.ring,
+.hotspot circle.dot,
+.hotspot text { opacity: 0; transition: opacity 160ms ease; pointer-events: none; }
+.hotspot:hover circle.ring { opacity: 0.35; fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.hotspot.selected circle.ring { opacity: 1; fill: var(--accent); stroke: var(--surface); stroke-width: 3; }
+.hotspot.selected circle.dot { opacity: 1; fill: var(--accent-contrast); }
+.hotspot.selected text { opacity: 1; font-size: 13px; font-weight: 700; fill: var(--accent); }
+
+/* LLM tokens & probability bars */
+.token-stream {
+  min-height: 68px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 20px;
+  line-height: 1.6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.tok { padding: 2px 8px; border-radius: 6px; background: var(--surface-alt); border: 1px solid var(--border); }
+.tok.new { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.prob-row { display: grid; grid-template-columns: 96px 1fr 48px; gap: 10px; align-items: center; font-size: 15px; }
+.prob-track { height: 14px; background: var(--surface-alt); border-radius: 7px; overflow: hidden; border: 1px solid var(--border); }
+.prob-fill { height: 100%; background: var(--accent); transition: width 220ms ease; }
+.prob-pct { font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: right; }
+
+/* Canvas simulators */
+canvas.sim {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.metric .m-label { font-size: 12px; color: var(--muted); }
+.metric .m-val { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--text); }
+
+/* Foot contact strips */
+.gait-strip { display: grid; grid-template-columns: 78px 1fr; gap: 8px; align-items: center; font-size: 13px; }
+.gait-bar { height: 12px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); position: relative; overflow: hidden; }
+.gait-state { height: 100%; width: 0%; background: var(--ok); transition: width 60ms linear; }
+
+/* Challenge cards */
+.mission-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  background: var(--surface-alt);
+  text-align: left;
+  width: 100%;
+}
+.mission-card.done { background: var(--ok-soft); border-color: var(--ok); }
+.mission-card .m-title { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.mission-card .m-sub { font-size: 14px; color: var(--muted); font-weight: 400; }
+
+/* Bottom control bar */
+.bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.bar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.count { font-family: var(--mono); font-size: 14px; color: var(--muted); min-width: 64px; text-align: center; }
+.timer-pill {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+/* Jump menu dialog */
+.toc-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 64px;
+  width: min(360px, calc(100vw - 32px));
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: none;
+  z-index: 40;
+}
+.toc-panel.open { display: block; }
+.toc-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  background: transparent;
+}
+.toc-item:hover { background: var(--surface-alt); border-color: var(--border); }
+.toc-item.current { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+/* Responsive */
+@media (max-width: 820px) {
+  .stage { padding: 12px; }
+  .slide { padding: 18px 16px; }
+  .grid-2, .grid-2-wide, .grid-3, .grid-4, .pipe-grid { grid-template-columns: 1fr; }
+  .telemetry { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media print {
+  .bar, .progress-track, .toc-panel { display: none !important; }
+  body { background: #fff; color: #000; display: block; }
+  .stage { display: block; padding: 0; }
+  .slide { display: block !important; border: none; page-break-after: always; max-width: none; padding: 16px 0; }
+}
+</style>
+</head>
+<body>
+<div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+<main class="stage" id="stage">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide active" data-title="1. 元旦开场：认识蔚蓝机器狗" data-min="2">
+    <div class="grid-2-wide">
+      <div class="stack">
+        <div>
+          <span class="kicker">2027 元旦科技小课堂 · 三年级互动演示</span>
+          <h1>蔚蓝机器狗的秘密</h1>
+          <p class="lead">没有骨头、没有肌肉，它怎么看路、听懂话、还能稳稳走路甚至做特技？今天我们一边看<strong>真狗演示</strong>，一边揭开它身体和大脑里的秘密！</p>
+        </div>
+        <div class="panel">
+          <h3>今天要一起解开的 3 个大问号</h3>
+          <div class="stack" style="gap:8px; margin-top:8px;">
+            <div><strong>问号 1：</strong>它的“眼睛、耳朵、肌肉和大脑”分别藏在哪里？</div>
+            <div><strong>问号 2：</strong>它怎么听懂我们说话，为什么什么问题都能回答？</div>
+            <div><strong>问号 3：</strong>四条腿站稳、小跑和翻跟头到底难在哪里？</div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="badge accent">时长：30 分钟</span>
+          <span class="badge ok">含现场互动仿真</span>
+        </div>
+      </div>
+
+      <div class="viz-box" style="padding:20px;">
+        <svg viewBox="0 0 380 280" width="100%" role="img" aria-label="蔚蓝机器狗欢迎插图">
+          <!-- Floor -->
+          <line x1="24" y1="242" x2="356" y2="242" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
+          <!-- Back legs -->
+          <path d="M120 156 L98 198 L112 238" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M242 156 L222 198 L236 238" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Body -->
+          <rect x="96" y="108" width="176" height="58" rx="22" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
+          <rect x="132" y="122" width="94" height="24" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="179" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">WEILAN AI</text>
+          <!-- Head -->
+          <rect x="248" y="76" width="84" height="60" rx="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
+          <!-- Visor screen -->
+          <rect x="278" y="88" width="44" height="32" rx="10" fill="var(--text)"/>
+          <!-- Happy eyes -->
+          <path d="M289 104 Q295 96 301 104" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M306 104 Q312 96 318 104" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Ears -->
+          <path d="M266 76 L256 54 L278 68" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Tail -->
+          <path d="M96 124 Q74 108 78 88" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+          <!-- Front legs -->
+          <path d="M134 158 L116 200 L132 238" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M258 158 L278 198 L266 238" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Joints -->
+          <circle cx="134" cy="158" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="116" cy="200" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="258" cy="158" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="278" cy="198" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <!-- Greeting bubble -->
+          <rect x="206" y="18" width="154" height="36" rx="12" fill="var(--accent)" />
+          <text x="283" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-contrast)">大家好！元旦快乐！</text>
+        </svg>
+        <div class="row" style="margin-top:8px;">
+          <button class="primary" id="startDeckBtn">开始探险 →</button>
+          <button id="coverTimerBtn">启动 30 分钟计时</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: 30-MIN AGENDA -->
+  <section class="slide" data-title="2. 30 分钟探险地图" data-min="2">
+    <span class="kicker">课程路线图 · 共 30 分钟</span>
+    <h2>今天的 4 站科学探险</h2>
+    <div class="grid-4" style="margin-top:14px;">
+      <button class="mission-card" data-jump="2">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <span class="badge accent">第一站</span>
+          <span class="badge">第 3 页</span>
+        </div>
+        <div class="m-title">认识身体结构</div>
+        <div class="m-sub">眼睛、耳朵、大脑、平衡仪、12 个关节小马达。</div>
+      </button>
+
+      <button class="mission-card" data-jump="3">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <span class="badge accent">第二站</span>
+          <span class="badge">第 4–6 页</span>
+        </div>
+        <div class="m-title">听懂话 &amp; AI 大脑</div>
+        <div class="m-sub">声音怎么变文字？大语言模型怎么猜词回答？</div>
+      </button>
+
+      <button class="mission-card" data-jump="6">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <span class="badge accent">第三站</span>
+          <span class="badge">第 7–9 页</span>
+        </div>
+        <div class="m-title">平衡 &amp; 现场驯狗</div>
+        <div class="m-sub">推它为什么不倒？现场训练 16 只虚拟狗学动作！</div>
+      </button>
+
+      <button class="mission-card" data-jump="9">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <span class="badge ok">第四站</span>
+          <span class="badge">第 10 页</span>
+        </div>
+        <div class="m-title">未来的机器狗</div>
+        <div class="m-sub">它们还能帮人类去救援、导盲、探险！</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: INTERACTIVE ANATOMY -->
+  <section class="slide" data-title="3. 身体结构：互动解剖图" data-min="4">
+    <span class="kicker">第一站 · 身体结构</span>
+    <h2>点一个部位，在机器狗身上找一找！</h2>
+    <div class="grid-2-wide">
+      <div class="viz-box">
+        <svg viewBox="0 0 460 300" width="100%" id="anatomySvg" role="img" aria-label="机器狗身体结构交互示意图">
+          <!-- Floor -->
+          <line x1="30" y1="264" x2="430" y2="264" stroke="var(--border)" stroke-width="2.5"/>
+          <!-- Back legs -->
+          <path d="M136 168 L112 214 L126 260" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+          <path d="M294 168 L274 214 L288 260" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+          <!-- Main Chassis -->
+          <rect x="108" y="106" width="214" height="70" rx="24" fill="var(--surface)" stroke="var(--text)" stroke-width="3"/>
+          <!-- Internal Brain block -->
+          <rect x="182" y="118" width="66" height="24" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="215" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">AI 大脑</text>
+          <!-- Battery block -->
+          <rect x="128" y="146" width="96" height="22" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.8"/>
+          <text x="176" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">锂电池</text>
+          <!-- IMU block -->
+          <rect x="256" y="122" width="44" height="28" rx="6" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/>
+          <text x="278" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warn)">IMU</text>
+          <!-- Head -->
+          <rect x="308" y="68" width="96" height="66" rx="18" fill="var(--surface)" stroke="var(--text)" stroke-width="3"/>
+          <rect x="356" y="82" width="40" height="36" rx="8" fill="var(--text)"/>
+          <circle cx="376" cy="100" r="9" fill="var(--accent)"/>
+          <circle cx="376" cy="100" r="4" fill="var(--accent-contrast)"/>
+          <!-- Mic array dots on head top -->
+          <circle cx="328" cy="72" r="3.5" fill="var(--accent)"/>
+          <circle cx="342" cy="72" r="3.5" fill="var(--accent)"/>
+          <circle cx="356" cy="72" r="3.5" fill="var(--accent)"/>
+          <!-- Front legs -->
+          <path d="M150 172 L126 218 L142 260" fill="none" stroke="var(--text)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M306 172 L334 214 L318 260" fill="none" stroke="var(--text)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Joint circles -->
+          <circle cx="150" cy="172" r="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="126" cy="218" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="306" cy="172" r="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="334" cy="214" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+
+          <!-- Single-reveal Hotspots (only active dot + label is visible!) -->
+          <g class="hotspot selected" data-part="eyes" tabindex="0" role="button" aria-label="视觉眼睛">
+            <circle class="hit" cx="376" cy="100" r="26"/>
+            <circle class="ring" cx="376" cy="100" r="15"/>
+            <circle class="dot" cx="376" cy="100" r="5"/>
+            <text x="414" y="104" text-anchor="start">眼睛</text>
+          </g>
+          <g class="hotspot" data-part="ears" tabindex="0" role="button" aria-label="麦克风耳朵">
+            <circle class="hit" cx="342" cy="68" r="26"/>
+            <circle class="ring" cx="342" cy="68" r="15"/>
+            <circle class="dot" cx="342" cy="68" r="5"/>
+            <text x="342" y="42" text-anchor="middle">耳朵（麦克风）</text>
+          </g>
+          <g class="hotspot" data-part="brain" tabindex="0" role="button" aria-label="AI大脑">
+            <circle class="hit" cx="215" cy="130" r="26"/>
+            <circle class="ring" cx="215" cy="130" r="15"/>
+            <circle class="dot" cx="215" cy="130" r="5"/>
+            <text x="215" y="96" text-anchor="middle">AI 大脑</text>
+          </g>
+          <g class="hotspot" data-part="imu" tabindex="0" role="button" aria-label="陀螺仪平衡器">
+            <circle class="hit" cx="278" cy="136" r="26"/>
+            <circle class="ring" cx="278" cy="136" r="15"/>
+            <circle class="dot" cx="278" cy="136" r="5"/>
+            <text x="278" y="96" text-anchor="middle">陀螺仪平衡器</text>
+          </g>
+          <g class="hotspot" data-part="joints" tabindex="0" role="button" aria-label="12个关节电机">
+            <circle class="hit" cx="334" cy="214" r="26"/>
+            <circle class="ring" cx="334" cy="214" r="15"/>
+            <circle class="dot" cx="334" cy="214" r="5"/>
+            <text x="360" y="219" text-anchor="start">12 个关节电机</text>
+          </g>
+          <g class="hotspot" data-part="battery" tabindex="0" role="button" aria-label="锂电池">
+            <circle class="hit" cx="176" cy="157" r="26"/>
+            <circle class="ring" cx="176" cy="157" r="15"/>
+            <circle class="dot" cx="176" cy="157" r="5"/>
+            <text x="176" y="198" text-anchor="middle">锂电池</text>
+          </g>
+        </svg>
+        <div class="row" style="margin-top:8px;" id="partButtons">
+          <button class="small active-tab" data-part="eyes">1 眼睛</button>
+          <button class="small" data-part="ears">2 耳朵</button>
+          <button class="small" data-part="brain">3 大脑</button>
+          <button class="small" data-part="imu">4 平衡仪</button>
+          <button class="small" data-part="joints">5 关节电机</button>
+          <button class="small" data-part="battery">6 电池</button>
+        </div>
+      </div>
+
+      <div class="panel stack" id="partDetail">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: SPEECH PROCESSING ANIMATION -->
+  <section class="slide" data-title="4. 动态演示：它怎么听懂我们说话？" data-min="3">
+    <span class="kicker">第二站 · 语音处理动态演示</span>
+    <h2>一句话传进耳朵后，发生了什么？</h2>
+
+    <div class="row" style="margin:8px 0 14px;" id="voicePresets">
+      <button class="active-tab" data-idx="0">“你好，祝大家元旦快乐！”（右边）</button>
+      <button data-idx="1">“为什么天空是蓝色的？”（正前方）</button>
+      <button data-idx="2">“坐下，握个手！”（左边）</button>
+      <button class="primary" id="playVoiceBtn">🔊 播放声音</button>
+      <button id="micVoiceBtn">🎤 对着说话</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="viz-box" style="padding:14px;">
+        <canvas id="waveCanvas" class="sim" width="480" height="220" aria-label="真实音节声波与声源定位动画"></canvas>
+        <div class="row" style="margin-top:10px; width:100%; justify-content:space-between;">
+          <span class="badge accent" id="voiceDirBadge">声源方向：右侧 +42°</span>
+          <span class="badge" id="voiceStageBadge">准备就绪</span>
+        </div>
+      </div>
+
+      <div class="panel stack" style="justify-content:space-between; padding:18px;">
+        <div>
+          <div class="m-label" style="font-size:13px; color:var(--muted);">① 声音 → 转成文字（ASR）</div>
+          <div id="voiceTextOut" style="font-size:21px; font-weight:700; margin-top:6px; min-height:34px;">“你好，祝大家元旦快乐！”</div>
+        </div>
+        <div>
+          <div class="m-label" style="font-size:13px; color:var(--muted);">② 大脑分诊（判断去哪里）</div>
+          <div id="voiceRouteOut" class="badge accent" style="margin-top:8px; font-size:15px;">交给：AI 聊天大脑 + 拜年动作</div>
+        </div>
+        <div>
+          <div class="m-label" style="font-size:13px; color:var(--muted);">③ 机器狗回应（声音 / 动作）</div>
+          <div id="voiceReplyOut" style="font-size:17px; color:var(--text); margin-top:6px;">“元旦快乐呀！祝同学们新的一年天天开心！”</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: LLM NEXT-WORD PLAYGROUND -->
+  <section class="slide" data-title="5. 动态演示：AI 大脑怎么“猜”出答案？" data-min="3">
+    <span class="kicker">第二站 · 大语言模型（LLM）</span>
+    <h2>为什么它什么都会答？秘密是“超级词语接龙”！</h2>
+
+    <div class="panel stack" style="gap:14px; margin-top:8px;">
+      <div class="row" style="justify-content:space-between;">
+        <div class="row" id="llmPrompts">
+          <button class="active-tab" data-p="sky">为什么天空是蓝色的？</button>
+          <button data-p="dino">恐龙为什么会灭绝？</button>
+          <button data-p="newyear">写一句元旦祝福</button>
+        </div>
+        <button class="small" id="tempToggleBtn">模式：认真小老师</button>
+      </div>
+
+      <div class="token-stream" id="llmStream" aria-live="polite" style="font-size:22px; min-height:74px;"></div>
+
+      <div class="panel-plain stack" style="gap:10px;">
+        <div style="font-size:15px; font-weight:700;" id="llmProbTitle">大脑正在猜下一个最合理的词：</div>
+        <div id="llmProbs" class="stack" style="gap:10px;"></div>
+      </div>
+
+      <div class="row" style="justify-content:space-between;">
+        <div class="row">
+          <button class="primary" id="llmStepBtn">猜下一个词 →</button>
+          <button id="llmAutoBtn">▶ 自动接龙</button>
+          <button id="llmResetBtn">重置</button>
+        </div>
+        <span style="font-size:14px; color:var(--muted);">读过海量书 → 每次选出最合理的下一个词！（偶尔也会猜错编故事哦）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: LIVE Q&A WITH DOG -->
+  <section class="slide" data-title="6. 现场考考机器狗！" data-min="3">
+    <span class="kicker">第二站 · 现场互动时间</span>
+    <h2>现在请 2 位同学，自由向机器狗提问！</h2>
+    <p class="lead">科普知识、脑筋急转弯、数学题、编小故事——什么都可以考它！</p>
+
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="panel" style="padding:28px; text-align:center;">
+        <span class="badge accent" style="font-size:14px;">第 1 位小考官</span>
+        <h3 style="font-size:26px; margin:14px 0 8px;">自由提问</h3>
+        <p style="margin:0; font-size:16px;">大声说出你想问机器狗的任何问题！</p>
+      </div>
+      <div class="panel" style="padding:28px; text-align:center;">
+        <span class="badge ok" style="font-size:14px;">第 2 位小考官</span>
+        <h3 style="font-size:26px; margin:14px 0 8px;">自由提问</h3>
+        <p style="margin:0; font-size:16px;">看看它能不能接住你的奇思妙想！</p>
+      </div>
+    </div>
+
+    <div class="panel-plain" style="margin-top:20px; padding:16px;">
+      <div class="row" style="justify-content:space-around; text-align:center; font-size:16px;">
+        <div><strong>① 听见声波</strong></div>
+        <div style="color:var(--accent); font-weight:700;">→</div>
+        <div><strong>② 词语接龙想答案</strong></div>
+        <div style="color:var(--accent); font-weight:700;">→</div>
+        <div><strong>③ 开口说出来</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: BALANCE & CENTER OF MASS SIM -->
+  <section class="slide" data-title="7. 物理仿真：推它一下为什么不倒？" data-min="3">
+    <span class="kicker">第三站 · 站立与平衡仿真</span>
+    <h2>推它一下为什么不倒？秘密是“救回重心”！</h2>
+
+    <div class="grid-2-wide">
+      <div class="viz-box">
+        <canvas id="balCanvas" class="sim" width="540" height="290" aria-label="机器狗重心与陀螺仪平衡仿真"></canvas>
+        <div class="telemetry" style="width:100%;">
+          <div class="metric">
+            <div class="m-label">身体倾斜角</div>
+            <div class="m-val" id="balAngle">0.0°</div>
+          </div>
+          <div class="metric">
+            <div class="m-label">陀螺仪检查速度</div>
+            <div class="m-val" id="balHz">500 次/秒</div>
+          </div>
+          <div class="metric">
+            <div class="m-label">当前状态</div>
+            <div class="m-val" id="balStatus" style="color:var(--ok);">稳稳站立</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <h3>动手推一推</h3>
+        <div class="row">
+          <button class="primary" id="pushRightBtn">👉 向右推一下</button>
+          <button class="primary" id="pushLeftBtn">👈 向左推一下</button>
+        </div>
+        <div class="row">
+          <button id="toggleImuBtn" class="active-tab">自动平衡：已开启</button>
+          <button id="resetBalBtn">扶它站好</button>
+        </div>
+        <div class="stack" style="gap:4px;">
+          <label for="slopeSlider">地面坡度：<span id="slopeVal">0°（平地）</span></label>
+          <input type="range" id="slopeSlider" min="-16" max="16" value="0">
+        </div>
+        <div class="panel-plain" style="font-size:15px;">
+          <strong style="color:var(--bad);">红点（重心）</strong>落在<strong style="color:var(--ok);">绿色区域</strong>里就不会倒。<br>
+          陀螺仪 0.002 秒发现歪了，立刻指挥四条腿把重心拉回来！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: HOW WE TRAIN ROBOTS (MICRODUCK & SIM2REAL) -->
+  <section class="slide" data-title="8. 科学家怎么教机器人学动作？" data-min="2">
+    <span class="kicker">第三站 · 强化学习（Sim2Real）</span>
+    <h2>动作不是写死的，是它在电脑里“自己练出来的”！</h2>
+
+    <div class="grid-3" style="margin-top:16px;">
+      <div class="panel stack" style="gap:10px; padding:20px;">
+        <span class="badge accent">第 1 步 · 给分规则</span>
+        <h3 style="margin:0; font-size:21px;">发“电子小零食”</h3>
+        <p style="font-size:16px; margin:0;">走得远、抬起爪子就<strong>加分</strong>，摔倒就<strong>扣分</strong>。</p>
+      </div>
+      <div class="panel stack" style="gap:10px; padding:20px;">
+        <span class="badge ok">第 2 步 · 电脑里试错</span>
+        <h3 style="margin:0; font-size:21px;">几千只一起进化</h3>
+        <p style="font-size:16px; margin:0;">一次放出一大群虚拟机器狗狂摔猛练，挑<strong>学霸</strong>当老师！</p>
+      </div>
+      <div class="panel stack" style="gap:10px; padding:20px;">
+        <span class="badge warn">第 3 步 · 装进真狗</span>
+        <h3 style="margin:0; font-size:21px;">真狗秒会新特技</h3>
+        <p style="font-size:16px; margin:0;">把练好的大脑传给真机器狗，直接上场表演！</p>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:20px; justify-content:space-between;">
+      <span style="font-size:15px; color:var(--muted);">开源参考：MicroDuck 一次在电脑里训练 4,096 只虚拟小鸭子</span>
+      <div class="row">
+        <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button" class="small">↗ MicroDuck 3D 仿真</button></a>
+        <a href="https://github.com/pollen-robotics/microduck_rl" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button" class="small">↗ MicroDuck GitHub</button></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: REAL LIVE 16-DOG PHYSICS + RL EVOLUTION LAB -->
+  <section class="slide" data-title="9. 现场 AI 驯狗实验室" data-min="6">
+    <span class="kicker">第三站 · 16 只机器狗真实物理实时训练</span>
+    <h2>现场训练机器狗：看它摔倒几百次学会新动作！</h2>
+
+    <div class="grid-2-wide">
+      <div class="viz-box" style="padding:10px; gap:8px;">
+        <canvas id="rlCanvas" class="sim" width="560" height="252" aria-label="16只机器狗真实物理并行进化训练场"></canvas>
+        <div style="width:100%; display:grid; grid-template-columns: 1.2fr 1fr; gap:8px; align-items:stretch;">
+          <canvas id="rlChart" class="sim" width="290" height="74" aria-label="每一代训练得分进化曲线"></canvas>
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:6px;">
+            <div class="metric" style="padding:6px 6px;">
+              <div class="m-label" id="rlGenLbl" style="white-space:nowrap;">训练代数</div>
+              <div class="m-val" id="rlGenVal" style="font-size:15px; white-space:nowrap;">1 代</div>
+            </div>
+            <div class="metric" style="padding:6px 6px;">
+              <div class="m-label" style="white-space:nowrap;">累计摔倒</div>
+              <div class="m-val" id="rlFallsVal" style="font-size:15px; color:var(--bad); white-space:nowrap;">0 次</div>
+            </div>
+            <div class="metric" style="padding:6px 6px;">
+              <div class="m-label" style="white-space:nowrap;">学霸最高分</div>
+              <div class="m-val" id="rlBestVal" style="font-size:15px; color:var(--accent); white-space:nowrap;">--</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel stack" style="gap:9px; padding:12px 14px;">
+        <div class="row" id="rlTasks" style="gap:6px;">
+          <button class="small active-tab" data-task="walk">① 向前稳稳走</button>
+          <button class="small" data-task="bow">② 抬前爪作揖</button>
+          <button class="small" data-task="jump">③ 原地起跳</button>
+        </div>
+
+        <div class="row" style="gap:6px;">
+          <button class="primary small" id="rlPlayBtn">⏸ 暂停</button>
+          <button class="small" id="rlFast20Btn">⏩ +20 代</button>
+          <button class="small" id="rlFast100Btn">⚡ +100 代</button>
+          <button class="small" id="rlSoloBtn">🔍 近看学霸</button>
+          <button class="small" id="rlResetBtn">🔄 重置</button>
+        </div>
+
+        <div class="panel-plain stack" style="gap:6px; padding:10px 12px;">
+          <div class="row" style="justify-content:space-between;">
+            <strong style="font-size:13px;">打分规则（Reward）</strong>
+            <button class="small danger" id="rlHackBtn">😈 关掉防摔（奖励漏洞）</button>
+          </div>
+          <label for="rwGoal" style="font-size:12px;">完成动作加分：<span id="rwGoalVal">100%</span></label>
+          <input type="range" id="rwGoal" min="0" max="150" step="10" value="100">
+          <label for="rwStable" style="font-size:12px;">不摔倒加分：<span id="rwStableVal">100%</span></label>
+          <input type="range" id="rwStable" min="0" max="150" step="10" value="100">
+          <label for="rwEnergy" style="font-size:12px;">省电温柔：<span id="rwEnergyVal">40%</span></label>
+          <input type="range" id="rwEnergy" min="0" max="100" step="10" value="40">
+        </div>
+
+        <div class="row" style="justify-content:space-between;">
+          <span id="rlInsight" style="font-size:13px; color:var(--muted); flex:1;">第 1 代：16 只机器狗正在随机乱试…</span>
+          <button class="small primary" id="rlDeployBtn" style="white-space:nowrap;">🤖 装进真狗！</button>
+        </div>
+        <div id="rlSim2RealBanner" class="panel-plain" style="display:none; padding:8px 10px; background:var(--ok-soft); border-color:var(--ok); font-size:13px;">
+          <strong style="color:var(--ok);">Sim2Real 完成！</strong> <span id="rlDeployText"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: FUTURE APPLICATIONS & CLOSING -->
+  <section class="slide" data-title="10. 未来猜想 & 元旦快乐！" data-min="3">
+    <span class="kicker">第四站 · 科学向善</span>
+    <h2>除了陪我们玩，机器狗还能帮哪些大忙？</h2>
+
+    <div class="grid-4" style="margin-top:16px;">
+      <div class="panel">
+        <span class="badge bad">危险救援</span>
+        <h3 style="margin-top:10px;">地震火场侦察</h3>
+        <p style="font-size:15px; margin:0;">替消防员钻废墟找人。</p>
+      </div>
+      <div class="panel">
+        <span class="badge ok">温暖陪伴</span>
+        <h3 style="margin-top:10px;">电子导盲犬</h3>
+        <p style="font-size:15px; margin:0;">认路看红绿灯，带视障朋友出行。</p>
+      </div>
+      <div class="panel">
+        <span class="badge accent">极限探险</span>
+        <h3 style="margin-top:10px;">南极与火星</h3>
+        <p style="font-size:15px; margin:0;">翻越岩石坡，替科学家探路。</p>
+      </div>
+      <div class="panel">
+        <span class="badge warn">巡检能手</span>
+        <h3 style="margin-top:10px;">电站与隧道</h3>
+        <p style="font-size:15px; margin:0;">每天走几万步检查线路安全。</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px; text-align:center; padding:18px;">
+      <strong style="font-size:20px; color:var(--accent);">祝三年级的同学们元旦快乐！</strong>
+      <div style="font-size:15px; color:var(--muted); margin-top:6px;">如果你是小小发明家，你想教机器狗学会什么新本领？</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Table of Contents Drawer -->
+<aside class="toc-panel" id="tocPanel" aria-label="幻灯片目录">
+  <div style="font-weight:700; font-size:14px; margin-bottom:8px; padding:0 4px;">跳转至任意页面（共 10 页 · 30 分钟）</div>
+  <div id="tocList"></div>
+</aside>
+
+<!-- Bottom Presenter & Navigation Bar -->
+<footer class="bar">
+  <div class="bar-group">
+    <button id="themeBtn" class="small" aria-label="切换浅色或深色主题">切换主题</button>
+    <button id="fsBtn" class="small" aria-label="全屏演示">全屏</button>
+    <button id="tocBtn" class="small" aria-label="打开目录">目录</button>
+  </div>
+
+  <div class="bar-group">
+    <span class="timer-pill" id="timerDisplay" title="30分钟倒计时">30:00</span>
+    <button id="timerToggleBtn" class="small">开始计时</button>
+    <button id="timerResetBtn" class="small">重置</button>
+  </div>
+
+  <div class="bar-group">
+    <button id="prevBtn" aria-label="上一页">← 上一页</button>
+    <span class="count" id="slideCount">1 / 10</span>
+    <button id="nextBtn" class="primary" aria-label="下一页">下一页 →</button>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const esc = s => String(s).replace(/[&<>"']/g,
+    c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ========== 1. DECK NAVIGATION & CONTROLS ========== */
+  const slides = [...document.querySelectorAll('.slide')];
+  const progressFill = document.getElementById('progressFill');
+  const slideCount = document.getElementById('slideCount');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const tocPanel = document.getElementById('tocPanel');
+  const tocList = document.getElementById('tocList');
+  const tocBtn = document.getElementById('tocBtn');
+  const fsBtn = document.getElementById('fsBtn');
+  const themeBtn = document.getElementById('themeBtn');
+  const startDeckBtn = document.getElementById('startDeckBtn');
+
+  let cur = 0;
+
+  // Build TOC
+  slides.forEach((s, idx) => {
+    const b = document.createElement('button');
+    b.className = 'toc-item';
+    b.textContent = `${s.dataset.title}（约${s.dataset.min}分钟）`;
+    b.addEventListener('click', () => { showSlide(idx); tocPanel.classList.remove('open'); });
+    tocList.appendChild(b);
+  });
+
+  function showSlide(n) {
+    cur = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+    progressFill.style.width = `${((cur + 1) / slides.length) * 100}%`;
+    slideCount.textContent = `${cur + 1} / ${slides.length}`;
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === slides.length - 1;
+    [...tocList.children].forEach((el, k) => el.classList.toggle('current', k === cur));
+    location.hash = `slide-${cur + 1}`;
+    syncActiveSims();
+  }
+
+  prevBtn.addEventListener('click', () => showSlide(cur - 1));
+  nextBtn.addEventListener('click', () => showSlide(cur + 1));
+  startDeckBtn.addEventListener('click', () => showSlide(1));
+  tocBtn.addEventListener('click', () => tocPanel.classList.toggle('open'));
+
+  document.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => showSlide(Number(btn.dataset.jump)));
+  });
+
+  document.addEventListener('keydown', e => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      if (e.key === ' ' && document.activeElement.tagName === 'BUTTON') return;
+      e.preventDefault(); showSlide(cur + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); showSlide(cur - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      toggleFullscreen();
+    } else if (e.key === 'Escape') {
+      tocPanel.classList.remove('open');
+    }
+  });
+
+  // Theme toggle (persisted)
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('weilan-deck-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('weilan-deck-theme', next);
+  });
+
+  // Fullscreen toggle
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+  fsBtn.addEventListener('click', toggleFullscreen);
+
+  /* ========== 2. 30-MIN PRESENTER TIMER ========== */
+  const timerDisplay = document.getElementById('timerDisplay');
+  const timerToggleBtn = document.getElementById('timerToggleBtn');
+  const timerResetBtn = document.getElementById('timerResetBtn');
+  const coverTimerBtn = document.getElementById('coverTimerBtn');
+  let remainSec = 30 * 60;
+  let timerId = null;
+
+  function renderTimer() {
+    const m = Math.floor(Math.abs(remainSec) / 60);
+    const s = Math.abs(remainSec) % 60;
+    const sign = remainSec < 0 ? '+' : '';
+    timerDisplay.textContent = `${sign}${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    timerDisplay.style.color = remainSec <= 300 && remainSec > 0 ? 'var(--warn)' : remainSec <= 0 ? 'var(--bad)' : 'var(--text)';
+  }
+  function toggleTimer() {
+    if (timerId) {
+      clearInterval(timerId); timerId = null;
+      timerToggleBtn.textContent = '继续计时';
+    } else {
+      timerId = setInterval(() => { remainSec--; renderTimer(); }, 1000);
+      timerToggleBtn.textContent = '暂停';
+    }
+  }
+  timerToggleBtn.addEventListener('click', toggleTimer);
+  coverTimerBtn.addEventListener('click', () => { if (!timerId) toggleTimer(); showSlide(1); });
+  timerResetBtn.addEventListener('click', () => {
+    clearInterval(timerId); timerId = null;
+    remainSec = 30 * 60; renderTimer();
+    timerToggleBtn.textContent = '开始计时';
+  });
+
+  /* ========== 3. SLIDE 3: INTERACTIVE ANATOMY ========== */
+  const PARTS = {
+    eyes: {
+      tag: '感知系统 · 眼睛',
+      title: '1. 高清摄像头 + 3D 测距镜头',
+      human: '人类的两只眼睛 + 一把隐形尺子',
+      what: '它不仅能看清你的笑脸和手势，还能发出人眼看不见的光，一秒测出前面桌子和墙壁离它有几厘米，走路不会撞墙！',
+      look: '看看真狗脸上的“大墨镜”里面，是不是藏着圆圆的小镜头？'
+    },
+    ears: {
+      tag: '听觉系统 · 耳朵',
+      title: '2. 环形多麦克风阵列',
+      human: '一圈超级灵敏的小耳朵',
+      what: '声音从右边传来时，右边的麦克风会比左边早 0.0003 秒听到！靠这个 tiny 的时间差，它立刻知道是谁在叫它，还能过滤掉教室的吵闹声。',
+      look: '找一找真狗头顶或颈部周围那几个针眼大小的小圆孔，那就是它的耳朵。'
+    },
+    brain: {
+      tag: '算力核心 · 大脑',
+      title: '3. AI 芯片与大语言模型',
+      human: '负责思考、记忆和下命令的大脑',
+      what: '藏在身体里面的微型超级电脑，每秒可以算几百亿次！一边听懂你的问题、用大语言模型想答案，一边同时给四条腿发指令。',
+      look: '机身摸起来温温热热的地方，就是大脑芯片正在飞速运转（就像你做难题时小脑袋发热一样）。'
+    },
+    imu: {
+      tag: '平衡器官 · 内耳',
+      title: '4. IMU 陀螺仪（惯性测量单元）',
+      human: '藏在我们耳朵深处的“平衡球”',
+      what: '每秒钟向大脑汇报 500 次：“现在身体向左歪了 3 度！快把左腿撑住！”没有它，机器狗站一秒就会摔倒。',
+      look: '它藏在机器狗身体正中央最稳的地方，和智能手机自动横竖屏用的是同一种小芯片！'
+    },
+    joints: {
+      tag: '执行系统 · 肌肉',
+      title: '5. 12 个金属关节电机',
+      human: '骨头 + 伸缩自如的肌肉',
+      what: '每条腿有 3 个小马达：管左右跨步的“屁股关节”、管前后迈步的“大腿关节”、管弯曲弹跳的“膝盖关节”。4 条腿加起来一共 12 个！',
+      look: '数一数真狗一条前腿上的 3 个圆鼓鼓的关节，金属外壳里装的就是强力马达。'
+    },
+    battery: {
+      tag: '能源系统 · 心脏',
+      title: '6. 大容量锂电池',
+      human: '吃饭补充的能量 + 心脏',
+      what: '给大脑和 12 个小马达供电。跑累了电量低时，它甚至能自己慢慢走回充电底座去“吃饭”！',
+      look: '电池通常安在肚子底下最贴近地面的位置——这样重心低，走路更不容易翻倒！'
+    }
+  };
+  const partDetail = document.getElementById('partDetail');
+  const hotspots = [...document.querySelectorAll('.hotspot')];
+  const partBtns = [...document.querySelectorAll('#partButtons button')];
+
+  function selectPart(key) {
+    const p = PARTS[key];
+    if (!p) return;
+    hotspots.forEach(h => h.classList.toggle('selected', h.dataset.part === key));
+    partBtns.forEach(b => b.classList.toggle('active-tab', b.dataset.part === key));
+    partDetail.innerHTML = `
+      <div><span class="badge accent">${esc(p.tag)}</span></div>
+      <h3 style="font-size:22px; margin:0;">${esc(p.title)}</h3>
+      <div class="panel-plain" style="padding:12px;">
+        <div style="font-size:13px; color:var(--muted);">相当于人类身上的：</div>
+        <div style="font-size:16px; font-weight:700; margin-top:2px;">${esc(p.human)}</div>
+      </div>
+      <p style="color:var(--text); font-size:16px; margin:0;">${esc(p.what)}</p>
+      <div class="panel-plain" style="padding:12px; background:var(--ok-soft); border-color:transparent;">
+        <strong style="color:var(--ok);">看真狗找一找：</strong>
+        <span style="font-size:15px;">${esc(p.look)}</span>
+      </div>`;
+  }
+  hotspots.forEach(h => {
+    h.addEventListener('click', () => selectPart(h.dataset.part));
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPart(h.dataset.part); } });
+  });
+  partBtns.forEach(b => b.addEventListener('click', () => selectPart(b.dataset.part)));
+  selectPart('eyes');
+
+  /* ========== 4. SLIDE 4: SPEECH PROCESSING ANIMATION ========== */
+  const VOICE_CASES = [
+    {
+      text: '“你好，祝大家元旦快乐！”',
+      dir: '右侧 +42°',
+      angle: 42,
+      route: '交给：AI 聊天大脑 + 拜年动作',
+      reply: '“元旦快乐呀！祝同学们新的一年天天开心、越来越聪明！”',
+      // [centerPos(0..1), width, amplitude, pitchFreq, syllableLabel]
+      bursts: [
+        [0.09, 0.042, 0.65, 1.0, '你'],
+        [0.17, 0.048, 0.85, 0.85, '好'],
+        [0.34, 0.040, 0.58, 1.15, '祝'],
+        [0.43, 0.044, 0.72, 1.05, '大'],
+        [0.52, 0.042, 0.68, 1.25, '家'],
+        [0.64, 0.046, 0.88, 1.35, '元'],
+        [0.73, 0.048, 0.96, 1.45, '旦'],
+        [0.83, 0.048, 1.00, 1.55, '快'],
+        [0.92, 0.050, 0.90, 1.30, '乐']
+      ]
+    },
+    {
+      text: '“为什么天空是蓝色的？”',
+      dir: '正前方 0°',
+      angle: 0,
+      route: '交给：大语言模型（LLM 百科大脑）',
+      reply: '“太阳光里有七种颜色，蓝光穿过大气层最容易散开，所以我们看到蓝天！”',
+      bursts: [
+        [0.08, 0.042, 0.72, 0.95, '为'],
+        [0.16, 0.036, 0.45, 0.80, '什'],
+        [0.24, 0.038, 0.48, 0.75, '么'],
+        [0.38, 0.052, 0.96, 1.25, '天'],
+        [0.49, 0.054, 0.92, 1.30, '空'],
+        [0.61, 0.034, 0.42, 0.90, '是'],
+        [0.71, 0.050, 0.86, 1.40, '蓝'],
+        [0.81, 0.044, 0.76, 1.60, '色'],
+        [0.91, 0.048, 0.82, 1.85, '的?']
+      ]
+    },
+    {
+      text: '“坐下，握个手！”',
+      dir: '左侧 -38°',
+      angle: -38,
+      route: '交给：运动小脑（直接控制 12 个关节）',
+      reply: '“收到指令！后腿弯曲坐稳，抬起右前腿——你好呀！”',
+      bursts: [
+        [0.14, 0.052, 0.98, 0.82, '坐'],
+        [0.26, 0.056, 0.92, 0.72, '下'],
+        [0.60, 0.050, 0.96, 1.15, '握'],
+        [0.71, 0.036, 0.42, 0.95, '个'],
+        [0.83, 0.060, 1.00, 1.35, '手!']
+      ]
+    }
+  ];
+  const waveCanvas = document.getElementById('waveCanvas');
+  const wCtx = waveCanvas.getContext('2d');
+  const voiceDirBadge = document.getElementById('voiceDirBadge');
+  const voiceStageBadge = document.getElementById('voiceStageBadge');
+  const voiceTextOut = document.getElementById('voiceTextOut');
+  const voiceRouteOut = document.getElementById('voiceRouteOut');
+  const voiceReplyOut = document.getElementById('voiceReplyOut');
+  const voicePresetBtns = [...document.querySelectorAll('#voicePresets button[data-idx]')];
+  const playVoiceBtn = document.getElementById('playVoiceBtn');
+  const micVoiceBtn = document.getElementById('micVoiceBtn');
+
+  let voiceIdx = 0, voiceStep = 3, voiceTimer = null, voiceTimeouts = [], wavePhase = 0;
+  let voiceAudioCtx = null, voicePlayStart = 0, voicePlayDur = 1800, voiceSpeaking = false;
+  let micStream = null, micAnalyser = null, micData = null, micActive = false;
+  let voiceFlowRunId = 0;
+
+  function ensureVoiceAudioCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!voiceAudioCtx) voiceAudioCtx = new AC();
+    if (voiceAudioCtx.state === 'suspended') voiceAudioCtx.resume().catch(() => {});
+    return voiceAudioCtx;
+  }
+
+  function pickZhVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices.find(v => /zh[-_]?CN/i.test(v.lang) && /Xiaoxiao|Yunxi|Yaoyao|Tingting|Google/i.test(v.name))
+      || voices.find(v => /zh[-_]?CN/i.test(v.lang))
+      || voices.find(v => /^zh/i.test(v.lang))
+      || null;
+  }
+  if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = () => { pickZhVoice(); };
+  }
+
+  // Fallback syllable-timed formant synth (works even without OS TTS voices)
+  function playSyllableSynth(bursts, totalSec, pitchScale = 1.0) {
+    const ctx = ensureVoiceAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.03;
+    bursts.forEach(([cPos, cW, cAmp, cFreq]) => {
+      const t0 = now + cPos * totalSec;
+      const dur = Math.max(0.08, cW * totalSec * 2.1);
+      const osc = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc2.type = 'sine';
+      const baseHz = 210 * cFreq * pitchScale;
+      osc.frequency.setValueAtTime(baseHz, t0);
+      osc.frequency.exponentialRampToValueAtTime(baseHz * 1.08, t0 + dur * 0.7);
+      osc2.frequency.setValueAtTime(baseHz * 2.02, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(0.11 * cAmp, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain); osc2.connect(gain); gain.connect(ctx.destination);
+      osc.start(t0); osc2.start(t0);
+      osc.stop(t0 + dur + 0.02); osc2.stop(t0 + dur + 0.02);
+    });
+  }
+
+  function playChime() {
+    const ctx = ensureVoiceAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [587.3, 880].forEach((hz, idx) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(hz, now + idx * 0.07);
+      g.gain.setValueAtTime(0.0001, now + idx * 0.07);
+      g.gain.linearRampToValueAtTime(0.07, now + idx * 0.07 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.14);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now + idx * 0.07);
+      osc.stop(now + idx * 0.07 + 0.16);
+    });
+  }
+
+  function speakChinese(rawText, opts, onDone) {
+    const clean = rawText.replace(/[“”"]/g, '');
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'zh-CN';
+        const v = pickZhVoice();
+        if (v) u.voice = v;
+        u.rate = opts.rate || 0.98;
+        u.pitch = opts.pitch || 1.0;
+        let finished = false;
+        const done = () => { if (!finished) { finished = true; onDone && onDone(); } };
+        u.onend = done;
+        u.onerror = done;
+        // Safety fallback timer in case browser suppresses onend
+        const guard = setTimeout(done, opts.maxMs || 4500);
+        voiceTimeouts.push(guard);
+        window.speechSynthesis.speak(u);
+        return true;
+      } catch (_) {}
+    }
+    return false;
+  }
+
+  function stopMic() {
+    micActive = false;
+    if (micStream) {
+      micStream.getTracks().forEach(t => t.stop());
+      micStream = null;
+    }
+    micAnalyser = null;
+    micData = null;
+    if (micVoiceBtn) {
+      micVoiceBtn.textContent = '🎤 对着说话';
+      micVoiceBtn.classList.remove('active-tab');
+    }
+  }
+
+  function stopVoiceAudio() {
+    voiceFlowRunId++;
+    clearInterval(voiceTimer); voiceTimer = null;
+    voiceTimeouts.forEach(id => clearTimeout(id));
+    voiceTimeouts = [];
+    voiceSpeaking = false;
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    stopMic();
+  }
+
+  async function toggleMic() {
+    if (micActive) {
+      stopMic();
+      setVoiceCase(voiceIdx);
+      return;
+    }
+    stopVoiceAudio();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      voiceStageBadge.textContent = '当前浏览器不支持麦克风';
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const ctx = ensureVoiceAudioCtx();
+      if (!ctx) { stream.getTracks().forEach(t => t.stop()); return; }
+      const src = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 1024;
+      src.connect(analyser);
+      micStream = stream;
+      micAnalyser = analyser;
+      micData = new Uint8Array(analyser.fftSize);
+      micActive = true;
+      micVoiceBtn.textContent = '⏹ 停止收声';
+      micVoiceBtn.classList.add('active-tab');
+      voiceDirBadge.textContent = '麦克风实时收声中';
+      voiceStageBadge.textContent = '🎤 请对着电脑大声说话！';
+      voiceTextOut.textContent = '（正在实时绘制你的声音波形…）';
+      voiceRouteOut.textContent = '对着电脑喊一句试试，声音越大波峰越高！';
+      voiceReplyOut.textContent = '点上方任意一句指令，即可切换回机器狗语音演示。';
+    } catch (_) {
+      voiceStageBadge.textContent = '未开启麦克风权限';
+    }
+  }
+
+  function setVoiceCase(idx) {
+    voiceIdx = idx;
+    const c = VOICE_CASES[idx];
+    voicePresetBtns.forEach((b, k) => b.classList.toggle('active-tab', k === idx));
+    voiceDirBadge.textContent = `声源方向：${c.dir}`;
+    setVoiceStep(3);
+  }
+  function setVoiceStep(step) {
+    voiceStep = step;
+    const c = VOICE_CASES[voiceIdx];
+    const names = ['① 正在收声 & 定位方向', '② 声波切片 → 转文字', '③ 大脑分诊', '④ 机器狗开口回应'];
+    voiceStageBadge.textContent = names[step];
+    voiceTextOut.textContent = step >= 1 ? c.text : '（正在听你说话，捕捉空气震动声波…）';
+    voiceRouteOut.textContent = step >= 2 ? c.route : '等待文字输入…';
+    voiceReplyOut.textContent = step >= 3 ? c.reply : '正在组织回复…';
+  }
+  function playVoiceFlow() {
+    stopVoiceAudio();
+    const runId = voiceFlowRunId;
+    const c = VOICE_CASES[voiceIdx];
+    voiceDirBadge.textContent = `声源方向：${c.dir}`;
+    wavePhase = 0;
+    voicePlayStart = performance.now();
+    voicePlayDur = Math.max(1500, c.bursts.length * 230);
+    voiceSpeaking = true;
+    setVoiceStep(0);
+
+    const advanceAfterAsk = () => {
+      if (runId !== voiceFlowRunId) return;
+      voiceSpeaking = false;
+      setVoiceStep(1);
+      voiceTimeouts.push(setTimeout(() => {
+        if (runId !== voiceFlowRunId) return;
+        setVoiceStep(2);
+      }, 650));
+      voiceTimeouts.push(setTimeout(() => {
+        if (runId !== voiceFlowRunId) return;
+        setVoiceStep(3);
+      }, 1350));
+    };
+
+    const hasVoices = ('speechSynthesis' in window) && (window.speechSynthesis.getVoices().length > 0 || !navigator.webdriver);
+    if (hasVoices && speakChinese(c.text, { rate: 0.96, pitch: 1.0, maxMs: 4200 }, advanceAfterAsk)) {
+      // Real Chinese TTS is speaking the command!
+    } else {
+      playSyllableSynth(c.bursts, voicePlayDur / 1000, 1.0);
+      voiceTimeouts.push(setTimeout(advanceAfterAsk, voicePlayDur));
+    }
+  }
+  voicePresetBtns.forEach(b => b.addEventListener('click', () => { setVoiceCase(Number(b.dataset.idx)); playVoiceFlow(); }));
+  playVoiceBtn.addEventListener('click', playVoiceFlow);
+  micVoiceBtn.addEventListener('click', toggleMic);
+  setVoiceCase(0);
+
+  function drawWaveFrame() {
+    const cs = getComputedStyle(document.documentElement);
+    const accent = cs.getPropertyValue('--accent').trim();
+    const ok = cs.getPropertyValue('--ok').trim();
+    const border = cs.getPropertyValue('--border').trim();
+    const muted = cs.getPropertyValue('--muted').trim();
+    const text = cs.getPropertyValue('--text').trim();
+    const w = waveCanvas.width, h = waveCanvas.height;
+    wCtx.clearRect(0, 0, w, h);
+
+    const vc = VOICE_CASES[voiceIdx];
+    const waveX0 = 14, waveX1 = 312, waveSpan = waveX1 - waveX0, midY = 104;
+
+    // Baseline
+    wCtx.strokeStyle = border;
+    wCtx.lineWidth = 1;
+    wCtx.beginPath(); wCtx.moveTo(waveX0, midY); wCtx.lineTo(waveX1, midY); wCtx.stroke();
+
+    // LIVE MICROPHONE REAL OSCILLOSCOPE MODE!
+    if (micActive && micAnalyser && micData) {
+      micAnalyser.getByteTimeDomainData(micData);
+      let peak = 0;
+      wCtx.strokeStyle = ok;
+      wCtx.lineWidth = 2.2;
+      wCtx.beginPath();
+      const step = micData.length / waveSpan;
+      for (let i = 0; i <= waveSpan; i += 2) {
+        const v = (micData[Math.min(micData.length - 1, Math.floor(i * step))] - 128) / 128;
+        peak = Math.max(peak, Math.abs(v));
+        const y = midY + clamp(v * 2.2, -1, 1) * 72;
+        if (i === 0) wCtx.moveTo(waveX0 + i, y); else wCtx.lineTo(waveX0 + i, y);
+      }
+      wCtx.stroke();
+
+      wCtx.fillStyle = ok;
+      wCtx.font = 'bold 12px sans-serif';
+      wCtx.fillText('🎤 实时麦克风真实声波（大声喊试试！）', 14, 22);
+
+      // Right side: Live sound energy rings
+      const cx = 396, cy = 114, r = 60;
+      wCtx.strokeStyle = border;
+      wCtx.lineWidth = 1.5;
+      wCtx.beginPath(); wCtx.arc(cx, cy, r, 0, Math.PI * 2); wCtx.stroke();
+      const volR = 12 + clamp(peak * 3.2, 0, 1) * (r - 12);
+      wCtx.fillStyle = cs.getPropertyValue('--ok-soft').trim();
+      wCtx.beginPath(); wCtx.arc(cx, cy, volR, 0, Math.PI * 2); wCtx.fill();
+      wCtx.strokeStyle = ok;
+      wCtx.lineWidth = 2.5;
+      wCtx.beginPath(); wCtx.arc(cx, cy, volR, 0, Math.PI * 2); wCtx.stroke();
+      wCtx.fillStyle = text;
+      wCtx.font = 'bold 13px sans-serif';
+      wCtx.textAlign = 'center';
+      wCtx.fillText(`音量 ${Math.min(100, Math.round(peak * 220))}%`, cx, cy + 5);
+      wCtx.font = '12px sans-serif';
+      wCtx.fillStyle = muted;
+      wCtx.fillText('真实麦克风收声', cx, cy + r + 18);
+      wCtx.textAlign = 'left';
+      return;
+    }
+
+    // Playhead synced to speech duration when speaking, gentle idle loop otherwise
+    const scanU = voiceSpeaking
+      ? clamp((performance.now() - voicePlayStart) / voicePlayDur, 0, 1)
+      : (wavePhase * 0.08) % 1;
+    const scanX = waveX0 + scanU * waveSpan;
+    wCtx.strokeStyle = voiceSpeaking ? (voiceStep === 3 ? ok : accent) : border;
+    wCtx.lineWidth = voiceSpeaking ? 1.8 : 1;
+    wCtx.setLineDash([3, 3]);
+    wCtx.beginPath(); wCtx.moveTo(scanX, 32); wCtx.lineTo(scanX, 178); wCtx.stroke();
+    wCtx.setLineDash([]);
+
+    // Realistic speech PCM-style vertical peak bars + jagged formant envelope per syllable
+    const maxH = voiceStep === 0 ? 64 : voiceStep === 3 ? 52 : 46;
+    const waveCol = voiceStep === 3 ? ok : accent;
+
+    wCtx.strokeStyle = waveCol;
+    wCtx.lineWidth = 2;
+    wCtx.beginPath();
+    for (let x = waveX0; x <= waveX1; x += 2) {
+      const u = (x - waveX0) / waveSpan;
+      let env = 0.03; // ambient room floor
+      let pitch = 1.0;
+      for (const [cPos, cW, cAmp, cFreq] of vc.bursts) {
+        const d = (u - cPos) / cW;
+        const g = Math.exp(-0.5 * d * d) * cAmp;
+        if (g > env) { env = g; pitch = cFreq; }
+      }
+      // Subtle live shimmer near scan playhead
+      const nearScan = Math.exp(-Math.pow((u - scanU) * 14, 2));
+      const liveBoost = 0.86 + 0.24 * nearScan;
+      // Realistic multi-harmonic speech carrier (fundamental + 2nd/3rd formants)
+      const t = u * 92 * pitch;
+      const carrier = Math.sin(t + wavePhase * 0.9) * 0.55
+        + Math.sin(t * 2.37 - wavePhase * 1.4) * 0.30
+        + Math.sin(t * 4.81 + wavePhase * 2.1) * 0.15;
+      const y = midY + carrier * env * maxH * liveBoost;
+      if (x === waveX0) wCtx.moveTo(x, y); else wCtx.lineTo(x, y);
+    }
+    wCtx.stroke();
+
+    // Syllable labels aligned right underneath each real speech burst!
+    wCtx.font = 'bold 12px sans-serif';
+    wCtx.textAlign = 'center';
+    for (const [cPos, , , , lbl] of vc.bursts) {
+      const lx = waveX0 + cPos * waveSpan;
+      const lit = Math.abs(cPos - scanU) < 0.07;
+      wCtx.fillStyle = lit ? waveCol : muted;
+      wCtx.fillText(lbl, lx, 198);
+    }
+    wCtx.textAlign = 'left';
+
+    wCtx.fillStyle = muted;
+    wCtx.font = '12px sans-serif';
+    wCtx.fillText('真实音节声波（不同指令波形不同）', 14, 22);
+
+    // Right side: Mic array direction radar
+    const cx = 396, cy = 114, r = 60;
+    wCtx.strokeStyle = border;
+    wCtx.lineWidth = 1.5;
+    wCtx.beginPath(); wCtx.arc(cx, cy, r, 0, Math.PI * 2); wCtx.stroke();
+    wCtx.beginPath(); wCtx.arc(cx, cy, r * 0.52, 0, Math.PI * 2); wCtx.stroke();
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2;
+      wCtx.fillStyle = muted;
+      wCtx.beginPath(); wCtx.arc(cx + Math.cos(a) * 18, cy + Math.sin(a) * 18, 3, 0, Math.PI * 2); wCtx.fill();
+    }
+    const rad = ((vc.angle - 90) * Math.PI) / 180;
+    wCtx.strokeStyle = accent;
+    wCtx.lineWidth = 4;
+    wCtx.beginPath(); wCtx.moveTo(cx, cy); wCtx.lineTo(cx + Math.cos(rad) * (r - 4), cy + Math.sin(rad) * (r - 4)); wCtx.stroke();
+    wCtx.fillStyle = accent;
+    wCtx.beginPath(); wCtx.arc(cx + Math.cos(rad) * (r - 4), cy + Math.sin(rad) * (r - 4), 6.5, 0, Math.PI * 2); wCtx.fill();
+    wCtx.fillStyle = text;
+    wCtx.font = 'bold 12px sans-serif';
+    wCtx.textAlign = 'center';
+    wCtx.fillText('环形耳朵定位', cx, 22);
+    wCtx.fillStyle = muted;
+    wCtx.font = '11px sans-serif';
+    wCtx.fillText(vc.dir, cx, 198);
+    wCtx.textAlign = 'left';
+
+    wavePhase += 0.10;
+  }
+
+  /* ========== 5. SLIDE 6: LLM NEXT-WORD PREDICTION ========== */
+  const LLM_DATA = {
+    sky: {
+      prompt: '天空之所以是蓝色的，因为',
+      serious: [
+        { pick: '太阳光', alts: [['太阳光', 84], ['云朵', 10], ['大海', 6]] },
+        { pick: '穿过大气层时，', alts: [['穿过大气层时，', 78], ['照到地面时，', 14], ['在夜里，', 8]] },
+        { pick: '蓝光', alts: [['蓝光', 88], ['红光', 7], ['彩虹', 5]] },
+        { pick: '最容易向四周', alts: [['最容易向四周', 81], ['躲在云后面', 11], ['跑得最慢', 8]] },
+        { pick: '散射开来！', alts: [['散射开来！', 91], ['变成泡泡！', 5], ['睡着了！', 4]] }
+      ],
+      creative: [
+        { pick: '太阳公公', alts: [['太阳光', 42], ['太阳公公', 38], ['云朵画家', 20]] },
+        { pick: '把七彩画笔里的', alts: [['把七彩画笔里的', 46], ['穿过大气层', 34], ['偷偷借走了', 20]] },
+        { pick: '蓝色颜料', alts: [['蓝色颜料', 52], ['蓝光粒子', 30], ['星星碎片', 18]] },
+        { pick: '洒满了整片', alts: [['洒满了整片', 56], ['涂在了', 28], ['藏进了', 16]] },
+        { pick: '大气层画布！', alts: [['大气层画布！', 60], ['小山坡上！', 24], ['书包里面！', 16]] }
+      ]
+    },
+    dino: {
+      prompt: '科学家认为恐龙灭绝，主要是因为',
+      serious: [
+        { pick: '6600万年前', alts: [['6600万年前', 76], ['昨天晚上', 4], ['一颗很小的', 20]] },
+        { pick: '一颗巨大的', alts: [['一颗巨大的', 86], ['一艘飞船', 6], ['一座冰山', 8]] },
+        { pick: '小行星', alts: [['小行星', 90], ['足球', 3], ['大火山', 7]] },
+        { pick: '撞击了地球，', alts: [['撞击了地球，', 89], ['飞过了月亮，', 6], ['停在海里，', 5]] },
+        { pick: '遮住阳光让气候剧变。', alts: [['遮住阳光让气候剧变。', 85], ['吓跑了霸王龙。', 10], ['变成了钻石。', 5]] }
+      ],
+      creative: [
+        { pick: '太空里飞来一颗', alts: [['太空里飞来一颗', 48], ['6600万年前', 34], ['海底冒出', 18]] },
+        { pick: '火热的大陨石，', alts: [['火热的大陨石，', 50], ['超级大烟花，', 32], ['蓝色流星，', 18]] },
+        { pick: '扬起厚厚的尘埃棉被，', alts: [['扬起厚厚的尘埃棉被，', 46], ['遮住了太阳，', 38], ['把冬天吹来了，', 16]] },
+        { pick: '连太阳公公都躲起来，', alts: [['连太阳公公都躲起来，', 52], ['植物没法长大，', 32], ['恐龙只好搬家，', 16]] },
+        { pick: '只有它们的亲戚小鸟活了下来！', alts: [['只有它们的亲戚小鸟活了下来！', 64], ['从此地球进入新篇章！', 24], ['留下了神奇化石！', 12]] }
+      ]
+    },
+    newyear: {
+      prompt: '元旦到了，祝三年级的同学们',
+      serious: [
+        { pick: '新的一年', alts: [['新的一年', 82], ['明天放假', 11], ['今天天气', 7]] },
+        { pick: '身体健康、', alts: [['身体健康、', 74], ['作业全对、', 18], ['跑步第一、', 8]] },
+        { pick: '学习进步，', alts: [['学习进步，', 80], ['多吃水果，', 12], ['早睡早起，', 8]] },
+        { pick: '永远保持', alts: [['永远保持', 76], ['天天都有', 16], ['一起探索', 8]] },
+        { pick: '对科学的好奇心！', alts: [['对科学的好奇心！', 88], ['好心情！', 8], ['新玩具！', 4]] }
+      ],
+      creative: [
+        { pick: '像小火箭一样', alts: [['像小火箭一样', 44], ['新的一年', 36], ['像机器狗一样', 20]] },
+        { pick: '带着满满的好奇心，', alts: [['带着满满的好奇心，', 48], ['飞向星辰大海，', 32], ['跳得又高又远，', 20]] },
+        { pick: '解锁更多', alts: [['解锁更多', 50], ['发现一百个', 30], ['一起创造', 20]] },
+        { pick: '神奇的科学魔法，', alts: [['神奇的科学魔法，', 54], ['酷炫的机器人，', 28], ['快乐的新冒险，', 18]] },
+        { pick: '元旦超级快乐！', alts: [['元旦超级快乐！', 66], ['天天笑哈哈！', 22], ['变成小科学家！', 12]] }
+      ]
+    }
+  };
+  const llmStream = document.getElementById('llmStream');
+  const llmProbs = document.getElementById('llmProbs');
+  const llmProbTitle = document.getElementById('llmProbTitle');
+  const llmPromptBtns = [...document.querySelectorAll('#llmPrompts button')];
+  const tempToggleBtn = document.getElementById('tempToggleBtn');
+  const llmStepBtn = document.getElementById('llmStepBtn');
+  const llmAutoBtn = document.getElementById('llmAutoBtn');
+  const llmResetBtn = document.getElementById('llmResetBtn');
+
+  let llmKey = 'sky', llmMode = 'serious', llmStep = 0, llmTimer = null;
+
+  function renderLLM() {
+    const item = LLM_DATA[llmKey];
+    const seq = item[llmMode];
+    const tokens = [`<span class="tok">${esc(item.prompt)}</span>`];
+    for (let k = 0; k < llmStep; k++) {
+      tokens.push(`<span class="tok ${k === llmStep - 1 ? 'new' : ''}">${esc(seq[k].pick)}</span>`);
+    }
+    llmStream.innerHTML = tokens.join('');
+
+    if (llmStep < seq.length) {
+      const next = seq[llmStep];
+      llmProbTitle.textContent = `第 ${llmStep + 1} 步：大脑算出的“下一个词”可能性`;
+      llmProbs.innerHTML = next.alts.map(([word, pct]) => `
+        <div class="prob-row">
+          <strong style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(word)}</strong>
+          <div class="prob-track"><div class="prob-fill" style="width:${pct}%; background:${word === next.pick ? 'var(--accent)' : 'var(--muted)'}; opacity:${word === next.pick ? 1 : 0.45};"></div></div>
+          <span class="prob-pct">${pct}%</span>
+        </div>`).join('');
+      llmStepBtn.disabled = false;
+    } else {
+      llmProbTitle.textContent = '回答完成！这就是大语言模型一步步“接龙”拼出来的完整句子。';
+      llmProbs.innerHTML = '<span class="badge ok">完成！你可以切换“故事家模式”或换个问题再试一次</span>';
+      llmStepBtn.disabled = true;
+    }
+  }
+  function stepLLM() {
+    const seq = LLM_DATA[llmKey][llmMode];
+    if (llmStep < seq.length) { llmStep++; renderLLM(); }
+    else { clearInterval(llmTimer); llmTimer = null; }
+  }
+  llmPromptBtns.forEach(b => b.addEventListener('click', () => {
+    clearInterval(llmTimer); llmTimer = null;
+    llmKey = b.dataset.p; llmStep = 0;
+    llmPromptBtns.forEach(x => x.classList.toggle('active-tab', x === b));
+    renderLLM();
+  }));
+  tempToggleBtn.addEventListener('click', () => {
+    clearInterval(llmTimer); llmTimer = null;
+    llmMode = llmMode === 'serious' ? 'creative' : 'serious';
+    llmStep = 0;
+    tempToggleBtn.textContent = llmMode === 'serious' ? '模式：认真小老师' : '模式：天马行空故事家';
+    tempToggleBtn.classList.toggle('active-tab', llmMode === 'creative');
+    renderLLM();
+  });
+  llmStepBtn.addEventListener('click', stepLLM);
+  llmAutoBtn.addEventListener('click', () => {
+    clearInterval(llmTimer);
+    if (llmStep >= LLM_DATA[llmKey][llmMode].length) { llmStep = 0; renderLLM(); }
+    llmTimer = setInterval(() => {
+      if (llmStep >= LLM_DATA[llmKey][llmMode].length) { clearInterval(llmTimer); llmTimer = null; return; }
+      stepLLM();
+    }, 850);
+  });
+  llmResetBtn.addEventListener('click', () => { clearInterval(llmTimer); llmTimer = null; llmStep = 0; renderLLM(); });
+  renderLLM();
+
+  /* ========== 6. SLIDE 8: BALANCE & IMU PHYSICS SIM ========== */
+  const balCanvas = document.getElementById('balCanvas');
+  const bCtx = balCanvas.getContext('2d');
+  const balAngleEl = document.getElementById('balAngle');
+  const balHzEl = document.getElementById('balHz');
+  const balStatusEl = document.getElementById('balStatus');
+  const toggleImuBtn = document.getElementById('toggleImuBtn');
+  const slopeSlider = document.getElementById('slopeSlider');
+  const slopeVal = document.getElementById('slopeVal');
+
+  const bal = { theta: 0, omega: 0, imuOn: true, fallen: false, slopeDeg: 0, pushFlash: 0 };
+
+  function resetBalance() {
+    bal.theta = 0; bal.omega = 0; bal.fallen = false; bal.pushFlash = 0;
+  }
+  document.getElementById('pushRightBtn').addEventListener('click', () => {
+    if (bal.fallen) resetBalance();
+    bal.omega += 2.6; bal.pushFlash = 18;
+  });
+  document.getElementById('pushLeftBtn').addEventListener('click', () => {
+    if (bal.fallen) resetBalance();
+    bal.omega -= 2.6; bal.pushFlash = -18;
+  });
+  document.getElementById('resetBalBtn').addEventListener('click', resetBalance);
+  toggleImuBtn.addEventListener('click', () => {
+    bal.imuOn = !bal.imuOn;
+    toggleImuBtn.textContent = bal.imuOn ? '自动平衡：已开启' : '自动平衡：已关闭（危险！）';
+    toggleImuBtn.classList.toggle('active-tab', bal.imuOn);
+    toggleImuBtn.classList.toggle('danger', !bal.imuOn);
+    balHzEl.textContent = bal.imuOn ? '500 次/秒' : '0 次/秒（关闭）';
+  });
+  slopeSlider.addEventListener('input', () => {
+    bal.slopeDeg = Number(slopeSlider.value);
+    const label = bal.slopeDeg === 0 ? '0°（平地）' : `${bal.slopeDeg > 0 ? '+' : ''}${bal.slopeDeg}°（斜坡）`;
+    slopeVal.textContent = label;
+  });
+
+  function stepAndDrawBalance() {
+    const dt = 1 / 60;
+    const slopeRad = (bal.slopeDeg * Math.PI) / 180;
+    if (!bal.fallen) {
+      // Inverted pendulum gravity torque + PD balance controller
+      let alpha = 9.5 * Math.sin(bal.theta + slopeRad * 0.65);
+      if (bal.imuOn) {
+        // Active PD stabilization pulls body upright relative to gravity
+        alpha += -42 * bal.theta - 10.5 * bal.omega - 6.0 * Math.sin(slopeRad * 0.65);
+      } else {
+        alpha += -0.6 * bal.omega; // tiny natural friction only
+      }
+      bal.omega += alpha * dt;
+      bal.theta += bal.omega * dt;
+      if (Math.abs(bal.theta) > 1.15) {
+        bal.theta = Math.sign(bal.theta) * 1.15;
+        bal.omega = 0;
+        bal.fallen = true;
+      }
+    }
+    if (bal.pushFlash > 0) bal.pushFlash--;
+    if (bal.pushFlash < 0) bal.pushFlash++;
+
+    const cs = getComputedStyle(document.documentElement);
+    const accent = cs.getPropertyValue('--accent').trim();
+    const ok = cs.getPropertyValue('--ok').trim();
+    const warn = cs.getPropertyValue('--warn').trim();
+    const bad = cs.getPropertyValue('--bad').trim();
+    const text = cs.getPropertyValue('--text').trim();
+    const border = cs.getPropertyValue('--border').trim();
+    const surfAlt = cs.getPropertyValue('--surface-alt').trim();
+
+    const w = balCanvas.width, h = balCanvas.height;
+    bCtx.clearRect(0, 0, w, h);
+
+    const cx = w / 2, groundY = 232;
+
+    // Ground tilted by slope
+    bCtx.save();
+    bCtx.translate(cx, groundY);
+    bCtx.rotate(slopeRad);
+    bCtx.fillStyle = surfAlt;
+    bCtx.fillRect(-360, 0, 720, 90);
+    bCtx.strokeStyle = border;
+    bCtx.lineWidth = 3;
+    bCtx.beginPath(); bCtx.moveTo(-320, 0); bCtx.lineTo(320, 0); bCtx.stroke();
+
+    // Support polygon (green zone between feet)
+    const footSpan = 62;
+    bCtx.fillStyle = ok;
+    bCtx.globalAlpha = 0.25;
+    bCtx.fillRect(-footSpan, -6, footSpan * 2, 12);
+    bCtx.globalAlpha = 1;
+    bCtx.strokeStyle = ok;
+    bCtx.lineWidth = 3;
+    bCtx.beginPath(); bCtx.moveTo(-footSpan, 0); bCtx.lineTo(footSpan, 0); bCtx.stroke();
+    bCtx.restore();
+
+    // Feet in world coordinates
+    const lx = cx - Math.cos(slopeRad) * footSpan;
+    const ly = groundY - Math.sin(slopeRad) * footSpan;
+    const rx = cx + Math.cos(slopeRad) * footSpan;
+    const ry = groundY + Math.sin(slopeRad) * footSpan;
+
+    // Body center rotates around midpoint (cx, groundY)
+    const legH = 98;
+    const bx = cx + Math.sin(bal.theta) * legH;
+    const by = groundY - Math.cos(bal.theta) * legH;
+
+    // Draw legs from hips to feet (dynamic bend!)
+    const hipOff = 44;
+    const bodyAngle = bal.imuOn ? bal.theta * 0.45 : bal.theta;
+    const lHipX = bx - Math.cos(bodyAngle) * hipOff;
+    const lHipY = by - Math.sin(bodyAngle) * hipOff + 16;
+    const rHipX = bx + Math.cos(bodyAngle) * hipOff;
+    const rHipY = by + Math.sin(bodyAngle) * hipOff + 16;
+
+    function draw2SegLeg(hx, hy, fx, fy, bendDir) {
+      const mx = (hx + fx) / 2 + bendDir * 14;
+      const my = (hy + fy) / 2 + 6;
+      bCtx.strokeStyle = text;
+      bCtx.lineWidth = 9;
+      bCtx.lineCap = 'round';
+      bCtx.lineJoin = 'round';
+      bCtx.beginPath(); bCtx.moveTo(hx, hy); bCtx.lineTo(mx, my); bCtx.lineTo(fx, fy); bCtx.stroke();
+      bCtx.fillStyle = accent;
+      bCtx.beginPath(); bCtx.arc(mx, my, 5, 0, Math.PI * 2); bCtx.fill();
+      bCtx.beginPath(); bCtx.arc(fx, fy, 6, 0, Math.PI * 2); bCtx.fill();
+    }
+    draw2SegLeg(lHipX, lHipY, lx, ly, -1);
+    draw2SegLeg(rHipX, rHipY, rx, ry, 1);
+
+    // Body box (front-facing robot dog view)
+    bCtx.save();
+    bCtx.translate(bx, by);
+    bCtx.rotate(bodyAngle);
+    bCtx.fillStyle = cs.getPropertyValue('--surface').trim();
+    bCtx.strokeStyle = bal.fallen ? bad : accent;
+    bCtx.lineWidth = 4;
+    bCtx.beginPath();
+    bCtx.roundRect(-58, -32, 116, 56, 14);
+    bCtx.fill(); bCtx.stroke();
+
+    // Face visor
+    bCtx.fillStyle = text;
+    bCtx.beginPath(); bCtx.roundRect(-34, -22, 68, 28, 8); bCtx.fill();
+    // Eyes react to tilt/fall
+    bCtx.fillStyle = bal.fallen ? bad : Math.abs(bal.theta) > 0.14 ? warn : accent;
+    bCtx.beginPath(); bCtx.arc(-14, -8, 5, 0, Math.PI * 2); bCtx.arc(14, -8, 5, 0, Math.PI * 2); bCtx.fill();
+
+    // IMU indicator
+    if (bal.imuOn && Math.abs(bal.theta) > 0.05 && !bal.fallen) {
+      bCtx.fillStyle = ok;
+      bCtx.font = 'bold 12px sans-serif';
+      bCtx.textAlign = 'center';
+      bCtx.fillText('IMU 纠正中!', 0, -40);
+    }
+    bCtx.restore();
+
+    // Center of Mass plumb line
+    const comInZone = Math.abs(bx - cx) < footSpan;
+    bCtx.setLineDash([5, 5]);
+    bCtx.strokeStyle = comInZone ? bad : bad;
+    bCtx.lineWidth = 2;
+    bCtx.beginPath(); bCtx.moveTo(bx, by); bCtx.lineTo(bx, groundY); bCtx.stroke();
+    bCtx.setLineDash([]);
+    bCtx.fillStyle = bad;
+    bCtx.beginPath(); bCtx.arc(bx, by, 7, 0, Math.PI * 2); bCtx.fill();
+    bCtx.fillStyle = '#fff';
+    bCtx.font = 'bold 9px sans-serif';
+    bCtx.textAlign = 'center';
+    bCtx.fillText('重', bx, by + 3);
+
+    // Push arrow visual
+    if (bal.pushFlash !== 0) {
+      const dir = Math.sign(bal.pushFlash);
+      const sx = bx - dir * 115, ex = bx - dir * 68;
+      bCtx.strokeStyle = warn;
+      bCtx.lineWidth = 5;
+      bCtx.beginPath(); bCtx.moveTo(sx, by); bCtx.lineTo(ex, by); bCtx.stroke();
+      bCtx.fillStyle = warn;
+      bCtx.font = 'bold 14px sans-serif';
+      bCtx.fillText('推!', sx - dir * 16, by + 5);
+    }
+
+    // Legend
+    bCtx.textAlign = 'left';
+    bCtx.fillStyle = cs.getPropertyValue('--muted').trim();
+    bCtx.font = '12px sans-serif';
+    bCtx.fillText('红点 = 重心垂线    绿色底线 = 安全支撑区', 14, 22);
+
+    // Update metrics
+    const deg = (bal.theta * 180) / Math.PI;
+    balAngleEl.textContent = `${deg >= 0 ? '+' : ''}${deg.toFixed(1)}°`;
+    if (bal.fallen) {
+      balStatusEl.textContent = '摔倒了！';
+      balStatusEl.style.color = 'var(--bad)';
+    } else if (Math.abs(deg) > 6) {
+      balStatusEl.textContent = bal.imuOn ? '正在救回平衡' : '快要倒了！';
+      balStatusEl.style.color = 'var(--warn)';
+    } else {
+      balStatusEl.textContent = '稳稳站立';
+      balStatusEl.style.color = 'var(--ok)';
+    }
+  }
+
+  /* ========== 7. SLIDE 9: REAL 16-DOG PHYSICS + EVOLUTION RL LAB ========== */
+  const rlCanvas = document.getElementById('rlCanvas');
+  const rCtx = rlCanvas.getContext('2d');
+  const rlChart = document.getElementById('rlChart');
+  const cCtx = rlChart.getContext('2d');
+  const rlGenLbl = document.getElementById('rlGenLbl');
+  const rlGenVal = document.getElementById('rlGenVal');
+  const rlFallsVal = document.getElementById('rlFallsVal');
+  const rlBestVal = document.getElementById('rlBestVal');
+  const rlInsight = document.getElementById('rlInsight');
+  const rlTaskBtns = [...document.querySelectorAll('#rlTasks button')];
+  const rlPlayBtn = document.getElementById('rlPlayBtn');
+  const rlSoloBtn = document.getElementById('rlSoloBtn');
+  const rlHackBtn = document.getElementById('rlHackBtn');
+  const rlDeployBtn = document.getElementById('rlDeployBtn');
+  const rlSim2RealBanner = document.getElementById('rlSim2RealBanner');
+  const rlDeployText = document.getElementById('rlDeployText');
+  const rwGoalEl = document.getElementById('rwGoal');
+  const rwStableEl = document.getElementById('rwStable');
+  const rwEnergyEl = document.getElementById('rwEnergy');
+  const rwGoalVal = document.getElementById('rwGoalVal');
+  const rwStableVal = document.getElementById('rwStableVal');
+  const rwEnergyVal = document.getElementById('rwEnergyVal');
+
+  const RL_GROUND = 216, RL_DT = 1 / 60, RL_G = 480, RL_BODY_HALF = 30, RL_THIGH = 28, RL_SHIN = 28;
+  const RL_POP = 16, RL_EP_STEPS = 195;
+  const clamp = (v, lo, hi) => v < lo ? lo : v > hi ? hi : v;
+
+  function rlRandomPolicy() {
+    return [
+      0.8 + Math.random() * 6.8,     // 0: freq (low freq allows steady bow hold!)
+      (Math.random() - 0.5) * 1.4,   // 1: hipBaseF
+      (Math.random() - 0.5) * 1.1,   // 2: hipAmpF
+      (Math.random() - 0.5) * 1.4,   // 3: hipBaseR
+      (Math.random() - 0.5) * 1.1,   // 4: hipAmpR
+      0.25 + Math.random() * 1.25,   // 5: kneeBaseF
+      (Math.random() - 0.5) * 0.9,   // 6: kneeAmpF
+      0.25 + Math.random() * 1.25,   // 7: kneeBaseR
+      (Math.random() - 0.5) * 0.9,   // 8: kneeAmpR
+      (Math.random() - 0.5) * 6.28,  // 9: phaseDiff
+      (Math.random() - 0.5) * 1.4    // 10: pitchGain
+    ];
+  }
+
+  function rlMutate(p, sigma) {
+    return p.map((v, i) => {
+      const step = (Math.random() * 2 - 1 + Math.random() * 2 - 1) * 0.5 * sigma * (i === 0 ? 2.2 : i === 9 ? 1.8 : 0.72);
+      const nv = v + step;
+      if (i === 0) return clamp(nv, 0.4, 10.5);
+      if (i === 5 || i === 7) return clamp(nv, 0.08, 1.75);
+      if (i === 9) return nv;
+      return clamp(nv, -1.5, 1.5);
+    });
+  }
+
+  function rlCreateDog(policy, task) {
+    const startX = task === 'walk' ? 80 : 270;
+    return {
+      policy, startX,
+      x: startX, y: RL_GROUND - 58, vx: 0, vy: 0, theta: 0, omega: 0,
+      t: 0, fallen: false, fallCounted: false, fallSteps: 0, maxYUp: 0, airTime: 0, effort: 0,
+      frontAirTime: 0, frontLiftSum: 0, maxFrontLift: 0, rearGroundTime: 0, bowHold: 0,
+      uprightSteps: 0, jumpCycles: 0, wasAir: false,
+      q: [0, 0.72, 0, 0.72, 0, 0.72, 0, 0.72],
+      feet: [null, null, null, null], score: 0
+    };
+  }
+
+  function rlStepDog(d, task) {
+    const p = d.policy;
+    d.t += RL_DT;
+    const ct = Math.cos(d.theta), st = Math.sin(d.theta);
+    const legSpecs = [
+      { hipX: RL_BODY_HALF, isFront: true,  pairShift: 0 },
+      { hipX: RL_BODY_HALF, isFront: true,  pairShift: task === 'walk' ? Math.PI : 0 },
+      { hipX: -RL_BODY_HALF, isFront: false, pairShift: task === 'walk' ? Math.PI : 0 },
+      { hipX: -RL_BODY_HALF, isFront: false, pairShift: 0 }
+    ];
+    let fxSum = 0, fySum = 0, tauSum = 0;
+    let frontG = 0, rearG = 0, frontFootMaxY = -999;
+
+    for (let i = 0; i < 4; i++) {
+      const sp = legSpecs[i];
+      const ph = p[0] * d.t + (sp.isFront ? 0 : p[9]) + sp.pairShift;
+      const hBase = sp.isFront ? p[1] : p[3];
+      const hAmp  = sp.isFront ? p[2] : p[4];
+      const kBase = sp.isFront ? p[5] : p[7];
+      const kAmp  = sp.isFront ? p[6] : p[8];
+
+      const hTgt = clamp(hBase + hAmp * Math.sin(ph) + p[10] * d.theta, -1.45, 1.45);
+      const kTgt = clamp(kBase + kAmp * Math.cos(ph), 0.08, 1.75);
+
+      const prevH = d.q[i * 2], prevK = d.q[i * 2 + 1];
+      const maxStep = 8.0 * RL_DT;
+      const nh = prevH + clamp(hTgt - prevH, -maxStep, maxStep);
+      const nk = prevK + clamp(kTgt - prevK, -maxStep, maxStep);
+      d.q[i * 2] = nh; d.q[i * 2 + 1] = nk;
+      d.effort += (Math.abs(nh - prevH) + Math.abs(nk - prevK)) * 0.14;
+
+      const hx = d.x + ct * sp.hipX;
+      const hy = d.y + st * sp.hipX + 7;
+      const a1 = d.theta + nh, a2 = a1 - nk;
+      const kx = hx + Math.sin(a1) * RL_THIGH, ky = hy + Math.cos(a1) * RL_THIGH;
+      const fx = kx + Math.sin(a2) * RL_SHIN, fy = ky + Math.cos(a2) * RL_SHIN;
+
+      const prevF = d.feet[i] || { x: fx, y: fy };
+      const fvx = (fx - prevF.x) / RL_DT, fvy = (fy - prevF.y) / RL_DT;
+      const onG = fy >= RL_GROUND;
+      d.feet[i] = { x: fx, y: fy, drawY: Math.min(fy, RL_GROUND), kx, ky, hx, hy, g: onG };
+
+      if (sp.isFront) frontFootMaxY = Math.max(frontFootMaxY, fy);
+      if (onG) {
+        if (sp.isFront) frontG++; else rearG++;
+        const pen = fy - RL_GROUND;
+        const fn = Math.max(0, 145 * pen + 15 * fvy);
+        const ff = clamp(-18 * fvx, -1.15 * fn, 1.15 * fn);
+        fxSum += ff; fySum += -fn;
+        tauSum += (fx - d.x) * (-fn) - (fy - d.y) * ff;
+      }
+    }
+
+    let bodyHit = false;
+    for (const bxOff of [-RL_BODY_HALF, RL_BODY_HALF]) {
+      const cx = d.x + ct * bxOff, cy = d.y + st * bxOff + 13;
+      if (cy >= RL_GROUND) {
+        bodyHit = true;
+        const pen = cy - RL_GROUND;
+        const fn = Math.max(0, 180 * pen + 18 * d.vy);
+        const ff = clamp(-12 * d.vx, -0.75 * fn, 0.75 * fn);
+        fxSum += ff; fySum += -fn;
+        tauSum += (cx - d.x) * (-fn) - (cy - d.y) * ff;
+      }
+    }
+
+    d.vx = clamp((d.vx + fxSum * RL_DT) * 0.992, -380, 380);
+    d.vy = clamp((d.vy + (RL_G + fySum) * RL_DT) * 0.992, -380, 380);
+    d.omega = clamp((d.omega + (tauSum / 1550) * RL_DT) * 0.94, -9, 9);
+    d.x += d.vx * RL_DT; d.y += d.vy * RL_DT; d.theta += d.omega * RL_DT;
+    if (d.y > RL_GROUND - 10) { d.y = RL_GROUND - 10; if (d.vy > 0) d.vy = 0; }
+    if (d.x < 34) { d.x = 34; d.vx = Math.max(0, d.vx); }
+
+    const isBad = task === 'bow'
+      ? (bodyHit || d.theta < -1.38 || d.theta > 0.85)
+      : (bodyHit || Math.abs(d.theta) > 1.12);
+    if (isBad) { d.fallen = true; d.fallSteps++; }
+    if (!bodyHit && Math.abs(d.theta) < 0.44) d.uprightSteps++;
+
+    const lift = Math.max(0, (RL_GROUND - 58) - d.y);
+    d.maxYUp = Math.max(d.maxYUp, lift);
+
+    const allAir = (frontG + rearG) === 0;
+    if (allAir && !d.fallen) d.airTime += RL_DT;
+    if (allAir && !d.wasAir && !d.fallen) d.jumpCycles++;
+    d.wasAir = allAir;
+
+    const frontLift = Math.max(0, RL_GROUND - frontFootMaxY);
+    d.bowingNow = !d.fallen && rearG >= 1 && frontG === 0 && frontLift > 22 && d.theta < -0.18;
+    if (!bodyHit && rearG >= 1 && d.theta < -0.04 && d.theta > -1.32) {
+      d.maxFrontLift = Math.max(d.maxFrontLift, frontLift);
+      d.frontLiftSum += (frontLift * 1.4 + (-d.theta) * 35) * RL_DT;
+      if (frontG === 0 && frontLift > 22 && d.theta < -0.18) {
+        d.bowHold += RL_DT * (1 + frontLift * 0.05);
+      }
+    }
+    if (frontG === 0 && d.theta < -0.08 && !bodyHit) d.frontAirTime += RL_DT;
+    if (rearG >= 1 && !bodyHit) d.rearGroundTime += RL_DT;
+  }
+
+  function rlScoreDog(d, task, rw, steps) {
+    let goal = 0, stab = 0;
+    if (task === 'walk') {
+      goal = clamp(d.x - d.startX, -40, 420) * 0.95;
+      stab = (d.uprightSteps / Math.max(1, steps)) * 120 - (d.fallen ? 250 : 0) - d.fallSteps * 1.1;
+    } else if (task === 'bow') {
+      goal = d.bowHold * 110 + d.maxFrontLift * 3.8 + d.frontLiftSum * 2.8 + d.frontAirTime * 24;
+      // When anti-fall is active, falling heavily discounts bow score so the elite stays clean & upright!
+      if (d.fallen && rw.stable > 0.25) goal *= 0.22;
+      stab = (d.rearGroundTime / 3.25) * 90 - (d.fallen ? 240 : 0) - d.fallSteps * 1.8 - Math.abs(d.x - d.startX) * 0.3;
+    } else {
+      goal = d.maxYUp * 3.8 + d.airTime * 55 + Math.min(4, d.jumpCycles) * 32;
+      if (d.fallen && rw.stable > 0.25) goal *= 0.25;
+      stab = (d.uprightSteps / Math.max(1, steps)) * 115 - (d.fallen ? 250 : 0) - d.fallSteps * 1.1 - Math.abs(d.x - d.startX) * 0.25;
+    }
+    d.score = goal * rw.goal + stab * rw.stable - d.effort * 2.2 * rw.energy;
+    return d.score;
+  }
+
+  const rl = {
+    task: 'walk',
+    gen: 1,
+    totalFalls: 0,
+    step: 0,
+    playing: true,
+    solo: false,
+    policies: [],
+    dogs: [],
+    bestIdx: 0,
+    history: [],
+    rw: { goal: 1.0, stable: 1.0, energy: 0.4 }
+  };
+
+  function rlGetRw() {
+    rl.rw = {
+      goal: Number(rwGoalEl.value) / 100,
+      stable: Number(rwStableEl.value) / 100,
+      energy: Number(rwEnergyEl.value) / 100
+    };
+    rwGoalVal.textContent = `${rwGoalEl.value}%`;
+    rwStableVal.textContent = `${rwStableEl.value}%`;
+    rwEnergyVal.textContent = `${rwEnergyEl.value}%`;
+  }
+
+  function rlStartGeneration(policies) {
+    rl.policies = policies;
+    rl.dogs = policies.map(p => rlCreateDog(p, rl.task));
+    rl.step = 0;
+    rl.bestIdx = 0;
+  }
+
+  function rlInitTask(task) {
+    rl.task = task;
+    rl.gen = 1;
+    rl.totalFalls = 0;
+    rl.history = [];
+    rlSim2RealBanner.style.display = 'none';
+    rlStartGeneration(Array.from({ length: RL_POP }, rlRandomPolicy));
+    rlUpdateStatus();
+    rlDrawChart();
+  }
+
+  function rlEvolveFromFinishedDogs() {
+    rl.dogs.forEach(d => {
+      if (d.fallen && !d.fallCounted) { d.fallCounted = true; rl.totalFalls++; }
+      rlScoreDog(d, rl.task, rl.rw, RL_EP_STEPS);
+    });
+    const ranked = [...rl.dogs].sort((a, b) => b.score - a.score);
+    const best = ranked[0];
+    const avg = ranked.reduce((s, d) => s + d.score, 0) / ranked.length;
+    rl.history.push({ gen: rl.gen, best: best.score, avg });
+    if (rl.history.length > 80) rl.history.shift();
+
+    const elites = ranked.slice(0, 4).map(d => d.policy);
+    const sigma = Math.max(0.16, 0.62 * Math.pow(0.95, rl.gen));
+    // Keep 4 elites + 2 fresh random explorers so it never gets stuck!
+    const nextPop = [...elites, rlRandomPolicy(), rlRandomPolicy()];
+    while (nextPop.length < RL_POP) {
+      const parent = elites[Math.floor(Math.random() * elites.length)];
+      nextPop.push(rlMutate(parent, sigma));
+    }
+    rl.gen++;
+    rlStartGeneration(nextPop);
+    rlUpdateStatus(best);
+    rlDrawChart();
+  }
+
+  function rlFastEvolve(count) {
+    rlGetRw();
+    for (let k = 0; k < count; k++) {
+      for (let s = rl.step; s < RL_EP_STEPS; s++) {
+        for (let i = 0; i < RL_POP; i++) rlStepDog(rl.dogs[i], rl.task);
+      }
+      rlEvolveFromFinishedDogs();
+    }
+    rl.playing = true;
+    rlPlayBtn.textContent = '⏸ 暂停';
+  }
+
+  function rlUpdateStatus(lastBest) {
+    rlGenLbl.textContent = `${rl.gen * RL_POP}次试错`;
+    rlGenVal.textContent = `${rl.gen} 代`;
+    rlFallsVal.textContent = `${rl.totalFalls} 次`;
+    if (lastBest) {
+      rlBestVal.textContent = `${Math.round(lastBest.score)} 分`;
+      rlBestVal.style.color = lastBest.fallen ? 'var(--warn)' : lastBest.score > 160 ? 'var(--ok)' : 'var(--accent)';
+      if (rl.rw.stable === 0 && lastBest.fallen) {
+        rlInsight.textContent = '😈 AI 钻空子啦！防摔分=0，它干脆翻倒/扑街骗高分！';
+      } else if (rl.gen <= 3) {
+        rlInsight.textContent = `第 ${rl.gen} 代：大家还在疯狂摔跤，试着点“+20 代”或“+100 代”！`;
+      } else if (!lastBest.fallen && lastBest.score > 170) {
+        const msg = rl.task === 'walk' ? '学霸自己摸索出稳稳前进的步态啦！'
+          : rl.task === 'bow' ? '学霸稳稳抬高前爪作揖拜年啦！（可点“近看学霸”放大）'
+          : '学霸学会用力起跳并稳稳落地啦！';
+        rlInsight.textContent = `🎉 第 ${rl.gen} 代：${msg}`;
+      } else {
+        rlInsight.textContent = `第 ${rl.gen} 代：已经摔倒 ${rl.totalFalls} 次，学霸正在把秘籍传给下一代…`;
+      }
+    } else {
+      rlBestVal.textContent = '--';
+      rlBestVal.style.color = 'var(--accent)';
+      rlInsight.textContent = '第 1 代：16 只机器狗正在随机乱试…';
+    }
+  }
+
+  function rlDrawChart() {
+    const cs = getComputedStyle(document.documentElement);
+    const accent = cs.getPropertyValue('--accent').trim();
+    const muted = cs.getPropertyValue('--muted').trim();
+    const border = cs.getPropertyValue('--border').trim();
+    const w = rlChart.width, h = rlChart.height;
+    cCtx.clearRect(0, 0, w, h);
+
+    cCtx.fillStyle = muted;
+    cCtx.font = '11px sans-serif';
+    cCtx.fillText('得分进化曲线（蓝=学霸，灰=平均）', 8, 13);
+
+    if (rl.history.length < 2) {
+      cCtx.fillStyle = muted;
+      cCtx.fillText('点“+20 代”或“+100 代”看曲线爬升 →', 8, 44);
+      return;
+    }
+
+    const vals = rl.history.flatMap(p => [p.best, p.avg]);
+    const lo = Math.min(...vals, 0), hi = Math.max(...vals, 100);
+    const span = Math.max(10, hi - lo);
+    const padL = 8, padR = 8, padT = 20, padB = 8;
+    const xOf = idx => padL + (idx / (rl.history.length - 1)) * (w - padL - padR);
+    const yOf = v => h - padB - ((v - lo) / span) * (h - padT - padB);
+
+    const y0 = yOf(0);
+    cCtx.strokeStyle = border; cCtx.lineWidth = 1;
+    cCtx.beginPath(); cCtx.moveTo(padL, y0); cCtx.lineTo(w - padR, y0); cCtx.stroke();
+
+    cCtx.setLineDash([3, 3]);
+    cCtx.strokeStyle = muted; cCtx.lineWidth = 1.5;
+    cCtx.beginPath();
+    rl.history.forEach((p, idx) => { const x = xOf(idx), y = yOf(p.avg); idx === 0 ? cCtx.moveTo(x, y) : cCtx.lineTo(x, y); });
+    cCtx.stroke();
+    cCtx.setLineDash([]);
+
+    cCtx.strokeStyle = accent; cCtx.lineWidth = 2.5;
+    cCtx.beginPath();
+    rl.history.forEach((p, idx) => { const x = xOf(idx), y = yOf(p.best); idx === 0 ? cCtx.moveTo(x, y) : cCtx.lineTo(x, y); });
+    cCtx.stroke();
+  }
+
+  function rlDrawDog(d, isLeader, colors) {
+    rCtx.save();
+    rCtx.globalAlpha = isLeader ? 1.0 : d.fallen ? 0.28 : 0.20;
+
+    const order = [1, 3, 0, 2];
+    for (const idx of order) {
+      const f = d.feet[idx];
+      if (!f) continue;
+      const isFar = idx === 1 || idx === 3;
+      rCtx.strokeStyle = isLeader ? (isFar ? colors.muted : colors.text) : (d.fallen ? colors.bad : colors.muted);
+      rCtx.lineWidth = isLeader ? 6.5 : 4;
+      rCtx.lineCap = 'round';
+      rCtx.lineJoin = 'round';
+      rCtx.beginPath();
+      rCtx.moveTo(f.hx, f.hy); rCtx.lineTo(f.kx, f.ky); rCtx.lineTo(f.x, f.drawY);
+      rCtx.stroke();
+      if (isLeader) {
+        rCtx.fillStyle = f.g ? colors.ok : colors.warn;
+        rCtx.beginPath(); rCtx.arc(f.x, f.drawY, 4.5, 0, Math.PI * 2); rCtx.fill();
+      }
+    }
+
+    rCtx.translate(d.x, d.y);
+    rCtx.rotate(d.theta);
+    const strokeCol = d.fallen ? colors.bad : isLeader ? colors.accent : colors.muted;
+    rCtx.fillStyle = colors.surface;
+    rCtx.strokeStyle = strokeCol;
+    rCtx.lineWidth = isLeader ? 3 : 1.5;
+    rCtx.beginPath(); rCtx.roundRect(-RL_BODY_HALF - 4, -12, (RL_BODY_HALF + 4) * 2, 24, 9); rCtx.fill(); rCtx.stroke();
+    rCtx.beginPath(); rCtx.roundRect(RL_BODY_HALF - 6, -24, 30, 22, 8); rCtx.fill(); rCtx.stroke();
+    if (isLeader) {
+      rCtx.fillStyle = strokeCol;
+      rCtx.beginPath(); rCtx.arc(RL_BODY_HALF + 14, -13, 3.8, 0, Math.PI * 2); rCtx.fill();
+    }
+    rCtx.restore();
+
+    if (isLeader) {
+      rCtx.fillStyle = d.fallen ? colors.bad : (d.bowingNow ? colors.ok : colors.accent);
+      rCtx.font = 'bold 11px sans-serif';
+      rCtx.textAlign = 'center';
+      const tag = d.fallen ? '✕ 摔倒!' : (d.bowingNow ? '🎉 抬爪作揖中!' : '★ 本代学霸');
+      const tagY = d.bowingNow ? d.y - 54 : d.y - 38;
+      rCtx.fillText(tag, d.x, Math.max(38, tagY));
+      rCtx.textAlign = 'left';
+    }
+  }
+
+  function stepAndDrawRL() {
+    if (rl.playing) {
+      for (let i = 0; i < RL_POP; i++) {
+        rlStepDog(rl.dogs[i], rl.task);
+        if (rl.dogs[i].fallen && !rl.dogs[i].fallCounted) {
+          rl.dogs[i].fallCounted = true;
+          rl.totalFalls++;
+          rlFallsVal.textContent = `${rl.totalFalls} 次`;
+        }
+      }
+      rl.step++;
+      let bestI = 0, bestS = -1e9;
+      for (let i = 0; i < RL_POP; i++) {
+        const s = rlScoreDog(rl.dogs[i], rl.task, rl.rw, rl.step);
+        if (s > bestS) { bestS = s; bestI = i; }
+      }
+      rl.bestIdx = bestI;
+      if (rl.step >= RL_EP_STEPS) {
+        rlEvolveFromFinishedDogs();
+      }
+    }
+
+    const cs = getComputedStyle(document.documentElement);
+    const colors = {
+      accent: cs.getPropertyValue('--accent').trim(),
+      ok: cs.getPropertyValue('--ok').trim(),
+      warn: cs.getPropertyValue('--warn').trim(),
+      bad: cs.getPropertyValue('--bad').trim(),
+      text: cs.getPropertyValue('--text').trim(),
+      muted: cs.getPropertyValue('--muted').trim(),
+      border: cs.getPropertyValue('--border').trim(),
+      surface: cs.getPropertyValue('--surface').trim(),
+      surfAlt: cs.getPropertyValue('--surface-alt').trim()
+    };
+    const w = rlCanvas.width, h = rlCanvas.height;
+    rCtx.clearRect(0, 0, w, h);
+
+    // On gen>1, dog 0 is always the prior-generation champion (so solo closeup stays steady & clear!)
+    const leader = (rl.solo && rl.gen > 1) ? rl.dogs[0] : rl.dogs[rl.bestIdx];
+    const zoom = rl.solo ? 1.38 : 1.0;
+    const camX = rl.solo
+      ? leader.x - (w / zoom) * 0.48
+      : (rl.task === 'walk' ? Math.max(0, leader.x - 240) : 0);
+
+    rCtx.save();
+    if (rl.solo) {
+      // Zoom anchored near the ground so the robot dog stays nicely framed
+      rCtx.translate(0, h - h * zoom + 22);
+      rCtx.scale(zoom, zoom);
+    }
+
+    // Ground & ruler ticks
+    rCtx.fillStyle = colors.surfAlt;
+    rCtx.fillRect(0, RL_GROUND, w / zoom + 200, h);
+    rCtx.strokeStyle = colors.border;
+    rCtx.lineWidth = 2.5;
+    rCtx.beginPath(); rCtx.moveTo(-100, RL_GROUND); rCtx.lineTo(w / zoom + 200, RL_GROUND); rCtx.stroke();
+
+    rCtx.fillStyle = colors.muted;
+    rCtx.font = '11px monospace';
+    const startTick = Math.floor(camX / 80) * 80;
+    for (let gx = startTick; gx < camX + w / zoom + 80; gx += 80) {
+      const sx = gx - camX;
+      rCtx.strokeStyle = colors.border; rCtx.lineWidth = 1;
+      rCtx.beginPath(); rCtx.moveTo(sx, RL_GROUND); rCtx.lineTo(sx, RL_GROUND + 10); rCtx.stroke();
+      if (rl.task === 'walk' && gx >= 80) {
+        rCtx.fillText(`${((gx - 80) / 80).toFixed(1)}m`, sx - 10, RL_GROUND + 24);
+      }
+    }
+
+    // Task target cue line
+    if (rl.task === 'jump') {
+      rCtx.setLineDash([5, 5]);
+      rCtx.strokeStyle = colors.ok; rCtx.lineWidth = 1.8;
+      rCtx.beginPath(); rCtx.moveTo(0, 114); rCtx.lineTo(w / zoom + 80, 114); rCtx.stroke();
+      rCtx.setLineDash([]);
+      rCtx.fillStyle = colors.ok; rCtx.font = 'bold 11px sans-serif';
+      rCtx.fillText('目标起跳高度线', 14, 108);
+    } else if (rl.task === 'bow') {
+      rCtx.setLineDash([5, 5]);
+      rCtx.strokeStyle = colors.ok; rCtx.lineWidth = 1.6;
+      rCtx.beginPath(); rCtx.moveTo(0, RL_GROUND - 34); rCtx.lineTo(w / zoom + 80, RL_GROUND - 34); rCtx.stroke();
+      rCtx.setLineDash([]);
+      rCtx.fillStyle = colors.ok; rCtx.font = 'bold 11px sans-serif';
+      rCtx.fillText('前爪过此线 = 作揖得分', 14, RL_GROUND - 40);
+    }
+
+    // Draw dogs in world coordinates
+    rCtx.save();
+    rCtx.translate(-camX, 0);
+    if (!rl.solo) {
+      for (let i = 0; i < RL_POP; i++) {
+        if (i !== rl.bestIdx) rlDrawDog(rl.dogs[i], false, colors);
+      }
+    }
+    rlDrawDog(leader, true, colors);
+    rCtx.restore();
+    rCtx.restore();
+
+    // Top HUD (unscaled so text stays crisp!)
+    const fallenNow = rl.dogs.filter(d => d.fallen).length;
+    rCtx.fillStyle = colors.muted;
+    rCtx.font = '12px sans-serif';
+    const taskNames = { walk: '向前稳稳走', bow: '抬前爪作揖', jump: '原地起跳' };
+    rCtx.fillText(`${taskNames[rl.task]} · 第 ${rl.gen} 代 · ${rl.solo ? '放大特写学霸' : '16只并行'}`, 14, 20);
+    rCtx.fillStyle = fallenNow > 0 ? colors.bad : colors.ok;
+    rCtx.font = 'bold 12px sans-serif';
+    rCtx.fillText(`本代已摔倒：${fallenNow} / ${RL_POP} 只`, 290, 20);
+
+    const pct = rl.step / RL_EP_STEPS;
+    rCtx.fillStyle = colors.border; rCtx.fillRect(w - 118, 11, 104, 8);
+    rCtx.fillStyle = colors.accent; rCtx.fillRect(w - 118, 11, 104 * pct, 8);
+  }
+
+  // Controls binding
+  rlTaskBtns.forEach(b => b.addEventListener('click', () => {
+    rlTaskBtns.forEach(x => x.classList.toggle('active-tab', x === b));
+    rlInitTask(b.dataset.task);
+  }));
+  rlPlayBtn.addEventListener('click', () => {
+    rl.playing = !rl.playing;
+    rlPlayBtn.textContent = rl.playing ? '⏸ 暂停' : '▶ 继续';
+  });
+  document.getElementById('rlFast20Btn').addEventListener('click', () => rlFastEvolve(20));
+  document.getElementById('rlFast100Btn').addEventListener('click', () => rlFastEvolve(100));
+  document.getElementById('rlResetBtn').addEventListener('click', () => rlInitTask(rl.task));
+  rlSoloBtn.addEventListener('click', () => {
+    rl.solo = !rl.solo;
+    rlSoloBtn.textContent = rl.solo ? '👁 看全部 16 只' : '🔍 近看学霸';
+    rlSoloBtn.classList.toggle('active-tab', rl.solo);
+  });
+  [rwGoalEl, rwStableEl, rwEnergyEl].forEach(el => el.addEventListener('input', rlGetRw));
+  rlHackBtn.addEventListener('click', () => {
+    const isHacked = Number(rwStableEl.value) === 0;
+    if (isHacked) {
+      rwGoalEl.value = 100; rwStableEl.value = 100; rwEnergyEl.value = 40;
+      rlHackBtn.textContent = '😈 关掉防摔（奖励漏洞）';
+      rlHackBtn.classList.add('danger');
+      rlHackBtn.classList.remove('active-tab');
+    } else {
+      rwGoalEl.value = 140; rwStableEl.value = 0; rwEnergyEl.value = 0;
+      rlHackBtn.textContent = '✅ 恢复正常规则';
+      rlHackBtn.classList.remove('danger');
+      rlHackBtn.classList.add('active-tab');
+    }
+    rlGetRw();
+    rlInitTask(rl.task);
+    rlFastEvolve(20);
+  });
+  rlDeployBtn.addEventListener('click', () => {
+    const cues = {
+      walk: '现在请看讲台上的真机器狗——现场向前小跑验证！',
+      bow: '现在请看讲台上的真机器狗——现场作揖/握手拜年！',
+      jump: '现在请看讲台上的真机器狗——现场表演跳跃特技！'
+    };
+    rlDeployText.textContent = cues[rl.task];
+    rlSim2RealBanner.style.display = 'block';
+  });
+  rlGetRw();
+  rlInitTask('walk');
+
+  /* ========== 8. ANIMATION LOOP (ONLY RUNS ACTIVE SLIDE) ========== */
+  let rafId = null;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function loop() {
+    if (cur === 3) drawWaveFrame();
+    else if (cur === 6) stepAndDrawBalance();
+    else if (cur === 8) stepAndDrawRL();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function syncActiveSims() {
+    if (cur !== 3 && typeof stopVoiceAudio === 'function') stopVoiceAudio();
+    const needsLoop = [3, 6, 8].includes(cur);
+    if (needsLoop && !rafId) {
+      if (reducedMotion) {
+        if (cur === 3) drawWaveFrame();
+        if (cur === 6) stepAndDrawBalance();
+        if (cur === 8) stepAndDrawRL();
+      } else {
+        rafId = requestAnimationFrame(loop);
+      }
+    } else if (!needsLoop && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  // Restore hash slide if opened with #slide-N
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  showSlide(m ? Number(m[1]) - 1 : 0);
+  renderTimer();
+})();
+</script>
+</body>
+</html>
