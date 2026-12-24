@@ -61,23 +61,27 @@ body {
 .progress-track { height: 4px; background: var(--surface-alt); width: 100%; flex: 0 0 auto; }
 .progress-fill { height: 100%; background: var(--accent); width: 8.33%; transition: width 180ms ease; }
 
-/* Main slide stage */
+/* Main slide stage — Big-Screen Auto-Fit Widescreen */
 .stage {
   flex: 1 1 auto;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 20px 10px;
-  overflow-y: auto;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface);
 }
 .slide {
   display: none;
-  width: 100%;
-  max-width: 1120px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px 28px;
+  width: 1180px;
+  max-width: none;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 18px 36px;
+  transform-origin: center center;
 }
 .slide.active { display: block; }
 
@@ -284,7 +288,7 @@ canvas.sim {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 7px 18px;
   background: var(--surface);
   border-top: 1px solid var(--border);
 }
@@ -330,11 +334,11 @@ canvas.sim {
 .toc-item:hover { background: var(--surface-alt); border-color: var(--border); }
 .toc-item.current { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 
-/* Responsive */
-@media (max-width: 820px) {
-  .stage { padding: 12px; }
-  .slide { padding: 18px 16px; }
-  .grid-2, .grid-2-wide, .grid-3, .grid-4, .pipe-grid { grid-template-columns: 1fr; }
+/* Responsive: portrait mobile falls back to normal vertical scroll */
+@media (max-width: 759px) {
+  .stage { padding: 12px; overflow-y: auto; align-items: flex-start; background: var(--bg); }
+  .slide { width: 100%; padding: 18px 16px; transform: none !important; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .grid-2, .grid-2-wide, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .telemetry { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -366,8 +370,8 @@ canvas.sim {
           <h3>今天要一起解开的 3 个大问号</h3>
           <div class="stack" style="gap:8px; margin-top:8px;">
             <div><strong>问号 1：</strong>它的“眼睛、耳朵、肌肉和大脑”分别藏在哪里？</div>
-            <div><strong>问号 2：</strong>它怎么听懂我们说话，为什么什么问题都能回答？</div>
-            <div><strong>问号 3：</strong>四条腿站稳、小跑和翻跟头到底难在哪里？</div>
+            <div><strong>问号 2：</strong>AI 大脑为什么什么问题都能回答？</div>
+            <div><strong>问号 3：</strong>四条腿站稳、小跑和学动作到底难在哪里？</div>
           </div>
         </div>
         <div class="row">
@@ -435,25 +439,25 @@ canvas.sim {
       <button class="mission-card" data-jump="3">
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
           <span class="badge accent">第二站</span>
-          <span class="badge">第 4–6 页</span>
+          <span class="badge">第 4–5 页</span>
         </div>
-        <div class="m-title">听懂话 &amp; AI 大脑</div>
-        <div class="m-sub">声音怎么变文字？大语言模型怎么猜词回答？</div>
+        <div class="m-title">AI 大脑怎么回答问题</div>
+        <div class="m-sub">大语言模型怎么“猜词接龙”？现场考考它！</div>
       </button>
 
-      <button class="mission-card" data-jump="6">
+      <button class="mission-card" data-jump="5">
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
           <span class="badge accent">第三站</span>
-          <span class="badge">第 7–9 页</span>
+          <span class="badge">第 6–8 页</span>
         </div>
         <div class="m-title">平衡 &amp; 现场驯狗</div>
         <div class="m-sub">推它为什么不倒？现场训练 16 只虚拟狗学动作！</div>
       </button>
 
-      <button class="mission-card" data-jump="9">
+      <button class="mission-card" data-jump="8">
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
           <span class="badge ok">第四站</span>
-          <span class="badge">第 10 页</span>
+          <span class="badge">第 9 页</span>
         </div>
         <div class="m-title">未来的机器狗</div>
         <div class="m-sub">它们还能帮人类去救援、导盲、探险！</div>
@@ -556,47 +560,8 @@ canvas.sim {
     </div>
   </section>
 
-  <!-- SLIDE 4: SPEECH PROCESSING ANIMATION -->
-  <section class="slide" data-title="4. 动态演示：它怎么听懂我们说话？" data-min="3">
-    <span class="kicker">第二站 · 语音处理动态演示</span>
-    <h2>一句话传进耳朵后，发生了什么？</h2>
-
-    <div class="row" style="margin:8px 0 14px;" id="voicePresets">
-      <button class="active-tab" data-idx="0">“你好，祝大家元旦快乐！”（右边）</button>
-      <button data-idx="1">“为什么天空是蓝色的？”（正前方）</button>
-      <button data-idx="2">“坐下，握个手！”（左边）</button>
-      <button class="primary" id="playVoiceBtn">🔊 播放声音</button>
-      <button id="micVoiceBtn">🎤 对着说话</button>
-    </div>
-
-    <div class="grid-2">
-      <div class="viz-box" style="padding:14px;">
-        <canvas id="waveCanvas" class="sim" width="480" height="220" aria-label="真实音节声波与声源定位动画"></canvas>
-        <div class="row" style="margin-top:10px; width:100%; justify-content:space-between;">
-          <span class="badge accent" id="voiceDirBadge">声源方向：右侧 +42°</span>
-          <span class="badge" id="voiceStageBadge">准备就绪</span>
-        </div>
-      </div>
-
-      <div class="panel stack" style="justify-content:space-between; padding:18px;">
-        <div>
-          <div class="m-label" style="font-size:13px; color:var(--muted);">① 声音 → 转成文字（ASR）</div>
-          <div id="voiceTextOut" style="font-size:21px; font-weight:700; margin-top:6px; min-height:34px;">“你好，祝大家元旦快乐！”</div>
-        </div>
-        <div>
-          <div class="m-label" style="font-size:13px; color:var(--muted);">② 大脑分诊（判断去哪里）</div>
-          <div id="voiceRouteOut" class="badge accent" style="margin-top:8px; font-size:15px;">交给：AI 聊天大脑 + 拜年动作</div>
-        </div>
-        <div>
-          <div class="m-label" style="font-size:13px; color:var(--muted);">③ 机器狗回应（声音 / 动作）</div>
-          <div id="voiceReplyOut" style="font-size:17px; color:var(--text); margin-top:6px;">“元旦快乐呀！祝同学们新的一年天天开心！”</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 5: LLM NEXT-WORD PLAYGROUND -->
-  <section class="slide" data-title="5. 动态演示：AI 大脑怎么“猜”出答案？" data-min="3">
+  <!-- SLIDE 4: LLM NEXT-WORD PLAYGROUND -->
+  <section class="slide" data-title="4. 动态演示：AI 大脑怎么“猜”出答案？" data-min="4">
     <span class="kicker">第二站 · 大语言模型（LLM）</span>
     <h2>为什么它什么都会答？秘密是“超级词语接龙”！</h2>
 
@@ -628,8 +593,8 @@ canvas.sim {
     </div>
   </section>
 
-  <!-- SLIDE 6: LIVE Q&A WITH DOG -->
-  <section class="slide" data-title="6. 现场考考机器狗！" data-min="3">
+  <!-- SLIDE 5: LIVE Q&A WITH DOG -->
+  <section class="slide" data-title="5. 现场考考机器狗！" data-min="4">
     <span class="kicker">第二站 · 现场互动时间</span>
     <h2>现在请 2 位同学，自由向机器狗提问！</h2>
     <p class="lead">科普知识、脑筋急转弯、数学题、编小故事——什么都可以考它！</p>
@@ -658,8 +623,8 @@ canvas.sim {
     </div>
   </section>
 
-  <!-- SLIDE 7: BALANCE & CENTER OF MASS SIM -->
-  <section class="slide" data-title="7. 物理仿真：推它一下为什么不倒？" data-min="3">
+  <!-- SLIDE 6: BALANCE & CENTER OF MASS SIM -->
+  <section class="slide" data-title="6. 物理仿真：推它一下为什么不倒？" data-min="3">
     <span class="kicker">第三站 · 站立与平衡仿真</span>
     <h2>推它一下为什么不倒？秘密是“救回重心”！</h2>
 
@@ -705,7 +670,7 @@ canvas.sim {
   </section>
 
   <!-- SLIDE 8: HOW WE TRAIN ROBOTS (MICRODUCK & SIM2REAL) -->
-  <section class="slide" data-title="8. 科学家怎么教机器人学动作？" data-min="2">
+  <section class="slide" data-title="7. 科学家怎么教机器人学动作？" data-min="2">
     <span class="kicker">第三站 · 强化学习（Sim2Real）</span>
     <h2>动作不是写死的，是它在电脑里“自己练出来的”！</h2>
 
@@ -737,7 +702,7 @@ canvas.sim {
   </section>
 
   <!-- SLIDE 9: REAL LIVE 16-DOG PHYSICS + RL EVOLUTION LAB -->
-  <section class="slide" data-title="9. 现场 AI 驯狗实验室" data-min="6">
+  <section class="slide" data-title="8. 现场 AI 驯狗实验室" data-min="6">
     <span class="kicker">第三站 · 16 只机器狗真实物理实时训练</span>
     <h2>现场训练机器狗：看它摔倒几百次学会新动作！</h2>
 
@@ -803,7 +768,7 @@ canvas.sim {
   </section>
 
   <!-- SLIDE 10: FUTURE APPLICATIONS & CLOSING -->
-  <section class="slide" data-title="10. 未来猜想 & 元旦快乐！" data-min="3">
+  <section class="slide" data-title="9. 未来猜想 & 元旦快乐！" data-min="3">
     <span class="kicker">第四站 · 科学向善</span>
     <h2>除了陪我们玩，机器狗还能帮哪些大忙？</h2>
 
@@ -860,7 +825,7 @@ canvas.sim {
 
   <div class="bar-group">
     <button id="prevBtn" aria-label="上一页">← 上一页</button>
-    <span class="count" id="slideCount">1 / 10</span>
+    <span class="count" id="slideCount">1 / 9</span>
     <button id="nextBtn" class="primary" aria-label="下一页">下一页 →</button>
   </div>
 </footer>
@@ -885,7 +850,26 @@ canvas.sim {
   const themeBtn = document.getElementById('themeBtn');
   const startDeckBtn = document.getElementById('startDeckBtn');
 
+  const stageEl = document.getElementById('stage');
   let cur = 0;
+
+  function fitSlideToViewport() {
+    const active = slides[cur];
+    if (!active) return;
+    if (window.innerWidth < 760) {
+      active.style.transform = '';
+      return;
+    }
+    active.style.transform = 'none';
+    const availW = Math.max(320, stageEl.clientWidth - 28);
+    const availH = Math.max(240, stageEl.clientHeight - 16);
+    const natW = active.offsetWidth || 1180;
+    const natH = Math.max(580, active.scrollHeight);
+    const scale = Math.min(availW / natW, availH / natH);
+    active.style.transform = `scale(${scale.toFixed(4)})`;
+  }
+  window.addEventListener('resize', fitSlideToViewport);
+  document.addEventListener('fullscreenchange', () => setTimeout(fitSlideToViewport, 60));
 
   // Build TOC
   slides.forEach((s, idx) => {
@@ -898,13 +882,18 @@ canvas.sim {
 
   function showSlide(n) {
     cur = Math.max(0, Math.min(slides.length - 1, n));
-    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+    slides.forEach((s, k) => {
+      s.classList.toggle('active', k === cur);
+      if (k !== cur) s.style.transform = '';
+    });
     progressFill.style.width = `${((cur + 1) / slides.length) * 100}%`;
     slideCount.textContent = `${cur + 1} / ${slides.length}`;
     prevBtn.disabled = cur === 0;
     nextBtn.disabled = cur === slides.length - 1;
     [...tocList.children].forEach((el, k) => el.classList.toggle('current', k === cur));
     location.hash = `slide-${cur + 1}`;
+    fitSlideToViewport();
+    requestAnimationFrame(fitSlideToViewport);
     syncActiveSims();
   }
 
@@ -1053,424 +1042,6 @@ canvas.sim {
   });
   partBtns.forEach(b => b.addEventListener('click', () => selectPart(b.dataset.part)));
   selectPart('eyes');
-
-  /* ========== 4. SLIDE 4: SPEECH PROCESSING ANIMATION ========== */
-  const VOICE_CASES = [
-    {
-      text: '“你好，祝大家元旦快乐！”',
-      dir: '右侧 +42°',
-      angle: 42,
-      route: '交给：AI 聊天大脑 + 拜年动作',
-      reply: '“元旦快乐呀！祝同学们新的一年天天开心、越来越聪明！”',
-      // [centerPos(0..1), width, amplitude, pitchFreq, syllableLabel]
-      bursts: [
-        [0.09, 0.042, 0.65, 1.0, '你'],
-        [0.17, 0.048, 0.85, 0.85, '好'],
-        [0.34, 0.040, 0.58, 1.15, '祝'],
-        [0.43, 0.044, 0.72, 1.05, '大'],
-        [0.52, 0.042, 0.68, 1.25, '家'],
-        [0.64, 0.046, 0.88, 1.35, '元'],
-        [0.73, 0.048, 0.96, 1.45, '旦'],
-        [0.83, 0.048, 1.00, 1.55, '快'],
-        [0.92, 0.050, 0.90, 1.30, '乐']
-      ]
-    },
-    {
-      text: '“为什么天空是蓝色的？”',
-      dir: '正前方 0°',
-      angle: 0,
-      route: '交给：大语言模型（LLM 百科大脑）',
-      reply: '“太阳光里有七种颜色，蓝光穿过大气层最容易散开，所以我们看到蓝天！”',
-      bursts: [
-        [0.08, 0.042, 0.72, 0.95, '为'],
-        [0.16, 0.036, 0.45, 0.80, '什'],
-        [0.24, 0.038, 0.48, 0.75, '么'],
-        [0.38, 0.052, 0.96, 1.25, '天'],
-        [0.49, 0.054, 0.92, 1.30, '空'],
-        [0.61, 0.034, 0.42, 0.90, '是'],
-        [0.71, 0.050, 0.86, 1.40, '蓝'],
-        [0.81, 0.044, 0.76, 1.60, '色'],
-        [0.91, 0.048, 0.82, 1.85, '的?']
-      ]
-    },
-    {
-      text: '“坐下，握个手！”',
-      dir: '左侧 -38°',
-      angle: -38,
-      route: '交给：运动小脑（直接控制 12 个关节）',
-      reply: '“收到指令！后腿弯曲坐稳，抬起右前腿——你好呀！”',
-      bursts: [
-        [0.14, 0.052, 0.98, 0.82, '坐'],
-        [0.26, 0.056, 0.92, 0.72, '下'],
-        [0.60, 0.050, 0.96, 1.15, '握'],
-        [0.71, 0.036, 0.42, 0.95, '个'],
-        [0.83, 0.060, 1.00, 1.35, '手!']
-      ]
-    }
-  ];
-  const waveCanvas = document.getElementById('waveCanvas');
-  const wCtx = waveCanvas.getContext('2d');
-  const voiceDirBadge = document.getElementById('voiceDirBadge');
-  const voiceStageBadge = document.getElementById('voiceStageBadge');
-  const voiceTextOut = document.getElementById('voiceTextOut');
-  const voiceRouteOut = document.getElementById('voiceRouteOut');
-  const voiceReplyOut = document.getElementById('voiceReplyOut');
-  const voicePresetBtns = [...document.querySelectorAll('#voicePresets button[data-idx]')];
-  const playVoiceBtn = document.getElementById('playVoiceBtn');
-  const micVoiceBtn = document.getElementById('micVoiceBtn');
-
-  let voiceIdx = 0, voiceStep = 3, voiceTimer = null, voiceTimeouts = [], wavePhase = 0;
-  let voiceAudioCtx = null, voicePlayStart = 0, voicePlayDur = 1800, voiceSpeaking = false;
-  let micStream = null, micAnalyser = null, micData = null, micActive = false;
-  let voiceFlowRunId = 0;
-
-  function ensureVoiceAudioCtx() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    if (!voiceAudioCtx) voiceAudioCtx = new AC();
-    if (voiceAudioCtx.state === 'suspended') voiceAudioCtx.resume().catch(() => {});
-    return voiceAudioCtx;
-  }
-
-  function pickZhVoice() {
-    if (!('speechSynthesis' in window)) return null;
-    const voices = window.speechSynthesis.getVoices() || [];
-    return voices.find(v => /zh[-_]?CN/i.test(v.lang) && /Xiaoxiao|Yunxi|Yaoyao|Tingting|Google/i.test(v.name))
-      || voices.find(v => /zh[-_]?CN/i.test(v.lang))
-      || voices.find(v => /^zh/i.test(v.lang))
-      || null;
-  }
-  if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-    window.speechSynthesis.onvoiceschanged = () => { pickZhVoice(); };
-  }
-
-  // Fallback syllable-timed formant synth (works even without OS TTS voices)
-  function playSyllableSynth(bursts, totalSec, pitchScale = 1.0) {
-    const ctx = ensureVoiceAudioCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime + 0.03;
-    bursts.forEach(([cPos, cW, cAmp, cFreq]) => {
-      const t0 = now + cPos * totalSec;
-      const dur = Math.max(0.08, cW * totalSec * 2.1);
-      const osc = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc2.type = 'sine';
-      const baseHz = 210 * cFreq * pitchScale;
-      osc.frequency.setValueAtTime(baseHz, t0);
-      osc.frequency.exponentialRampToValueAtTime(baseHz * 1.08, t0 + dur * 0.7);
-      osc2.frequency.setValueAtTime(baseHz * 2.02, t0);
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.linearRampToValueAtTime(0.11 * cAmp, t0 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(gain); osc2.connect(gain); gain.connect(ctx.destination);
-      osc.start(t0); osc2.start(t0);
-      osc.stop(t0 + dur + 0.02); osc2.stop(t0 + dur + 0.02);
-    });
-  }
-
-  function playChime() {
-    const ctx = ensureVoiceAudioCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    [587.3, 880].forEach((hz, idx) => {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(hz, now + idx * 0.07);
-      g.gain.setValueAtTime(0.0001, now + idx * 0.07);
-      g.gain.linearRampToValueAtTime(0.07, now + idx * 0.07 + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.14);
-      osc.connect(g); g.connect(ctx.destination);
-      osc.start(now + idx * 0.07);
-      osc.stop(now + idx * 0.07 + 0.16);
-    });
-  }
-
-  function speakChinese(rawText, opts, onDone) {
-    const clean = rawText.replace(/[“”"]/g, '');
-    if ('speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(clean);
-        u.lang = 'zh-CN';
-        const v = pickZhVoice();
-        if (v) u.voice = v;
-        u.rate = opts.rate || 0.98;
-        u.pitch = opts.pitch || 1.0;
-        let finished = false;
-        const done = () => { if (!finished) { finished = true; onDone && onDone(); } };
-        u.onend = done;
-        u.onerror = done;
-        // Safety fallback timer in case browser suppresses onend
-        const guard = setTimeout(done, opts.maxMs || 4500);
-        voiceTimeouts.push(guard);
-        window.speechSynthesis.speak(u);
-        return true;
-      } catch (_) {}
-    }
-    return false;
-  }
-
-  function stopMic() {
-    micActive = false;
-    if (micStream) {
-      micStream.getTracks().forEach(t => t.stop());
-      micStream = null;
-    }
-    micAnalyser = null;
-    micData = null;
-    if (micVoiceBtn) {
-      micVoiceBtn.textContent = '🎤 对着说话';
-      micVoiceBtn.classList.remove('active-tab');
-    }
-  }
-
-  function stopVoiceAudio() {
-    voiceFlowRunId++;
-    clearInterval(voiceTimer); voiceTimer = null;
-    voiceTimeouts.forEach(id => clearTimeout(id));
-    voiceTimeouts = [];
-    voiceSpeaking = false;
-    if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); } catch (_) {}
-    }
-    stopMic();
-  }
-
-  async function toggleMic() {
-    if (micActive) {
-      stopMic();
-      setVoiceCase(voiceIdx);
-      return;
-    }
-    stopVoiceAudio();
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      voiceStageBadge.textContent = '当前浏览器不支持麦克风';
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const ctx = ensureVoiceAudioCtx();
-      if (!ctx) { stream.getTracks().forEach(t => t.stop()); return; }
-      const src = ctx.createMediaStreamSource(stream);
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 1024;
-      src.connect(analyser);
-      micStream = stream;
-      micAnalyser = analyser;
-      micData = new Uint8Array(analyser.fftSize);
-      micActive = true;
-      micVoiceBtn.textContent = '⏹ 停止收声';
-      micVoiceBtn.classList.add('active-tab');
-      voiceDirBadge.textContent = '麦克风实时收声中';
-      voiceStageBadge.textContent = '🎤 请对着电脑大声说话！';
-      voiceTextOut.textContent = '（正在实时绘制你的声音波形…）';
-      voiceRouteOut.textContent = '对着电脑喊一句试试，声音越大波峰越高！';
-      voiceReplyOut.textContent = '点上方任意一句指令，即可切换回机器狗语音演示。';
-    } catch (_) {
-      voiceStageBadge.textContent = '未开启麦克风权限';
-    }
-  }
-
-  function setVoiceCase(idx) {
-    voiceIdx = idx;
-    const c = VOICE_CASES[idx];
-    voicePresetBtns.forEach((b, k) => b.classList.toggle('active-tab', k === idx));
-    voiceDirBadge.textContent = `声源方向：${c.dir}`;
-    setVoiceStep(3);
-  }
-  function setVoiceStep(step) {
-    voiceStep = step;
-    const c = VOICE_CASES[voiceIdx];
-    const names = ['① 正在收声 & 定位方向', '② 声波切片 → 转文字', '③ 大脑分诊', '④ 机器狗开口回应'];
-    voiceStageBadge.textContent = names[step];
-    voiceTextOut.textContent = step >= 1 ? c.text : '（正在听你说话，捕捉空气震动声波…）';
-    voiceRouteOut.textContent = step >= 2 ? c.route : '等待文字输入…';
-    voiceReplyOut.textContent = step >= 3 ? c.reply : '正在组织回复…';
-  }
-  function playVoiceFlow() {
-    stopVoiceAudio();
-    const runId = voiceFlowRunId;
-    const c = VOICE_CASES[voiceIdx];
-    voiceDirBadge.textContent = `声源方向：${c.dir}`;
-    wavePhase = 0;
-    voicePlayStart = performance.now();
-    voicePlayDur = Math.max(1500, c.bursts.length * 230);
-    voiceSpeaking = true;
-    setVoiceStep(0);
-
-    const advanceAfterAsk = () => {
-      if (runId !== voiceFlowRunId) return;
-      voiceSpeaking = false;
-      setVoiceStep(1);
-      voiceTimeouts.push(setTimeout(() => {
-        if (runId !== voiceFlowRunId) return;
-        setVoiceStep(2);
-      }, 650));
-      voiceTimeouts.push(setTimeout(() => {
-        if (runId !== voiceFlowRunId) return;
-        setVoiceStep(3);
-      }, 1350));
-    };
-
-    const hasVoices = ('speechSynthesis' in window) && (window.speechSynthesis.getVoices().length > 0 || !navigator.webdriver);
-    if (hasVoices && speakChinese(c.text, { rate: 0.96, pitch: 1.0, maxMs: 4200 }, advanceAfterAsk)) {
-      // Real Chinese TTS is speaking the command!
-    } else {
-      playSyllableSynth(c.bursts, voicePlayDur / 1000, 1.0);
-      voiceTimeouts.push(setTimeout(advanceAfterAsk, voicePlayDur));
-    }
-  }
-  voicePresetBtns.forEach(b => b.addEventListener('click', () => { setVoiceCase(Number(b.dataset.idx)); playVoiceFlow(); }));
-  playVoiceBtn.addEventListener('click', playVoiceFlow);
-  micVoiceBtn.addEventListener('click', toggleMic);
-  setVoiceCase(0);
-
-  function drawWaveFrame() {
-    const cs = getComputedStyle(document.documentElement);
-    const accent = cs.getPropertyValue('--accent').trim();
-    const ok = cs.getPropertyValue('--ok').trim();
-    const border = cs.getPropertyValue('--border').trim();
-    const muted = cs.getPropertyValue('--muted').trim();
-    const text = cs.getPropertyValue('--text').trim();
-    const w = waveCanvas.width, h = waveCanvas.height;
-    wCtx.clearRect(0, 0, w, h);
-
-    const vc = VOICE_CASES[voiceIdx];
-    const waveX0 = 14, waveX1 = 312, waveSpan = waveX1 - waveX0, midY = 104;
-
-    // Baseline
-    wCtx.strokeStyle = border;
-    wCtx.lineWidth = 1;
-    wCtx.beginPath(); wCtx.moveTo(waveX0, midY); wCtx.lineTo(waveX1, midY); wCtx.stroke();
-
-    // LIVE MICROPHONE REAL OSCILLOSCOPE MODE!
-    if (micActive && micAnalyser && micData) {
-      micAnalyser.getByteTimeDomainData(micData);
-      let peak = 0;
-      wCtx.strokeStyle = ok;
-      wCtx.lineWidth = 2.2;
-      wCtx.beginPath();
-      const step = micData.length / waveSpan;
-      for (let i = 0; i <= waveSpan; i += 2) {
-        const v = (micData[Math.min(micData.length - 1, Math.floor(i * step))] - 128) / 128;
-        peak = Math.max(peak, Math.abs(v));
-        const y = midY + clamp(v * 2.2, -1, 1) * 72;
-        if (i === 0) wCtx.moveTo(waveX0 + i, y); else wCtx.lineTo(waveX0 + i, y);
-      }
-      wCtx.stroke();
-
-      wCtx.fillStyle = ok;
-      wCtx.font = 'bold 12px sans-serif';
-      wCtx.fillText('🎤 实时麦克风真实声波（大声喊试试！）', 14, 22);
-
-      // Right side: Live sound energy rings
-      const cx = 396, cy = 114, r = 60;
-      wCtx.strokeStyle = border;
-      wCtx.lineWidth = 1.5;
-      wCtx.beginPath(); wCtx.arc(cx, cy, r, 0, Math.PI * 2); wCtx.stroke();
-      const volR = 12 + clamp(peak * 3.2, 0, 1) * (r - 12);
-      wCtx.fillStyle = cs.getPropertyValue('--ok-soft').trim();
-      wCtx.beginPath(); wCtx.arc(cx, cy, volR, 0, Math.PI * 2); wCtx.fill();
-      wCtx.strokeStyle = ok;
-      wCtx.lineWidth = 2.5;
-      wCtx.beginPath(); wCtx.arc(cx, cy, volR, 0, Math.PI * 2); wCtx.stroke();
-      wCtx.fillStyle = text;
-      wCtx.font = 'bold 13px sans-serif';
-      wCtx.textAlign = 'center';
-      wCtx.fillText(`音量 ${Math.min(100, Math.round(peak * 220))}%`, cx, cy + 5);
-      wCtx.font = '12px sans-serif';
-      wCtx.fillStyle = muted;
-      wCtx.fillText('真实麦克风收声', cx, cy + r + 18);
-      wCtx.textAlign = 'left';
-      return;
-    }
-
-    // Playhead synced to speech duration when speaking, gentle idle loop otherwise
-    const scanU = voiceSpeaking
-      ? clamp((performance.now() - voicePlayStart) / voicePlayDur, 0, 1)
-      : (wavePhase * 0.08) % 1;
-    const scanX = waveX0 + scanU * waveSpan;
-    wCtx.strokeStyle = voiceSpeaking ? (voiceStep === 3 ? ok : accent) : border;
-    wCtx.lineWidth = voiceSpeaking ? 1.8 : 1;
-    wCtx.setLineDash([3, 3]);
-    wCtx.beginPath(); wCtx.moveTo(scanX, 32); wCtx.lineTo(scanX, 178); wCtx.stroke();
-    wCtx.setLineDash([]);
-
-    // Realistic speech PCM-style vertical peak bars + jagged formant envelope per syllable
-    const maxH = voiceStep === 0 ? 64 : voiceStep === 3 ? 52 : 46;
-    const waveCol = voiceStep === 3 ? ok : accent;
-
-    wCtx.strokeStyle = waveCol;
-    wCtx.lineWidth = 2;
-    wCtx.beginPath();
-    for (let x = waveX0; x <= waveX1; x += 2) {
-      const u = (x - waveX0) / waveSpan;
-      let env = 0.03; // ambient room floor
-      let pitch = 1.0;
-      for (const [cPos, cW, cAmp, cFreq] of vc.bursts) {
-        const d = (u - cPos) / cW;
-        const g = Math.exp(-0.5 * d * d) * cAmp;
-        if (g > env) { env = g; pitch = cFreq; }
-      }
-      // Subtle live shimmer near scan playhead
-      const nearScan = Math.exp(-Math.pow((u - scanU) * 14, 2));
-      const liveBoost = 0.86 + 0.24 * nearScan;
-      // Realistic multi-harmonic speech carrier (fundamental + 2nd/3rd formants)
-      const t = u * 92 * pitch;
-      const carrier = Math.sin(t + wavePhase * 0.9) * 0.55
-        + Math.sin(t * 2.37 - wavePhase * 1.4) * 0.30
-        + Math.sin(t * 4.81 + wavePhase * 2.1) * 0.15;
-      const y = midY + carrier * env * maxH * liveBoost;
-      if (x === waveX0) wCtx.moveTo(x, y); else wCtx.lineTo(x, y);
-    }
-    wCtx.stroke();
-
-    // Syllable labels aligned right underneath each real speech burst!
-    wCtx.font = 'bold 12px sans-serif';
-    wCtx.textAlign = 'center';
-    for (const [cPos, , , , lbl] of vc.bursts) {
-      const lx = waveX0 + cPos * waveSpan;
-      const lit = Math.abs(cPos - scanU) < 0.07;
-      wCtx.fillStyle = lit ? waveCol : muted;
-      wCtx.fillText(lbl, lx, 198);
-    }
-    wCtx.textAlign = 'left';
-
-    wCtx.fillStyle = muted;
-    wCtx.font = '12px sans-serif';
-    wCtx.fillText('真实音节声波（不同指令波形不同）', 14, 22);
-
-    // Right side: Mic array direction radar
-    const cx = 396, cy = 114, r = 60;
-    wCtx.strokeStyle = border;
-    wCtx.lineWidth = 1.5;
-    wCtx.beginPath(); wCtx.arc(cx, cy, r, 0, Math.PI * 2); wCtx.stroke();
-    wCtx.beginPath(); wCtx.arc(cx, cy, r * 0.52, 0, Math.PI * 2); wCtx.stroke();
-    for (let k = 0; k < 6; k++) {
-      const a = (k / 6) * Math.PI * 2;
-      wCtx.fillStyle = muted;
-      wCtx.beginPath(); wCtx.arc(cx + Math.cos(a) * 18, cy + Math.sin(a) * 18, 3, 0, Math.PI * 2); wCtx.fill();
-    }
-    const rad = ((vc.angle - 90) * Math.PI) / 180;
-    wCtx.strokeStyle = accent;
-    wCtx.lineWidth = 4;
-    wCtx.beginPath(); wCtx.moveTo(cx, cy); wCtx.lineTo(cx + Math.cos(rad) * (r - 4), cy + Math.sin(rad) * (r - 4)); wCtx.stroke();
-    wCtx.fillStyle = accent;
-    wCtx.beginPath(); wCtx.arc(cx + Math.cos(rad) * (r - 4), cy + Math.sin(rad) * (r - 4), 6.5, 0, Math.PI * 2); wCtx.fill();
-    wCtx.fillStyle = text;
-    wCtx.font = 'bold 12px sans-serif';
-    wCtx.textAlign = 'center';
-    wCtx.fillText('环形耳朵定位', cx, 22);
-    wCtx.fillStyle = muted;
-    wCtx.font = '11px sans-serif';
-    wCtx.fillText(vc.dir, cx, 198);
-    wCtx.textAlign = 'left';
-
-    wavePhase += 0.10;
-  }
 
   /* ========== 5. SLIDE 6: LLM NEXT-WORD PREDICTION ========== */
   const LLM_DATA = {
@@ -2344,20 +1915,17 @@ canvas.sim {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function loop() {
-    if (cur === 3) drawWaveFrame();
-    else if (cur === 6) stepAndDrawBalance();
-    else if (cur === 8) stepAndDrawRL();
+    if (cur === 5) stepAndDrawBalance();
+    else if (cur === 7) stepAndDrawRL();
     rafId = requestAnimationFrame(loop);
   }
 
   function syncActiveSims() {
-    if (cur !== 3 && typeof stopVoiceAudio === 'function') stopVoiceAudio();
-    const needsLoop = [3, 6, 8].includes(cur);
+    const needsLoop = [5, 7].includes(cur);
     if (needsLoop && !rafId) {
       if (reducedMotion) {
-        if (cur === 3) drawWaveFrame();
-        if (cur === 6) stepAndDrawBalance();
-        if (cur === 8) stepAndDrawRL();
+        if (cur === 5) stepAndDrawBalance();
+        if (cur === 7) stepAndDrawRL();
       } else {
         rafId = requestAnimationFrame(loop);
       }
