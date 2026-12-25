@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="蔚蓝机器狗元旦三年级30分钟互动科普演示：身体结构、大语言模型词语接龙动画、陀螺仪平衡仿真与真实物理16狗并行强化学习实验室">
-<title>蔚蓝机器狗的秘密 · 元旦三年级科技小课堂</title>
+<meta name="description" content="智能机器狗元旦三年级30分钟互动科普演示：身体结构、大语言模型词语接龙动画、陀螺仪平衡仿真与真实物理16狗并行强化学习实验室">
+<title>智能机器狗的秘密 · 元旦三年级科技小课堂</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%231664d6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -812,7 +812,7 @@ canvas.sim {
 /* Responsive: portrait mobile falls back to single-column scroll */
 @media (max-width: 759px) {
   .stage { padding: 14px; overflow-y: auto; align-items: flex-start; }
-  .slide { width: 100%; padding: 8px 4px 24px; transform: none !important; }
+  .slide { width: 100%; padding: 8px 4px 24px; zoom: 1 !important; transform: none !important; }
   .grid-2, .grid-2-wide, .grid-4, .trail-nodes, .llm-bottom, .qa-stage, .arc-grid { grid-template-columns: 1fr; height: auto; }
   .trail-map { min-height: 0; }
   .trail-svg, .arc-svg, .dot-nav { display: none; }
@@ -843,12 +843,12 @@ canvas.sim {
 <main class="stage" id="stage">
 
   <!-- SLIDE 1: COVER -->
-  <section class="slide active" data-title="1. 元旦开场：认识蔚蓝机器狗" data-min="2">
+  <section class="slide active" data-title="1. 元旦开场：认识智能机器狗" data-min="2">
     <div class="grid-2-wide">
       <div class="stack" style="gap:18px;">
         <div>
           <span class="kicker">2027 元旦科技小课堂 · 三年级互动演示</span>
-          <h1><span class="title-mark">蔚蓝机器狗<svg viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11 Q68 3 134 9 T256 7" fill="none" stroke="hsl(214 92% 74% / 0.55)" stroke-width="11" stroke-linecap="round"/></svg></span>的秘密</h1>
+          <h1><span class="title-mark">智能机器狗<svg viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11 Q68 3 134 9 T256 7" fill="none" stroke="hsl(214 92% 74% / 0.55)" stroke-width="11" stroke-linecap="round"/></svg></span>的秘密</h1>
           <p class="lead" style="margin-bottom:0;">没有骨头、没有肌肉，它怎么看路、听懂话、还能稳稳走路做特技？今天一边看<strong>真狗演示</strong>，一边揭开它身体和大脑里的秘密！</p>
         </div>
 
@@ -875,7 +875,7 @@ canvas.sim {
       </div>
 
       <div class="hero-stage">
-        <svg viewBox="0 0 420 320" width="100%" role="img" aria-label="蔚蓝机器狗欢迎插图">
+        <svg viewBox="0 0 420 320" width="100%" role="img" aria-label="智能机器狗欢迎插图">
           <!-- Organic soft sky-blue pebble hill -->
           <path d="M44 190 C30 110 102 44 204 46 C308 48 380 108 370 192 C362 266 286 292 200 288 C110 284 58 260 44 190 Z" fill="var(--accent-wash)"/>
           <!-- Restrained playful geometric accents -->
@@ -892,7 +892,7 @@ canvas.sim {
           <!-- Body -->
           <rect x="112" y="120" width="176" height="60" rx="26" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
           <rect x="148" y="136" width="96" height="26" rx="13" fill="var(--accent-soft)"/>
-          <text x="196" y="154" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent)">WEILAN AI</text>
+          <text x="196" y="154" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent)">AI 机器狗</text>
           <!-- Head -->
           <rect x="264" y="88" width="86" height="62" rx="22" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
           <!-- Visor screen -->
@@ -1447,7 +1447,7 @@ canvas.sim {
         <circle cx="16" cy="14" r="3" fill="var(--accent-contrast)" opacity="0.5"/>
         <circle cx="122" cy="16" r="3.5" fill="var(--accent-contrast)" opacity="0.55"/>
         <path d="M108 8 L110 3 L112 8 L117 10 L112 12 L110 17 L108 12 L103 10 Z" fill="var(--accent-contrast)" opacity="0.65"/>
-        <!-- Happy waving Weilan dog silhouette -->
+        <!-- Happy waving robot dog silhouette -->
         <path d="M26 44 L18 58" stroke="var(--accent-contrast)" stroke-width="5.5" stroke-linecap="round"/>
         <path d="M44 44 L38 58" stroke="var(--accent-contrast)" stroke-width="5.5" stroke-linecap="round"/>
         <path d="M72 44 L80 58" stroke="var(--accent-contrast)" stroke-width="5.5" stroke-linecap="round"/>
@@ -1513,21 +1513,47 @@ canvas.sim {
 
   const stageEl = document.getElementById('stage');
   let cur = 0;
+  let currentSlideScale = 1;
+  const supportsCssZoom = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('zoom', '1');
+
+  function syncHiDpiCanvas(canvas, ctx, logicalW, logicalH) {
+    const dpr = window.devicePixelRatio || 1;
+    const ratio = Math.min(4, Math.max(2, dpr * Math.max(1, currentSlideScale)));
+    const pw = Math.round(logicalW * ratio);
+    const ph = Math.round(logicalH * ratio);
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw;
+      canvas.height = ph;
+    }
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    return { w: logicalW, h: logicalH };
+  }
 
   function fitSlideToViewport() {
     const active = slides[cur];
     if (!active) return;
     if (window.innerWidth < 760) {
+      currentSlideScale = 1;
+      active.style.zoom = '';
       active.style.transform = '';
       return;
     }
+    active.style.zoom = '';
     active.style.transform = 'none';
     const availW = Math.max(320, stageEl.clientWidth - 28);
     const availH = Math.max(240, stageEl.clientHeight - 16);
     const natW = active.offsetWidth || 1180;
     const natH = Math.max(580, active.scrollHeight);
     const scale = Math.min(availW / natW, availH / natH);
-    active.style.transform = `scale(${scale.toFixed(4)})`;
+    currentSlideScale = scale;
+    if (supportsCssZoom) {
+      active.style.zoom = scale.toFixed(4);
+      active.style.transform = '';
+    } else {
+      active.style.transform = `scale(${scale.toFixed(4)})`;
+    }
+    if (typeof drawBalance === 'function' && cur === 5) drawBalance();
+    if (typeof drawRL === 'function' && cur === 7) { drawRL(); drawRLChart(); }
   }
   window.addEventListener('resize', fitSlideToViewport);
   document.addEventListener('fullscreenchange', () => setTimeout(fitSlideToViewport, 60));
@@ -1552,7 +1578,7 @@ canvas.sim {
     cur = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, k) => {
       s.classList.toggle('active', k === cur);
-      if (k !== cur) s.style.transform = '';
+      if (k !== cur) { s.style.zoom = ''; s.style.transform = ''; }
     });
     progressFill.style.width = `${((cur + 1) / slides.length) * 100}%`;
     slideCount.textContent = `${cur + 1} / ${slides.length}`;
@@ -1605,13 +1631,13 @@ canvas.sim {
 
   // Theme toggle (persisted + respects prefers-color-scheme)
   const root = document.documentElement;
-  const savedTheme = localStorage.getItem('weilan-deck-theme');
+  const savedTheme = localStorage.getItem('robot-dog-deck-theme');
   if (savedTheme) root.setAttribute('data-theme', savedTheme);
   else if (matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
   themeBtn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    localStorage.setItem('weilan-deck-theme', next);
+    localStorage.setItem('robot-dog-deck-theme', next);
   });
 
   // Fullscreen toggle
@@ -1916,7 +1942,7 @@ canvas.sim {
     const border = cs.getPropertyValue('--border').trim();
     const surfAlt = cs.getPropertyValue('--surface-alt').trim();
 
-    const w = balCanvas.width, h = balCanvas.height;
+    const { w, h } = syncHiDpiCanvas(balCanvas, bCtx, 540, 292);
     bCtx.clearRect(0, 0, w, h);
 
     const cx = w / 2, groundY = 232;
@@ -1976,7 +2002,7 @@ canvas.sim {
     draw2SegLeg(lHipX, lHipY, lx, ly, -1);
     draw2SegLeg(rHipX, rHipY, rx, ry, 1);
 
-    // Body & cute front-facing Weilan robot dog head
+    // Body & cute front-facing robot dog head
     bCtx.save();
     bCtx.translate(bx, by);
     bCtx.rotate(bodyAngle);
@@ -2369,7 +2395,7 @@ canvas.sim {
     const accent = cs.getPropertyValue('--accent').trim();
     const muted = cs.getPropertyValue('--muted').trim();
     const border = cs.getPropertyValue('--border').trim();
-    const w = rlChart.width, h = rlChart.height;
+    const { w, h } = syncHiDpiCanvas(rlChart, cCtx, 290, 72);
     cCtx.clearRect(0, 0, w, h);
 
     cCtx.fillStyle = muted;
@@ -2487,7 +2513,7 @@ canvas.sim {
       surface: cs.getPropertyValue('--surface').trim(),
       surfAlt: cs.getPropertyValue('--surface-alt').trim()
     };
-    const w = rlCanvas.width, h = rlCanvas.height;
+    const { w, h } = syncHiDpiCanvas(rlCanvas, rCtx, 560, 258);
     rCtx.clearRect(0, 0, w, h);
 
     // On gen>1, dog 0 is always the prior-generation champion (so solo closeup stays steady & clear!)
