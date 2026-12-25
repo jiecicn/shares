@@ -3,47 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="蔚蓝机器狗元旦三年级30分钟互动科普演示：身体结构、语音与大语言模型动画、陀螺仪平衡与真实物理16狗并行强化学习实验室">
+<meta name="description" content="蔚蓝机器狗元旦三年级30分钟互动科普演示：身体结构、大语言模型词语接龙动画、陀螺仪平衡仿真与真实物理16狗并行强化学习实验室">
 <title>蔚蓝机器狗的秘密 · 元旦三年级科技小课堂</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231664d6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%231664d6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root {
-  --bg: hsl(210 25% 98%);
+  --bg: hsl(210 38% 98%);
   --surface: hsl(0 0% 100%);
-  --surface-alt: hsl(214 24% 94%);
-  --border: hsl(214 18% 84%);
-  --text: hsl(220 26% 14%);
-  --muted: hsl(218 12% 42%);
+  --surface-alt: hsl(213 34% 94%);
+  --dot: hsl(216 28% 84%);
+  --border: hsl(214 22% 86%);
+  --border-subtle: hsl(214 24% 91%);
+  --text: hsl(222 28% 13%);
+  --muted: hsl(220 14% 39%);
   --accent: hsl(217 85% 48%);
-  --accent-soft: hsl(217 85% 95%);
+  --accent-deep: hsl(217 85% 38%);
+  --accent-soft: hsl(217 88% 92%);
+  --accent-wash: hsl(216 90% 96%);
   --accent-contrast: hsl(0 0% 100%);
-  --ok: hsl(148 64% 34%);
-  --ok-soft: hsl(148 60% 93%);
-  --warn: hsl(34 90% 42%);
-  --warn-soft: hsl(38 92% 93%);
-  --bad: hsl(356 72% 48%);
-  --bad-soft: hsl(356 75% 94%);
-  --radius: 10px;
+  --ok: hsl(152 64% 30%);
+  --ok-soft: hsl(150 58% 92%);
+  --warn: hsl(32 88% 37%);
+  --warn-soft: hsl(38 90% 92%);
+  --bad: hsl(354 74% 46%);
+  --bad-soft: hsl(355 78% 93%);
+  --pop-shadow: 0 12px 32px hsl(217 35% 18% / 0.14);
   --space: 8px;
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
   --font: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 [data-theme="dark"] {
-  --bg: hsl(222 24% 9%);
-  --surface: hsl(222 20% 13%);
-  --surface-alt: hsl(222 18% 18%);
-  --border: hsl(222 15% 26%);
-  --text: hsl(216 20% 93%);
-  --muted: hsl(216 12% 66%);
-  --accent: hsl(217 90% 62%);
-  --accent-soft: hsl(217 45% 20%);
-  --accent-contrast: hsl(222 24% 9%);
-  --ok: hsl(148 58% 52%);
-  --ok-soft: hsl(148 35% 18%);
-  --warn: hsl(38 90% 58%);
-  --warn-soft: hsl(38 40% 19%);
-  --bad: hsl(356 80% 64%);
-  --bad-soft: hsl(356 42% 20%);
+  --bg: hsl(222 26% 9%);
+  --surface: hsl(222 22% 13%);
+  --surface-alt: hsl(222 19% 18%);
+  --dot: hsl(220 16% 20%);
+  --border: hsl(222 16% 25%);
+  --border-subtle: hsl(222 16% 20%);
+  --text: hsl(216 24% 94%);
+  --muted: hsl(216 14% 68%);
+  --accent: hsl(217 90% 64%);
+  --accent-deep: hsl(217 90% 54%);
+  --accent-soft: hsl(217 44% 22%);
+  --accent-wash: hsl(217 36% 16%);
+  --accent-contrast: hsl(222 26% 9%);
+  --ok: hsl(150 62% 54%);
+  --ok-soft: hsl(150 34% 17%);
+  --warn: hsl(38 92% 60%);
+  --warn-soft: hsl(36 40% 18%);
+  --bad: hsl(355 82% 66%);
+  --bad-soft: hsl(355 40% 19%);
+  --pop-shadow: 0 14px 36px hsl(222 45% 4% / 0.45);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -51,17 +63,18 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  line-height: 1.5;
+  line-height: 1.55;
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Top progress bar */
-.progress-track { height: 4px; background: var(--surface-alt); width: 100%; flex: 0 0 auto; }
-.progress-fill { height: 100%; background: var(--accent); width: 8.33%; transition: width 180ms ease; }
+.progress-track { height: 4px; background: var(--border-subtle); width: 100%; flex: 0 0 auto; }
+.progress-fill { height: 100%; background: var(--accent); width: 11.11%; transition: width 220ms ease; border-radius: 0 4px 4px 0; }
 
-/* Main slide stage — Big-Screen Auto-Fit Widescreen */
+/* Full-bleed responsive widescreen stage */
 .stage {
   flex: 1 1 auto;
   position: relative;
@@ -70,92 +83,160 @@ body {
   justify-content: center;
   padding: 0;
   overflow: hidden;
-  background: var(--surface);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.1px);
+  background-size: 24px 24px;
 }
 .slide {
   display: none;
   width: 1180px;
   max-width: none;
   flex-shrink: 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 18px 36px;
+  padding: 24px 44px;
   transform-origin: center center;
 }
-.slide.active { display: block; }
+.slide.active { display: block; animation: slideIn 200ms ease; }
+@keyframes slideIn {
+  from { opacity: 0.25; transform-origin: center center; }
+  to { opacity: 1; }
+}
+
+/* Playful restrained micro-animations */
+@keyframes tailWag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(12deg); }
+}
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.7; }
+  70% { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+@keyframes wavePulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.95; }
+}
+@keyframes tokPop {
+  from { transform: scale(0.88); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+.dog-tail { transform-origin: 96px 124px; animation: tailWag 1.7s ease-in-out infinite; }
+.dog-bubble { animation: bubbleFloat 3.2s ease-in-out infinite; }
+.wave-1 { animation: wavePulse 1.8s ease-in-out infinite; }
+.wave-2 { animation: wavePulse 1.8s ease-in-out 0.35s infinite; }
 
 /* Typography */
 .kicker {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 4px 10px;
-  border-radius: 6px;
-  margin-bottom: 10px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
 }
-h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.2; margin: 0 0 12px; }
-h2 { font-size: clamp(22px, 2.8vw, 32px); line-height: 1.25; margin: 0 0 12px; }
-h3 { font-size: 18px; line-height: 1.3; margin: 0 0 8px; }
+.kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+h1 {
+  font-size: clamp(36px, 4.5vw, 54px);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+.title-mark {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+.title-mark svg {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  width: calc(100% + 8px);
+  height: 14px;
+  z-index: -1;
+}
+h2 {
+  font-size: clamp(25px, 3vw, 35px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  margin: 0 0 14px;
+}
+h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
 p { margin: 0 0 12px; font-size: 17px; color: var(--muted); }
-.lead { font-size: clamp(17px, 1.8vw, 21px); color: var(--muted); margin-bottom: 20px; }
+.lead { font-size: clamp(17px, 1.8vw, 20px); color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
 strong { color: var(--text); }
 
 /* Layout helpers (8px grid) */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.grid-2-wide { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 20px; align-items: stretch; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.stack { display: flex; flex-direction: column; gap: 12px; }
-.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.grid-2-wide { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.96fr); gap: 32px; align-items: center; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
-/* Flat panels */
-.panel {
+/* Flat semantic washes (zero drop-shadows) */
+.wash {
   background: var(--surface-alt);
-  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 16px 20px;
 }
-.panel-plain {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-}
+.wash-accent { background: var(--accent-wash); }
+.wash-ok { background: var(--ok-soft); }
+.wash-warn { background: var(--warn-soft); }
+.wash-bad { background: var(--bad-soft); }
+
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  font-weight: 600;
-  padding: 3px 10px;
+  font-weight: 700;
+  padding: 4px 12px;
   border-radius: 999px;
   background: var(--surface-alt);
-  border: 1px solid var(--border);
-  color: var(--text);
+  color: var(--muted);
 }
-.badge.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
-.badge.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
-.badge.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
-.badge.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge.ok { background: var(--ok-soft); color: var(--ok); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.bad { background: var(--bad-soft); color: var(--bad); }
+.badge.accent { background: var(--accent-soft); color: var(--accent); }
 
-/* Buttons & inputs */
+/* Pill buttons & inputs */
 button {
   font: inherit;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  padding: 8px 14px;
-  border-radius: 8px;
-  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 140ms ease;
 }
-button:hover { border-color: var(--accent); color: var(--accent); }
+button:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 button:focus-visible, input:focus-visible, select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -165,14 +246,15 @@ button.primary {
   color: var(--accent-contrast);
   border-color: var(--accent);
 }
-button.primary:hover { filter: brightness(1.06); color: var(--accent-contrast); }
+button.primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--accent-contrast); }
 button.active-tab {
   background: var(--accent);
   color: var(--accent-contrast);
   border-color: var(--accent);
 }
 button.active-tab:hover {
-  filter: brightness(1.06);
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
   color: var(--accent-contrast);
 }
 button.active-tab strong,
@@ -182,141 +264,533 @@ button.active-tab span {
 button.danger {
   background: var(--bad-soft);
   color: var(--bad);
-  border-color: var(--bad);
+  border-color: transparent;
 }
-button.small { font-size: 13px; padding: 5px 10px; }
+button.danger:hover { border-color: var(--bad); color: var(--bad); }
+button.small { font-size: 13px; padding: 6px 13px; }
 label { font-size: 14px; font-weight: 600; color: var(--text); }
-input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+input[type="range"] { accent-color: var(--accent); cursor: pointer; width: 100%; }
 
-/* Tables */
-table { width: 100%; border-collapse: collapse; font-size: 16px; }
-th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-th { background: var(--surface-alt); font-weight: 700; color: var(--text); }
-td { color: var(--text); }
-td.muted-cell { color: var(--muted); }
-
-/* Anatomy SVG */
-.viz-box {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px;
+/* === SLIDE 1: Open Editorial Question List (zero rectangular boxes) === */
+.q-list { display: flex; flex-direction: column; margin: 4px 0 6px; }
+.q-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 4px;
+  border-bottom: 1px dashed var(--border);
+}
+.q-row:last-child { border-bottom: none; }
+.q-num {
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.q-text { font-size: 16.5px; color: var(--text); font-weight: 500; }
+.hero-stage {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  position: relative;
 }
-.hotspot { cursor: pointer; }
+
+/* === SLIDE 2: True Winding Board-Game Adventure Trail === */
+.trail-map {
+  position: relative;
+  margin-top: 22px;
+  min-height: 360px;
+}
+.trail-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.trail-nodes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  height: 360px;
+}
+.map-stop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 10px;
+  color: var(--text);
+  position: relative;
+  justify-content: flex-start;
+}
+.map-stop:hover { border-color: transparent; color: var(--text); transform: translateY(-4px); }
+.map-stop:hover .stop-disc { transform: scale(1.08); border-color: var(--accent); }
+.map-stop.pos-low { padding-top: 102px; }
+.map-stop.pos-high { flex-direction: column-reverse; justify-content: flex-end; padding-top: 12px; padding-bottom: 100px; }
+.stop-disc {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 800;
+  background: var(--surface);
+  color: var(--accent);
+  border: 4px solid var(--accent-soft);
+  flex-shrink: 0;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+.map-stop.is-final .stop-disc {
+  color: var(--ok);
+  border-color: var(--ok-soft);
+}
+.map-stop.is-final:hover .stop-disc { border-color: var(--ok); }
+.stop-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0;
+  max-width: 230px;
+}
+.stop-title { font-size: 19px; font-weight: 800; color: var(--text); }
+.stop-sub { font-size: 14px; color: var(--muted); font-weight: 400; line-height: 1.5; }
+.stop-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+.map-stop.is-final .stop-tag { color: var(--ok); background: var(--ok-soft); }
+
+/* === SLIDE 3: Open Circular Anatomy Spotlight (zero box wall) === */
+.anatomy-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.hotspot { cursor: pointer; outline: none; }
+.hotspot:focus { outline: none; }
+.hotspot:focus-visible circle.ring { opacity: 0.85; fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
 .hotspot circle.hit { fill: transparent; }
+.hotspot circle.pulse,
 .hotspot circle.ring,
 .hotspot circle.dot,
 .hotspot text { opacity: 0; transition: opacity 160ms ease; pointer-events: none; }
-.hotspot:hover circle.ring { opacity: 0.35; fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.hotspot:hover circle.ring { opacity: 0.45; fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.hotspot.selected circle.pulse {
+  opacity: 0.65;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 1.9s ease-out infinite;
+}
 .hotspot.selected circle.ring { opacity: 1; fill: var(--accent); stroke: var(--surface); stroke-width: 3; }
 .hotspot.selected circle.dot { opacity: 1; fill: var(--accent-contrast); }
 .hotspot.selected text { opacity: 1; font-size: 13px; font-weight: 700; fill: var(--accent); }
 
-/* LLM tokens & probability bars */
-.token-stream {
-  min-height: 68px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 20px;
-  line-height: 1.6;
+.part-spotlight {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 4px;
+}
+.part-analogy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 0 4px 16px;
+  border-left: 4px solid var(--accent);
+}
+.part-analogy .a-lbl { font-size: 13px; font-weight: 700; color: var(--accent); }
+.part-analogy .a-val { font-size: 18px; font-weight: 800; color: var(--text); }
+.part-look {
+  position: relative;
+  padding: 14px 18px;
+  border-radius: 22px 22px 22px 6px;
+  background: var(--ok-soft);
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.55;
+}
+.part-look strong { color: var(--ok); }
+
+/* === SLIDE 4: LLM Comic Thinking-Bubble Stage === */
+.llm-bubble-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 18px;
   align-items: center;
 }
-.tok { padding: 2px 8px; border-radius: 6px; background: var(--surface-alt); border: 1px solid var(--border); }
-.tok.new { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
-.prob-row { display: grid; grid-template-columns: 96px 1fr 48px; gap: 10px; align-items: center; font-size: 15px; }
-.prob-track { height: 14px; background: var(--surface-alt); border-radius: 7px; overflow: hidden; border: 1px solid var(--border); }
-.prob-fill { height: 100%; background: var(--accent); transition: width 220ms ease; }
-.prob-pct { font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: right; }
+.llm-bubble {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--accent-soft);
+  border-radius: 30px;
+  padding: 20px 24px;
+  min-height: 102px;
+  display: flex;
+  align-items: center;
+}
+.llm-bubble::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  transform: translateY(-50%);
+}
+.token-stream {
+  font-size: 23px;
+  line-height: 1.65;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tok {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 500;
+}
+.tok.new {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 700;
+  animation: tokPop 220ms ease;
+}
+.llm-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  gap: 28px;
+  align-items: start;
+  padding-top: 4px;
+}
+.prob-row { display: grid; grid-template-columns: 132px 1fr 50px; gap: 14px; align-items: center; font-size: 16px; }
+.prob-track { height: 20px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+.prob-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 240ms ease; }
+.prob-pct { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--muted); text-align: right; }
 
-/* Canvas simulators */
+/* === SLIDE 5: Classroom Quiz Show Stage === */
+.qa-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 172px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin-top: 14px;
+}
+.qa-ticket {
+  border: 2px solid transparent;
+  border-radius: 34px 34px 34px 12px;
+  padding: 26px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 12px;
+  width: 100%;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+.qa-ticket.qa-1 { background: var(--accent-wash); transform: rotate(-1.2deg); }
+.qa-ticket.qa-2 { background: var(--ok-soft); border-radius: 34px 34px 12px 34px; transform: rotate(1.2deg); }
+.qa-ticket:hover { transform: rotate(0deg) translateY(-3px); border-color: var(--accent); color: var(--text); }
+.qa-ticket.qa-2:hover { border-color: var(--ok); }
+.qa-ticket.done { opacity: 0.78; border-style: dashed; border-color: var(--ok); }
+.qa-head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; }
+.qa-num {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 800;
+  background: var(--surface);
+  color: var(--accent);
+}
+.qa-ticket.qa-2 .qa-num { color: var(--ok); }
+.qa-center-dog { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.qa-topics {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.qa-flow {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.flow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.flow-step span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === SLIDE 7: Ascending Circular Sim2Real Storybook Arc === */
+.arc-wrap {
+  position: relative;
+  margin-top: 18px;
+  padding: 12px 0 8px;
+}
+.arc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.arc-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+.arc-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 8px 12px;
+}
+.arc-step:nth-child(1) { margin-top: 56px; }
+.arc-step:nth-child(2) { margin-top: 26px; }
+.arc-step:nth-child(3) { margin-top: 0; }
+.arc-medallion {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.arc-step h3 { font-size: 22px; margin: 2px 0 0; }
+.arc-step p { font-size: 16px; margin: 0; max-width: 300px; text-wrap: balance; }
+.ref-strip {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* === SLIDES 6 & 8: Frameless Rounded Simulators & Open Consoles === */
 canvas.sim {
   width: 100%;
   height: auto;
   display: block;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 22px;
 }
-.telemetry {
+.sim-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.telemetry-pill {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 10px;
-}
-.metric {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 8px 10px;
-}
-.metric .m-label { font-size: 12px; color: var(--muted); }
-.metric .m-val { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--text); }
-
-/* Foot contact strips */
-.gait-strip { display: grid; grid-template-columns: 78px 1fr; gap: 8px; align-items: center; font-size: 13px; }
-.gait-bar { height: 12px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); position: relative; overflow: hidden; }
-.gait-state { height: 100%; width: 0%; background: var(--ok); transition: width 60ms linear; }
-
-/* Challenge cards */
-.mission-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
   background: var(--surface-alt);
-  text-align: left;
+  border-radius: 999px;
+  padding: 8px 10px;
   width: 100%;
 }
-.mission-card.done { background: var(--ok-soft); border-color: var(--ok); }
-.mission-card .m-title { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-.mission-card .m-sub { font-size: 14px; color: var(--muted); font-weight: 400; }
+.metric {
+  padding: 2px 10px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric .m-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.metric .m-val { font-family: var(--mono); font-size: 16px; font-weight: 800; color: var(--text); white-space: nowrap; margin-top: 2px; }
 
-/* Bottom control bar */
+.seg-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 999px;
+}
+.seg-bar button {
+  border-color: transparent;
+  background: transparent;
+  padding: 6px 14px;
+}
+.seg-bar button:hover { background: var(--surface); border-color: transparent; }
+.seg-bar button.active-tab { background: var(--accent); color: var(--accent-contrast); }
+
+.console-block {
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+  padding: 12px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 6px;
+}
+
+/* === SLIDE 9: Arch-Topped Future Vignettes & Curved Festive Wave === */
+.future-arch {
+  position: relative;
+  border-radius: 120px 120px 24px 24px;
+  padding: 26px 16px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.future-arch:nth-child(2) { margin-top: 16px; }
+.future-arch:nth-child(3) { margin-top: 4px; }
+.future-arch:nth-child(4) { margin-top: 18px; }
+.future-arch .f-disc {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.future-arch .badge { background: var(--surface); }
+.future-arch h3 { margin: 2px 0 0; font-size: 19px; }
+.future-arch p { margin: 0; font-size: 14.5px; color: var(--text); opacity: 0.84; line-height: 1.5; text-wrap: balance; }
+
+.closing-wave {
+  margin-top: 24px;
+  border-radius: 34px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  padding: 22px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.closing-wave strong { color: var(--accent-contrast); font-size: 24px; display: block; }
+.closing-wave .sub { font-size: 16px; opacity: 0.92; margin-top: 4px; }
+
+/* === Bottom Presenter Bar with Interactive Pill Dots === */
 .bar {
   flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 7px 18px;
+  gap: 10px;
+  padding: 8px 20px;
   background: var(--surface);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
 }
 .bar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.count { font-family: var(--mono); font-size: 14px; color: var(--muted); min-width: 64px; text-align: center; }
+.dot-nav { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; }
+.slide-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--border);
+  transition: width 180ms ease, background 180ms ease;
+}
+.slide-dot:hover { background: var(--accent); transform: none; border-color: transparent; }
+.slide-dot.active { width: 24px; background: var(--accent); }
+.count { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--muted); min-width: 50px; text-align: center; }
 .timer-pill {
   font-family: var(--mono);
   font-size: 14px;
   font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 999px;
   background: var(--surface-alt);
   color: var(--text);
 }
 
-/* Jump menu dialog */
+/* Jump menu drawer (single floating elevation) */
 .toc-panel {
   position: fixed;
-  right: 20px;
-  bottom: 64px;
+  left: 20px;
+  bottom: 62px;
   width: min(360px, calc(100vw - 32px));
   max-height: 70vh;
   overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px;
+  border-radius: 22px;
+  box-shadow: var(--pop-shadow);
+  padding: 14px;
   display: none;
   z-index: 40;
 }
@@ -324,22 +798,33 @@ canvas.sim {
 .toc-item {
   width: 100%;
   text-align: left;
-  padding: 8px 10px;
+  padding: 8px 12px;
   margin-bottom: 4px;
   font-size: 14px;
   font-weight: 500;
-  border: 1px solid transparent;
+  border: none;
+  border-radius: 12px;
   background: transparent;
 }
-.toc-item:hover { background: var(--surface-alt); border-color: var(--border); }
+.toc-item:hover { background: var(--surface-alt); transform: none; }
 .toc-item.current { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 
-/* Responsive: portrait mobile falls back to normal vertical scroll */
+/* Responsive: portrait mobile falls back to single-column scroll */
 @media (max-width: 759px) {
-  .stage { padding: 12px; overflow-y: auto; align-items: flex-start; background: var(--bg); }
-  .slide { width: 100%; padding: 18px 16px; transform: none !important; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
-  .grid-2, .grid-2-wide, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .telemetry { grid-template-columns: 1fr; }
+  .stage { padding: 14px; overflow-y: auto; align-items: flex-start; }
+  .slide { width: 100%; padding: 8px 4px 24px; transform: none !important; }
+  .grid-2, .grid-2-wide, .grid-4, .trail-nodes, .llm-bottom, .qa-stage, .arc-grid { grid-template-columns: 1fr; height: auto; }
+  .trail-map { min-height: 0; }
+  .trail-svg, .arc-svg, .dot-nav { display: none; }
+  .map-stop.pos-low, .map-stop.pos-high { padding: 10px 8px; flex-direction: column; }
+  .arc-step:nth-child(n), .future-arch:nth-child(n) { margin-top: 0; }
+  .qa-ticket.qa-1, .qa-ticket.qa-2 { transform: none; border-radius: 24px; }
+  .llm-bubble-row { grid-template-columns: 1fr; }
+  .llm-bubble::before { display: none; }
+  .closing-wave { flex-direction: column; text-align: center; }
+  .telemetry-pill { grid-template-columns: 1fr; border-radius: 20px; }
+  .metric { border-right: none; border-bottom: 1px solid var(--border); padding: 6px; }
+  .metric:last-child { border-bottom: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -347,8 +832,8 @@ canvas.sim {
 @media print {
   .bar, .progress-track, .toc-panel { display: none !important; }
   body { background: #fff; color: #000; display: block; }
-  .stage { display: block; padding: 0; }
-  .slide { display: block !important; border: none; page-break-after: always; max-width: none; padding: 16px 0; }
+  .stage { display: block; padding: 0; background: #fff; }
+  .slide { display: block !important; border: none; page-break-after: always; max-width: none; padding: 16px 0; transform: none !important; }
 }
 </style>
 </head>
@@ -360,108 +845,139 @@ canvas.sim {
   <!-- SLIDE 1: COVER -->
   <section class="slide active" data-title="1. 元旦开场：认识蔚蓝机器狗" data-min="2">
     <div class="grid-2-wide">
-      <div class="stack">
+      <div class="stack" style="gap:18px;">
         <div>
           <span class="kicker">2027 元旦科技小课堂 · 三年级互动演示</span>
-          <h1>蔚蓝机器狗的秘密</h1>
-          <p class="lead">没有骨头、没有肌肉，它怎么看路、听懂话、还能稳稳走路甚至做特技？今天我们一边看<strong>真狗演示</strong>，一边揭开它身体和大脑里的秘密！</p>
+          <h1><span class="title-mark">蔚蓝机器狗<svg viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11 Q68 3 134 9 T256 7" fill="none" stroke="hsl(214 92% 74% / 0.55)" stroke-width="11" stroke-linecap="round"/></svg></span>的秘密</h1>
+          <p class="lead" style="margin-bottom:0;">没有骨头、没有肌肉，它怎么看路、听懂话、还能稳稳走路做特技？今天一边看<strong>真狗演示</strong>，一边揭开它身体和大脑里的秘密！</p>
         </div>
-        <div class="panel">
-          <h3>今天要一起解开的 3 个大问号</h3>
-          <div class="stack" style="gap:8px; margin-top:8px;">
-            <div><strong>问号 1：</strong>它的“眼睛、耳朵、肌肉和大脑”分别藏在哪里？</div>
-            <div><strong>问号 2：</strong>AI 大脑为什么什么问题都能回答？</div>
-            <div><strong>问号 3：</strong>四条腿站稳、小跑和学动作到底难在哪里？</div>
+
+        <div class="q-list" aria-label="今天要解开的 3 个大问号">
+          <div class="q-row">
+            <span class="q-num">01</span>
+            <span class="q-text">它的“眼睛、耳朵、肌肉和大脑”分别藏在哪里？</span>
+          </div>
+          <div class="q-row">
+            <span class="q-num">02</span>
+            <span class="q-text">AI 大脑为什么什么问题都能回答？</span>
+          </div>
+          <div class="q-row">
+            <span class="q-num">03</span>
+            <span class="q-text">四条腿站稳、小跑和学动作到底难在哪里？</span>
           </div>
         </div>
-        <div class="row">
-          <span class="badge accent">时长：30 分钟</span>
-          <span class="badge ok">含现场互动仿真</span>
+
+        <div class="row" style="gap:12px;">
+          <button class="primary" id="startDeckBtn" style="padding:11px 26px; font-size:16px;">开始探险 →</button>
+          <button id="coverTimerBtn" style="padding:11px 20px;">启动 30 分钟计时</button>
+          <span class="badge ok">含现场实时仿真</span>
         </div>
       </div>
 
-      <div class="viz-box" style="padding:20px;">
-        <svg viewBox="0 0 380 280" width="100%" role="img" aria-label="蔚蓝机器狗欢迎插图">
-          <!-- Floor -->
-          <line x1="24" y1="242" x2="356" y2="242" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
+      <div class="hero-stage">
+        <svg viewBox="0 0 420 320" width="100%" role="img" aria-label="蔚蓝机器狗欢迎插图">
+          <!-- Organic soft sky-blue pebble hill -->
+          <path d="M44 190 C30 110 102 44 204 46 C308 48 380 108 370 192 C362 266 286 292 200 288 C110 284 58 260 44 190 Z" fill="var(--accent-wash)"/>
+          <!-- Restrained playful geometric accents -->
+          <circle cx="72" cy="88" r="12" fill="var(--accent-soft)"/>
+          <circle cx="364" cy="246" r="9" fill="var(--accent-soft)"/>
+          <path d="M358 84 L362 74 L366 84 L376 88 L366 92 L362 102 L358 92 L348 88 Z" fill="var(--accent-soft)"/>
+          <!-- Soft ground ellipse -->
+          <ellipse cx="206" cy="258" rx="138" ry="12" fill="var(--accent-soft)"/>
           <!-- Back legs -->
-          <path d="M120 156 L98 198 L112 238" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M242 156 L222 198 L236 238" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M136 170 L114 212 L128 252" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+          <path d="M258 170 L238 212 L252 252" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+          <!-- Tail (subtle wag) -->
+          <path class="dog-tail" d="M112 138 Q88 120 92 98" fill="none" stroke="var(--accent)" stroke-width="7.5" stroke-linecap="round"/>
           <!-- Body -->
-          <rect x="96" y="108" width="176" height="58" rx="22" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
-          <rect x="132" y="122" width="94" height="24" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-          <text x="179" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">WEILAN AI</text>
+          <rect x="112" y="120" width="176" height="60" rx="26" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
+          <rect x="148" y="136" width="96" height="26" rx="13" fill="var(--accent-soft)"/>
+          <text x="196" y="154" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent)">WEILAN AI</text>
           <!-- Head -->
-          <rect x="248" y="76" width="84" height="60" rx="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
+          <rect x="264" y="88" width="86" height="62" rx="22" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
           <!-- Visor screen -->
-          <rect x="278" y="88" width="44" height="32" rx="10" fill="var(--text)"/>
+          <rect x="294" y="100" width="46" height="34" rx="12" fill="var(--text)"/>
           <!-- Happy eyes -->
-          <path d="M289 104 Q295 96 301 104" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M306 104 Q312 96 318 104" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M305 117 Q311 108 317 117" fill="none" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M323 117 Q329 108 335 117" fill="none" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round"/>
           <!-- Ears -->
-          <path d="M266 76 L256 54 L278 68" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
-          <!-- Tail -->
-          <path d="M96 124 Q74 108 78 88" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M282 88 L272 64 L295 79" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3.2" stroke-linejoin="round"/>
           <!-- Front legs -->
-          <path d="M134 158 L116 200 L132 238" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M258 158 L278 198 L266 238" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M150 172 L132 214 L148 252" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M274 172 L294 212 L282 252" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
           <!-- Joints -->
-          <circle cx="134" cy="158" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
-          <circle cx="116" cy="200" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
-          <circle cx="258" cy="158" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
-          <circle cx="278" cy="198" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
-          <!-- Greeting bubble -->
-          <rect x="206" y="18" width="154" height="36" rx="12" fill="var(--accent)" />
-          <text x="283" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-contrast)">大家好！元旦快乐！</text>
+          <circle cx="150" cy="172" r="7.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="132" cy="214" r="6.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="274" cy="172" r="7.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="294" cy="212" r="6.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+          <!-- Greeting pill speech bubble -->
+          <g class="dog-bubble">
+            <rect x="210" y="18" width="174" height="42" rx="21" fill="var(--accent)"/>
+            <path d="M294 59 L304 72 L312 59 Z" fill="var(--accent)"/>
+            <text x="297" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent-contrast)">大家好！元旦快乐！</text>
+          </g>
         </svg>
-        <div class="row" style="margin-top:8px;">
-          <button class="primary" id="startDeckBtn">开始探险 →</button>
-          <button id="coverTimerBtn">启动 30 分钟计时</button>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 2: 30-MIN AGENDA -->
+  <!-- SLIDE 2: 30-MIN WINDING ADVENTURE MAP -->
   <section class="slide" data-title="2. 30 分钟探险地图" data-min="2">
     <span class="kicker">课程路线图 · 共 30 分钟</span>
     <h2>今天的 4 站科学探险</h2>
-    <div class="grid-4" style="margin-top:14px;">
-      <button class="mission-card" data-jump="2">
-        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-          <span class="badge accent">第一站</span>
-          <span class="badge">第 3 页</span>
-        </div>
-        <div class="m-title">认识身体结构</div>
-        <div class="m-sub">眼睛、耳朵、大脑、平衡仪、12 个关节小马达。</div>
-      </button>
+    <p class="lead" style="margin-bottom:4px;">沿着小狗的脚印，点任意一站圆盘就能直接出发！</p>
 
-      <button class="mission-card" data-jump="3">
-        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-          <span class="badge accent">第二站</span>
-          <span class="badge">第 4–5 页</span>
-        </div>
-        <div class="m-title">AI 大脑怎么回答问题</div>
-        <div class="m-sub">大语言模型怎么“猜词接龙”？现场考考它！</div>
-      </button>
+    <div class="trail-map">
+      <svg class="trail-svg" viewBox="0 0 1090 360" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Soft road ribbon -->
+        <path d="M40 154 C140 120 210 144 275 186 C350 232 455 244 545 170 C635 96 730 108 815 176 C890 234 970 226 1045 188"
+              fill="none" stroke="var(--accent-wash)" stroke-width="34" stroke-linecap="round"/>
+        <!-- Winding dashed adventure trail -->
+        <path d="M40 154 C140 120 210 144 275 186 C350 232 455 244 545 170 C635 96 730 108 815 176 C890 234 970 226 1045 188"
+              fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.55"/>
+        <!-- Paw-dot step markers along the path -->
+        <circle cx="272" cy="184" r="5" fill="var(--accent)" opacity="0.65"/>
+        <circle cx="545" cy="170" r="5" fill="var(--accent)" opacity="0.65"/>
+        <circle cx="818" cy="178" r="5" fill="var(--ok)" opacity="0.75"/>
+      </svg>
 
-      <button class="mission-card" data-jump="5">
-        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-          <span class="badge accent">第三站</span>
-          <span class="badge">第 6–8 页</span>
-        </div>
-        <div class="m-title">平衡 &amp; 现场驯狗</div>
-        <div class="m-sub">推它为什么不倒？现场训练 16 只虚拟狗学动作！</div>
-      </button>
+      <div class="trail-nodes">
+        <button class="map-stop pos-low" data-jump="2">
+          <span class="stop-disc">01</span>
+          <div class="stop-copy">
+            <div class="stop-title">认识身体结构</div>
+            <div class="stop-sub">眼睛、耳朵、大脑、平衡仪、12 个关节小马达。</div>
+            <span class="stop-tag">第 3 页 →</span>
+          </div>
+        </button>
 
-      <button class="mission-card" data-jump="8">
-        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-          <span class="badge ok">第四站</span>
-          <span class="badge">第 9 页</span>
-        </div>
-        <div class="m-title">未来的机器狗</div>
-        <div class="m-sub">它们还能帮人类去救援、导盲、探险！</div>
-      </button>
+        <button class="map-stop pos-high" data-jump="3">
+          <span class="stop-disc">02</span>
+          <div class="stop-copy">
+            <span class="stop-tag">第 4–5 页 →</span>
+            <div class="stop-title">AI 大脑怎么回答</div>
+            <div class="stop-sub">大语言模型怎么“猜词接龙”？现场考考它！</div>
+          </div>
+        </button>
+
+        <button class="map-stop pos-low" data-jump="5">
+          <span class="stop-disc">03</span>
+          <div class="stop-copy">
+            <div class="stop-title">平衡 &amp; 现场驯狗</div>
+            <div class="stop-sub">推它为什么不倒？现场训练 16 只虚拟狗学动作！</div>
+            <span class="stop-tag">第 6–8 页 →</span>
+          </div>
+        </button>
+
+        <button class="map-stop pos-high is-final" data-jump="8">
+          <span class="stop-disc">04</span>
+          <div class="stop-copy">
+            <span class="stop-tag">第 9 页 →</span>
+            <div class="stop-title">未来的机器狗</div>
+            <div class="stop-sub">它们还能帮人类去救援、导盲、去火星探险！</div>
+          </div>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -469,28 +985,31 @@ canvas.sim {
   <section class="slide" data-title="3. 身体结构：互动解剖图" data-min="4">
     <span class="kicker">第一站 · 身体结构</span>
     <h2>点一个部位，在机器狗身上找一找！</h2>
-    <div class="grid-2-wide">
-      <div class="viz-box">
-        <svg viewBox="0 0 460 300" width="100%" id="anatomySvg" role="img" aria-label="机器狗身体结构交互示意图">
-          <!-- Floor -->
-          <line x1="30" y1="264" x2="430" y2="264" stroke="var(--border)" stroke-width="2.5"/>
+    <div class="grid-2-wide" style="align-items:center;">
+      <div class="anatomy-stage">
+        <svg viewBox="0 0 470 300" width="100%" id="anatomySvg" role="img" aria-label="机器狗身体结构交互示意图">
+          <!-- Open circular studio spotlight (zero bounding box!) -->
+          <circle cx="242" cy="154" r="136" fill="var(--accent-wash)"/>
+          <circle cx="242" cy="154" r="136" fill="none" stroke="var(--accent-soft)" stroke-width="2" stroke-dasharray="8 8"/>
+          <!-- Soft ground ellipse -->
+          <ellipse cx="232" cy="264" rx="166" ry="9" fill="var(--accent-soft)"/>
           <!-- Back legs -->
           <path d="M136 168 L112 214 L126 260" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
           <path d="M294 168 L274 214 L288 260" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
           <!-- Main Chassis -->
-          <rect x="108" y="106" width="214" height="70" rx="24" fill="var(--surface)" stroke="var(--text)" stroke-width="3"/>
+          <rect x="108" y="106" width="214" height="70" rx="26" fill="var(--surface)" stroke="var(--text)" stroke-width="3"/>
           <!-- Internal Brain block -->
-          <rect x="182" y="118" width="66" height="24" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <rect x="182" y="118" width="66" height="24" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
           <text x="215" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">AI 大脑</text>
           <!-- Battery block -->
-          <rect x="128" y="146" width="96" height="22" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.8"/>
+          <rect x="128" y="146" width="96" height="22" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.8"/>
           <text x="176" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">锂电池</text>
           <!-- IMU block -->
-          <rect x="256" y="122" width="44" height="28" rx="6" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/>
+          <rect x="256" y="122" width="44" height="28" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/>
           <text x="278" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warn)">IMU</text>
           <!-- Head -->
-          <rect x="308" y="68" width="96" height="66" rx="18" fill="var(--surface)" stroke="var(--text)" stroke-width="3"/>
-          <rect x="356" y="82" width="40" height="36" rx="8" fill="var(--text)"/>
+          <rect x="308" y="68" width="96" height="66" rx="22" fill="var(--surface)" stroke="var(--text)" stroke-width="3"/>
+          <rect x="356" y="82" width="40" height="36" rx="11" fill="var(--text)"/>
           <circle cx="376" cy="100" r="9" fill="var(--accent)"/>
           <circle cx="376" cy="100" r="4" fill="var(--accent-contrast)"/>
           <!-- Mic array dots on head top -->
@@ -506,45 +1025,51 @@ canvas.sim {
           <circle cx="306" cy="172" r="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
           <circle cx="334" cy="214" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
 
-          <!-- Single-reveal Hotspots (only active dot + label is visible!) -->
+          <!-- Single-reveal Hotspots with gentle pulse ring -->
           <g class="hotspot selected" data-part="eyes" tabindex="0" role="button" aria-label="视觉眼睛">
             <circle class="hit" cx="376" cy="100" r="26"/>
+            <circle class="pulse" cx="376" cy="100" r="16"/>
             <circle class="ring" cx="376" cy="100" r="15"/>
             <circle class="dot" cx="376" cy="100" r="5"/>
             <text x="414" y="104" text-anchor="start">眼睛</text>
           </g>
           <g class="hotspot" data-part="ears" tabindex="0" role="button" aria-label="麦克风耳朵">
             <circle class="hit" cx="342" cy="68" r="26"/>
+            <circle class="pulse" cx="342" cy="68" r="16"/>
             <circle class="ring" cx="342" cy="68" r="15"/>
             <circle class="dot" cx="342" cy="68" r="5"/>
-            <text x="342" y="42" text-anchor="middle">耳朵（麦克风）</text>
+            <text x="342" y="40" text-anchor="middle">耳朵（麦克风）</text>
           </g>
           <g class="hotspot" data-part="brain" tabindex="0" role="button" aria-label="AI大脑">
             <circle class="hit" cx="215" cy="130" r="26"/>
+            <circle class="pulse" cx="215" cy="130" r="16"/>
             <circle class="ring" cx="215" cy="130" r="15"/>
             <circle class="dot" cx="215" cy="130" r="5"/>
             <text x="215" y="96" text-anchor="middle">AI 大脑</text>
           </g>
           <g class="hotspot" data-part="imu" tabindex="0" role="button" aria-label="陀螺仪平衡器">
             <circle class="hit" cx="278" cy="136" r="26"/>
+            <circle class="pulse" cx="278" cy="136" r="16"/>
             <circle class="ring" cx="278" cy="136" r="15"/>
             <circle class="dot" cx="278" cy="136" r="5"/>
             <text x="278" y="96" text-anchor="middle">陀螺仪平衡器</text>
           </g>
           <g class="hotspot" data-part="joints" tabindex="0" role="button" aria-label="12个关节电机">
             <circle class="hit" cx="334" cy="214" r="26"/>
+            <circle class="pulse" cx="334" cy="214" r="16"/>
             <circle class="ring" cx="334" cy="214" r="15"/>
             <circle class="dot" cx="334" cy="214" r="5"/>
             <text x="360" y="219" text-anchor="start">12 个关节电机</text>
           </g>
           <g class="hotspot" data-part="battery" tabindex="0" role="button" aria-label="锂电池">
             <circle class="hit" cx="176" cy="157" r="26"/>
+            <circle class="pulse" cx="176" cy="157" r="16"/>
             <circle class="ring" cx="176" cy="157" r="15"/>
             <circle class="dot" cx="176" cy="157" r="5"/>
             <text x="176" y="198" text-anchor="middle">锂电池</text>
           </g>
         </svg>
-        <div class="row" style="margin-top:8px;" id="partButtons">
+        <div class="row" style="justify-content:center;" id="partButtons">
           <button class="small active-tab" data-part="eyes">1 眼睛</button>
           <button class="small" data-part="ears">2 耳朵</button>
           <button class="small" data-part="brain">3 大脑</button>
@@ -554,7 +1079,7 @@ canvas.sim {
         </div>
       </div>
 
-      <div class="panel stack" id="partDetail">
+      <div class="part-spotlight" id="partDetail">
         <!-- Populated by JS -->
       </div>
     </div>
@@ -565,7 +1090,7 @@ canvas.sim {
     <span class="kicker">第二站 · 大语言模型（LLM）</span>
     <h2>为什么它什么都会答？秘密是“超级词语接龙”！</h2>
 
-    <div class="panel stack" style="gap:14px; margin-top:8px;">
+    <div class="stack" style="gap:20px; margin-top:8px;">
       <div class="row" style="justify-content:space-between;">
         <div class="row" id="llmPrompts">
           <button class="active-tab" data-p="sky">为什么天空是蓝色的？</button>
@@ -575,20 +1100,37 @@ canvas.sim {
         <button class="small" id="tempToggleBtn">模式：认真小老师</button>
       </div>
 
-      <div class="token-stream" id="llmStream" aria-live="polite" style="font-size:22px; min-height:74px;"></div>
-
-      <div class="panel-plain stack" style="gap:10px;">
-        <div style="font-size:15px; font-weight:700;" id="llmProbTitle">大脑正在猜下一个最合理的词：</div>
-        <div id="llmProbs" class="stack" style="gap:10px;"></div>
+      <!-- Cute thinking dog + giant comic speech bubble -->
+      <div class="llm-bubble-row">
+        <svg viewBox="0 0 92 92" width="92" height="92" aria-hidden="true">
+          <circle cx="46" cy="48" r="40" fill="var(--accent-wash)"/>
+          <path d="M26 34 L19 18 L36 28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M66 34 L73 18 L56 28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="20" y="30" width="52" height="40" rx="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.2"/>
+          <rect x="28" y="40" width="36" height="20" rx="9" fill="var(--text)"/>
+          <circle cx="39" cy="50" r="3.4" fill="var(--accent)"/>
+          <circle cx="53" cy="50" r="3.4" fill="var(--accent)"/>
+        </svg>
+        <div class="llm-bubble">
+          <div class="token-stream" id="llmStream" aria-live="polite"></div>
+        </div>
       </div>
 
-      <div class="row" style="justify-content:space-between;">
-        <div class="row">
-          <button class="primary" id="llmStepBtn">猜下一个词 →</button>
-          <button id="llmAutoBtn">▶ 自动接龙</button>
-          <button id="llmResetBtn">重置</button>
+      <!-- Split bottom: open horizontal probability bars + clean action console -->
+      <div class="llm-bottom">
+        <div class="stack" style="gap:12px;">
+          <div style="font-size:15px; font-weight:700; color:var(--muted);" id="llmProbTitle">大脑正在猜下一个最合理的词：</div>
+          <div id="llmProbs" class="stack" style="gap:12px;"></div>
         </div>
-        <span style="font-size:14px; color:var(--muted);">读过海量书 → 每次选出最合理的下一个词！（偶尔也会猜错编故事哦）</span>
+
+        <div class="stack" style="gap:12px; padding-left:16px; border-left:1px dashed var(--border);">
+          <div class="row">
+            <button class="primary" id="llmStepBtn" style="padding:10px 22px;">猜下一个词 →</button>
+            <button id="llmAutoBtn">▶ 自动接龙</button>
+            <button id="llmResetBtn">↺ 重置</button>
+          </div>
+          <p style="font-size:14.5px; margin:0; line-height:1.6;">读过海量书 → 每次算出最合理的下一个词！（偶尔也会猜错编故事哦）</p>
+        </div>
       </div>
     </div>
   </section>
@@ -597,29 +1139,63 @@ canvas.sim {
   <section class="slide" data-title="5. 现场考考机器狗！" data-min="4">
     <span class="kicker">第二站 · 现场互动时间</span>
     <h2>现在请 2 位同学，自由向机器狗提问！</h2>
-    <p class="lead">科普知识、脑筋急转弯、数学题、编小故事——什么都可以考它！</p>
+    <p class="lead" style="margin-bottom:8px;">大声说出你想考它的问题——提问完毕后可以点卡片打卡！</p>
 
-    <div class="grid-2" style="margin-top:18px;">
-      <div class="panel" style="padding:28px; text-align:center;">
-        <span class="badge accent" style="font-size:14px;">第 1 位小考官</span>
-        <h3 style="font-size:26px; margin:14px 0 8px;">自由提问</h3>
-        <p style="margin:0; font-size:16px;">大声说出你想问机器狗的任何问题！</p>
+    <div class="qa-stage">
+      <button type="button" class="qa-ticket qa-1" data-qa-ticket>
+        <div class="qa-head">
+          <span class="qa-num">1</span>
+          <span class="badge accent" data-qa-status>等待提问</span>
+        </div>
+        <h3 style="font-size:26px; margin:2px 0 0;">第 1 位小考官</h3>
+        <p style="margin:0; font-size:16px; color:var(--text); opacity:0.82;">大声说出你想问机器狗的任何问题！</p>
+      </button>
+
+      <div class="qa-center-dog">
+        <svg viewBox="0 0 160 160" width="156" height="156" role="img" aria-label="竖起耳朵听同学提问的机器狗">
+          <circle cx="80" cy="84" r="64" fill="var(--accent-wash)"/>
+          <!-- Animated sound waves -->
+          <path class="wave-1" d="M22 64 Q12 80 22 96" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+          <path class="wave-2" d="M12 54 Q0 80 12 106" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="wave-1" d="M138 64 Q148 80 138 96" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round"/>
+          <path class="wave-2" d="M148 54 Q160 80 148 106" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Ears -->
+          <path d="M50 56 L40 30 L64 46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M110 56 L120 30 L96 46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Head -->
+          <rect x="38" y="48" width="84" height="68" rx="26" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/>
+          <rect x="52" y="64" width="56" height="34" rx="13" fill="var(--text)"/>
+          <!-- Curious smiling eyes -->
+          <path d="M64 81 Q70 73 76 81" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M84 81 Q90 73 96 81" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+        <span class="badge accent">竖起耳朵听题中…</span>
       </div>
-      <div class="panel" style="padding:28px; text-align:center;">
-        <span class="badge ok" style="font-size:14px;">第 2 位小考官</span>
-        <h3 style="font-size:26px; margin:14px 0 8px;">自由提问</h3>
-        <p style="margin:0; font-size:16px;">看看它能不能接住你的奇思妙想！</p>
-      </div>
+
+      <button type="button" class="qa-ticket qa-2" data-qa-ticket>
+        <div class="qa-head">
+          <span class="qa-num">2</span>
+          <span class="badge ok" data-qa-status>等待提问</span>
+        </div>
+        <h3 style="font-size:26px; margin:2px 0 0;">第 2 位小考官</h3>
+        <p style="margin:0; font-size:16px; color:var(--text); opacity:0.82;">看看它能不能接住你的奇思妙想！</p>
+      </button>
     </div>
 
-    <div class="panel-plain" style="margin-top:20px; padding:16px;">
-      <div class="row" style="justify-content:space-around; text-align:center; font-size:16px;">
-        <div><strong>① 听见声波</strong></div>
-        <div style="color:var(--accent); font-weight:700;">→</div>
-        <div><strong>② 词语接龙想答案</strong></div>
-        <div style="color:var(--accent); font-weight:700;">→</div>
-        <div><strong>③ 开口说出来</strong></div>
-      </div>
+    <div class="qa-topics" aria-label="提问灵感方向">
+      <span class="badge">灵感方向：</span>
+      <span class="badge accent">科普十万个为什么</span>
+      <span class="badge ok">脑筋急转弯</span>
+      <span class="badge warn">趣味数学题</span>
+      <span class="badge accent">现场编一个小故事</span>
+    </div>
+
+    <div class="qa-flow" aria-label="机器狗回答问题的三个步骤">
+      <div class="flow-step"><span>1</span> 听见声波</div>
+      <svg viewBox="0 0 46 18" width="44" height="18" aria-hidden="true"><path d="M3 12 Q22 3 39 10 M34 5 L41 10 L34 15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="flow-step"><span>2</span> 词语接龙想答案</div>
+      <svg viewBox="0 0 46 18" width="44" height="18" aria-hidden="true"><path d="M3 12 Q22 3 39 10 M34 5 L41 10 L34 15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="flow-step"><span>3</span> 开口说出来</div>
     </div>
   </section>
 
@@ -628,10 +1204,10 @@ canvas.sim {
     <span class="kicker">第三站 · 站立与平衡仿真</span>
     <h2>推它一下为什么不倒？秘密是“救回重心”！</h2>
 
-    <div class="grid-2-wide">
-      <div class="viz-box">
-        <canvas id="balCanvas" class="sim" width="540" height="290" aria-label="机器狗重心与陀螺仪平衡仿真"></canvas>
-        <div class="telemetry" style="width:100%;">
+    <div class="grid-2-wide" style="align-items:center;">
+      <div class="sim-col">
+        <canvas id="balCanvas" class="sim" width="540" height="292" aria-label="机器狗重心与陀螺仪平衡仿真"></canvas>
+        <div class="telemetry-pill">
           <div class="metric">
             <div class="m-label">身体倾斜角</div>
             <div class="m-val" id="balAngle">0.0°</div>
@@ -647,21 +1223,29 @@ canvas.sim {
         </div>
       </div>
 
-      <div class="panel stack">
-        <h3>动手推一推</h3>
-        <div class="row">
-          <button class="primary" id="pushRightBtn">👉 向右推一下</button>
-          <button class="primary" id="pushLeftBtn">👈 向左推一下</button>
+      <div class="stack" style="gap:18px; padding:4px 0;">
+        <div>
+          <h3 style="font-size:21px; margin-bottom:10px;">动手推一推</h3>
+          <div class="row">
+            <button class="primary" id="pushLeftBtn" style="padding:10px 22px;">← 向左推一下</button>
+            <button class="primary" id="pushRightBtn" style="padding:10px 22px;">向右推一下 →</button>
+          </div>
         </div>
+
         <div class="row">
-          <button id="toggleImuBtn" class="active-tab">自动平衡：已开启</button>
-          <button id="resetBalBtn">扶它站好</button>
+          <button id="toggleImuBtn" class="active-tab"><span class="status-dot"></span>自动平衡：已开启</button>
+          <button id="resetBalBtn">↺ 扶它站好</button>
         </div>
-        <div class="stack" style="gap:4px;">
-          <label for="slopeSlider">地面坡度：<span id="slopeVal">0°（平地）</span></label>
+
+        <div class="console-block">
+          <div class="row" style="justify-content:space-between;">
+            <label for="slopeSlider">地面坡度</label>
+            <span id="slopeVal" style="font-family:var(--mono); font-weight:700; color:var(--accent);">0°（平地）</span>
+          </div>
           <input type="range" id="slopeSlider" min="-16" max="16" value="0">
         </div>
-        <div class="panel-plain" style="font-size:15px;">
+
+        <div class="part-look">
           <strong style="color:var(--bad);">红点（重心）</strong>落在<strong style="color:var(--ok);">绿色区域</strong>里就不会倒。<br>
           陀螺仪 0.002 秒发现歪了，立刻指挥四条腿把重心拉回来！
         </div>
@@ -669,30 +1253,62 @@ canvas.sim {
     </div>
   </section>
 
-  <!-- SLIDE 8: HOW WE TRAIN ROBOTS (MICRODUCK & SIM2REAL) -->
+  <!-- SLIDE 7: HOW WE TRAIN ROBOTS (MICRODUCK & SIM2REAL) -->
   <section class="slide" data-title="7. 科学家怎么教机器人学动作？" data-min="2">
     <span class="kicker">第三站 · 强化学习（Sim2Real）</span>
     <h2>动作不是写死的，是它在电脑里“自己练出来的”！</h2>
 
-    <div class="grid-3" style="margin-top:16px;">
-      <div class="panel stack" style="gap:10px; padding:20px;">
-        <span class="badge accent">第 1 步 · 给分规则</span>
-        <h3 style="margin:0; font-size:21px;">发“电子小零食”</h3>
-        <p style="font-size:16px; margin:0;">走得远、抬起爪子就<strong>加分</strong>，摔倒就<strong>扣分</strong>。</p>
-      </div>
-      <div class="panel stack" style="gap:10px; padding:20px;">
-        <span class="badge ok">第 2 步 · 电脑里试错</span>
-        <h3 style="margin:0; font-size:21px;">几千只一起进化</h3>
-        <p style="font-size:16px; margin:0;">一次放出一大群虚拟机器狗狂摔猛练，挑<strong>学霸</strong>当老师！</p>
-      </div>
-      <div class="panel stack" style="gap:10px; padding:20px;">
-        <span class="badge warn">第 3 步 · 装进真狗</span>
-        <h3 style="margin:0; font-size:21px;">真狗秒会新特技</h3>
-        <p style="font-size:16px; margin:0;">把练好的大脑传给真机器狗，直接上场表演！</p>
+    <div class="arc-wrap">
+      <svg class="arc-svg" viewBox="0 0 1090 280" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M235 126 Q380 58 492 92" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" opacity="0.55"/>
+        <path d="M482 82 L496 93 L480 99" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+        <path d="M608 92 Q745 28 855 62" fill="none" stroke="var(--ok)" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" opacity="0.6"/>
+        <path d="M845 52 L859 63 L843 69" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+      </svg>
+
+      <div class="arc-grid">
+        <div class="arc-step">
+          <div class="arc-medallion wash-accent">
+            <svg viewBox="0 0 56 56" width="52" height="52" aria-hidden="true">
+              <path d="M28 8 L33.8 20 L47 22 L37.4 31.4 L39.8 44.6 L28 38.4 L16.2 44.6 L18.6 31.4 L9 22 L22.2 20 Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="badge accent">01 · 给分规则</span>
+          <h3>发“电子小零食”</h3>
+          <p>走得远、抬起爪子就<strong>加分</strong>，摔倒就<strong>扣分</strong>。</p>
+        </div>
+
+        <div class="arc-step">
+          <div class="arc-medallion wash-ok">
+            <svg viewBox="0 0 56 56" width="52" height="52" aria-hidden="true">
+              <rect x="8" y="13" width="16" height="12" rx="5" fill="var(--surface)" stroke="var(--ok)" stroke-width="2.6"/>
+              <rect x="32" y="13" width="16" height="12" rx="5" fill="var(--surface)" stroke="var(--ok)" stroke-width="2.6"/>
+              <rect x="17" y="31" width="22" height="14" rx="6" fill="var(--ok)" stroke="var(--ok)" stroke-width="2.6"/>
+              <circle cx="28" cy="38" r="2.6" fill="var(--surface)"/>
+            </svg>
+          </div>
+          <span class="badge ok">02 · 电脑里试错</span>
+          <h3>几千只一起进化</h3>
+          <p>一次放出一大群虚拟机器狗狂摔猛练，挑<strong>学霸</strong>当老师！</p>
+        </div>
+
+        <div class="arc-step">
+          <div class="arc-medallion wash-warn">
+            <svg viewBox="0 0 56 56" width="52" height="52" aria-hidden="true">
+              <path d="M16 20 C22 12 34 12 40 20" fill="none" stroke="var(--warn)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M21 26 C25 21 31 21 35 26" fill="none" stroke="var(--warn)" stroke-width="3" stroke-linecap="round"/>
+              <rect x="14" y="32" width="28" height="15" rx="7.5" fill="var(--surface)" stroke="var(--warn)" stroke-width="3"/>
+              <circle cx="34" cy="39.5" r="2.6" fill="var(--warn)"/>
+            </svg>
+          </div>
+          <span class="badge warn">03 · 装进真狗</span>
+          <h3>真狗秒会新特技</h3>
+          <p>把练好的大脑传给真机器狗，直接上场表演！</p>
+        </div>
       </div>
     </div>
 
-    <div class="row" style="margin-top:20px; justify-content:space-between;">
+    <div class="ref-strip">
       <span style="font-size:15px; color:var(--muted);">开源参考：MicroDuck 一次在电脑里训练 4,096 只虚拟小鸭子</span>
       <div class="row">
         <a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button" class="small">↗ MicroDuck 3D 仿真</button></a>
@@ -701,35 +1317,35 @@ canvas.sim {
     </div>
   </section>
 
-  <!-- SLIDE 9: REAL LIVE 16-DOG PHYSICS + RL EVOLUTION LAB -->
+  <!-- SLIDE 8: REAL LIVE 16-DOG PHYSICS + RL EVOLUTION LAB -->
   <section class="slide" data-title="8. 现场 AI 驯狗实验室" data-min="6">
     <span class="kicker">第三站 · 16 只机器狗真实物理实时训练</span>
     <h2>现场训练机器狗：看它摔倒几百次学会新动作！</h2>
 
-    <div class="grid-2-wide">
-      <div class="viz-box" style="padding:10px; gap:8px;">
-        <canvas id="rlCanvas" class="sim" width="560" height="252" aria-label="16只机器狗真实物理并行进化训练场"></canvas>
-        <div style="width:100%; display:grid; grid-template-columns: 1.2fr 1fr; gap:8px; align-items:stretch;">
-          <canvas id="rlChart" class="sim" width="290" height="74" aria-label="每一代训练得分进化曲线"></canvas>
-          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:6px;">
-            <div class="metric" style="padding:6px 6px;">
-              <div class="m-label" id="rlGenLbl" style="white-space:nowrap;">训练代数</div>
-              <div class="m-val" id="rlGenVal" style="font-size:15px; white-space:nowrap;">1 代</div>
+    <div class="grid-2-wide" style="align-items:start;">
+      <div class="sim-col">
+        <canvas id="rlCanvas" class="sim" width="560" height="258" aria-label="16只机器狗真实物理并行进化训练场"></canvas>
+        <div style="width:100%; display:grid; grid-template-columns: 1.05fr 1.15fr; gap:10px; align-items:stretch;">
+          <canvas id="rlChart" class="sim" width="290" height="72" aria-label="每一代训练得分进化曲线"></canvas>
+          <div class="telemetry-pill" style="align-items:center; border-radius:20px;">
+            <div class="metric" style="padding:2px 6px;">
+              <div class="m-label" id="rlGenLbl">训练代数</div>
+              <div class="m-val" id="rlGenVal" style="font-size:15px;">1 代</div>
             </div>
-            <div class="metric" style="padding:6px 6px;">
-              <div class="m-label" style="white-space:nowrap;">累计摔倒</div>
-              <div class="m-val" id="rlFallsVal" style="font-size:15px; color:var(--bad); white-space:nowrap;">0 次</div>
+            <div class="metric" style="padding:2px 6px;">
+              <div class="m-label">累计摔倒</div>
+              <div class="m-val" id="rlFallsVal" style="font-size:15px; color:var(--bad);">0 次</div>
             </div>
-            <div class="metric" style="padding:6px 6px;">
-              <div class="m-label" style="white-space:nowrap;">学霸最高分</div>
-              <div class="m-val" id="rlBestVal" style="font-size:15px; color:var(--accent); white-space:nowrap;">--</div>
+            <div class="metric" style="padding:2px 6px;">
+              <div class="m-label">学霸最高分</div>
+              <div class="m-val" id="rlBestVal" style="font-size:15px; color:var(--accent);">--</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="panel stack" style="gap:9px; padding:12px 14px;">
-        <div class="row" id="rlTasks" style="gap:6px;">
+      <div class="stack" style="gap:12px;">
+        <div class="seg-bar" id="rlTasks">
           <button class="small active-tab" data-task="walk">① 向前稳稳走</button>
           <button class="small" data-task="bow">② 抬前爪作揖</button>
           <button class="small" data-task="jump">③ 原地起跳</button>
@@ -739,65 +1355,108 @@ canvas.sim {
           <button class="primary small" id="rlPlayBtn">⏸ 暂停</button>
           <button class="small" id="rlFast20Btn">⏩ +20 代</button>
           <button class="small" id="rlFast100Btn">⚡ +100 代</button>
-          <button class="small" id="rlSoloBtn">🔍 近看学霸</button>
-          <button class="small" id="rlResetBtn">🔄 重置</button>
+          <button class="small" id="rlSoloBtn">◎ 近看学霸</button>
+          <button class="small" id="rlResetBtn">↺ 重置</button>
         </div>
 
-        <div class="panel-plain stack" style="gap:6px; padding:10px 12px;">
+        <div class="console-block">
           <div class="row" style="justify-content:space-between;">
-            <strong style="font-size:13px;">打分规则（Reward）</strong>
-            <button class="small danger" id="rlHackBtn">😈 关掉防摔（奖励漏洞）</button>
+            <strong style="font-size:14px;">打分规则（Reward）</strong>
+            <button class="small danger" id="rlHackBtn">关掉防摔（奖励漏洞）</button>
           </div>
-          <label for="rwGoal" style="font-size:12px;">完成动作加分：<span id="rwGoalVal">100%</span></label>
+          <label for="rwGoal" style="font-size:12.5px;">完成动作加分：<span id="rwGoalVal" style="font-family:var(--mono); color:var(--accent);">100%</span></label>
           <input type="range" id="rwGoal" min="0" max="150" step="10" value="100">
-          <label for="rwStable" style="font-size:12px;">不摔倒加分：<span id="rwStableVal">100%</span></label>
+          <label for="rwStable" style="font-size:12.5px;">不摔倒加分：<span id="rwStableVal" style="font-family:var(--mono); color:var(--ok);">100%</span></label>
           <input type="range" id="rwStable" min="0" max="150" step="10" value="100">
-          <label for="rwEnergy" style="font-size:12px;">省电温柔：<span id="rwEnergyVal">40%</span></label>
+          <label for="rwEnergy" style="font-size:12.5px;">省电温柔：<span id="rwEnergyVal" style="font-family:var(--mono); color:var(--muted);">40%</span></label>
           <input type="range" id="rwEnergy" min="0" max="100" step="10" value="40">
         </div>
 
         <div class="row" style="justify-content:space-between;">
-          <span id="rlInsight" style="font-size:13px; color:var(--muted); flex:1;">第 1 代：16 只机器狗正在随机乱试…</span>
-          <button class="small primary" id="rlDeployBtn" style="white-space:nowrap;">🤖 装进真狗！</button>
+          <span id="rlInsight" style="font-size:13.5px; color:var(--muted); flex:1;">第 1 代：16 只机器狗正在随机乱试…</span>
+          <button class="small primary" id="rlDeployBtn" style="white-space:nowrap;">装进真狗！</button>
         </div>
-        <div id="rlSim2RealBanner" class="panel-plain" style="display:none; padding:8px 10px; background:var(--ok-soft); border-color:var(--ok); font-size:13px;">
-          <strong style="color:var(--ok);">Sim2Real 完成！</strong> <span id="rlDeployText"></span>
+        <div id="rlSim2RealBanner" class="part-look" style="display:none; padding:10px 14px; font-size:13.5px;">
+          <strong>Sim2Real 完成！</strong> <span id="rlDeployText"></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 10: FUTURE APPLICATIONS & CLOSING -->
+  <!-- SLIDE 9: FUTURE APPLICATIONS & CLOSING -->
   <section class="slide" data-title="9. 未来猜想 & 元旦快乐！" data-min="3">
     <span class="kicker">第四站 · 科学向善</span>
     <h2>除了陪我们玩，机器狗还能帮哪些大忙？</h2>
 
     <div class="grid-4" style="margin-top:16px;">
-      <div class="panel">
+      <div class="future-arch wash-bad">
+        <div class="f-disc">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <path d="M16 5 L26 25 H6 Z" fill="none" stroke="var(--bad)" stroke-width="2.6" stroke-linejoin="round"/>
+            <line x1="16" y1="13" x2="16" y2="18" stroke="var(--bad)" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="16" cy="21.5" r="1.4" fill="var(--bad)"/>
+          </svg>
+        </div>
         <span class="badge bad">危险救援</span>
-        <h3 style="margin-top:10px;">地震火场侦察</h3>
-        <p style="font-size:15px; margin:0;">替消防员钻废墟找人。</p>
+        <h3>地震火场侦察</h3>
+        <p>替消防员钻进废墟和浓烟找人。</p>
       </div>
-      <div class="panel">
+
+      <div class="future-arch wash-ok">
+        <div class="f-disc">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <path d="M16 26 C16 26 6 19.5 6 12.5 C6 8.8 9 6 12.4 6 C14.5 6 16 7.4 16 7.4 C16 7.4 17.5 6 19.6 6 C23 6 26 8.8 26 12.5 C26 19.5 16 26 16 26 Z" fill="none" stroke="var(--ok)" stroke-width="2.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <span class="badge ok">温暖陪伴</span>
-        <h3 style="margin-top:10px;">电子导盲犬</h3>
-        <p style="font-size:15px; margin:0;">认路看红绿灯，带视障朋友出行。</p>
+        <h3>电子导盲犬</h3>
+        <p>认路看红绿灯，带视障朋友安全出行。</p>
       </div>
-      <div class="panel">
+
+      <div class="future-arch wash-accent">
+        <div class="f-disc">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <circle cx="16" cy="16" r="8" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+            <ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-24 16 16)" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+          </svg>
+        </div>
         <span class="badge accent">极限探险</span>
-        <h3 style="margin-top:10px;">南极与火星</h3>
-        <p style="font-size:15px; margin:0;">翻越岩石坡，替科学家探路。</p>
+        <h3>南极与火星</h3>
+        <p>翻越陡峭岩石坡，替科学家去探路。</p>
       </div>
-      <div class="panel">
+
+      <div class="future-arch wash-warn">
+        <div class="f-disc">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <path d="M18 4 L8 18 H16 L14 28 L24 14 H16 Z" fill="none" stroke="var(--warn)" stroke-width="2.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <span class="badge warn">巡检能手</span>
-        <h3 style="margin-top:10px;">电站与隧道</h3>
-        <p style="font-size:15px; margin:0;">每天走几万步检查线路安全。</p>
+        <h3>电站与隧道</h3>
+        <p>每天走几万步检查线路与管道安全。</p>
       </div>
     </div>
 
-    <div class="panel" style="margin-top:20px; text-align:center; padding:18px;">
-      <strong style="font-size:20px; color:var(--accent);">祝三年级的同学们元旦快乐！</strong>
-      <div style="font-size:15px; color:var(--muted); margin-top:6px;">如果你是小小发明家，你想教机器狗学会什么新本领？</div>
+    <div class="closing-wave">
+      <div>
+        <strong>祝三年级的同学们元旦快乐！</strong>
+        <div class="sub">如果你是小小发明家，你想教机器狗学会什么新本领？</div>
+      </div>
+      <svg viewBox="0 0 132 70" width="132" height="70" aria-hidden="true" style="flex-shrink:0;">
+        <!-- Subtle geometric star accents -->
+        <circle cx="16" cy="14" r="3" fill="var(--accent-contrast)" opacity="0.5"/>
+        <circle cx="122" cy="16" r="3.5" fill="var(--accent-contrast)" opacity="0.55"/>
+        <path d="M108 8 L110 3 L112 8 L117 10 L112 12 L110 17 L108 12 L103 10 Z" fill="var(--accent-contrast)" opacity="0.65"/>
+        <!-- Happy waving Weilan dog silhouette -->
+        <path d="M26 44 L18 58" stroke="var(--accent-contrast)" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M44 44 L38 58" stroke="var(--accent-contrast)" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M72 44 L80 58" stroke="var(--accent-contrast)" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M88 40 L110 24" stroke="var(--accent-contrast)" stroke-width="5.5" stroke-linecap="round"/>
+        <rect x="24" y="28" width="58" height="20" rx="10" fill="var(--accent-contrast)"/>
+        <rect x="74" y="14" width="28" height="20" rx="8" fill="var(--accent-contrast)"/>
+        <circle cx="92" cy="23" r="2.8" fill="var(--accent)"/>
+        <path d="M24 34 Q14 26 16 18" fill="none" stroke="var(--accent-contrast)" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
     </div>
   </section>
 
@@ -805,7 +1464,7 @@ canvas.sim {
 
 <!-- Table of Contents Drawer -->
 <aside class="toc-panel" id="tocPanel" aria-label="幻灯片目录">
-  <div style="font-weight:700; font-size:14px; margin-bottom:8px; padding:0 4px;">跳转至任意页面（共 10 页 · 30 分钟）</div>
+  <div style="font-weight:700; font-size:14px; margin-bottom:8px; padding:0 4px;">跳转至任意页面（共 9 页 · 30 分钟）</div>
   <div id="tocList"></div>
 </aside>
 
@@ -818,6 +1477,7 @@ canvas.sim {
   </div>
 
   <div class="bar-group">
+    <nav class="dot-nav" id="dotNav" aria-label="幻灯片页码快捷切换"></nav>
     <span class="timer-pill" id="timerDisplay" title="30分钟倒计时">30:00</span>
     <button id="timerToggleBtn" class="small">开始计时</button>
     <button id="timerResetBtn" class="small">重置</button>
@@ -845,6 +1505,7 @@ canvas.sim {
   const nextBtn = document.getElementById('nextBtn');
   const tocPanel = document.getElementById('tocPanel');
   const tocList = document.getElementById('tocList');
+  const dotNav = document.getElementById('dotNav');
   const tocBtn = document.getElementById('tocBtn');
   const fsBtn = document.getElementById('fsBtn');
   const themeBtn = document.getElementById('themeBtn');
@@ -871,13 +1532,20 @@ canvas.sim {
   window.addEventListener('resize', fitSlideToViewport);
   document.addEventListener('fullscreenchange', () => setTimeout(fitSlideToViewport, 60));
 
-  // Build TOC
+  // Build TOC & interactive bottom pill dots
   slides.forEach((s, idx) => {
     const b = document.createElement('button');
     b.className = 'toc-item';
     b.textContent = `${s.dataset.title}（约${s.dataset.min}分钟）`;
     b.addEventListener('click', () => { showSlide(idx); tocPanel.classList.remove('open'); });
     tocList.appendChild(b);
+
+    const d = document.createElement('button');
+    d.className = 'slide-dot';
+    d.setAttribute('aria-label', `跳至第 ${idx + 1} 页：${s.dataset.title}`);
+    d.title = s.dataset.title;
+    d.addEventListener('click', () => showSlide(idx));
+    dotNav.appendChild(d);
   });
 
   function showSlide(n) {
@@ -891,6 +1559,7 @@ canvas.sim {
     prevBtn.disabled = cur === 0;
     nextBtn.disabled = cur === slides.length - 1;
     [...tocList.children].forEach((el, k) => el.classList.toggle('current', k === cur));
+    [...dotNav.children].forEach((el, k) => el.classList.toggle('active', k === cur));
     location.hash = `slide-${cur + 1}`;
     fitSlideToViewport();
     requestAnimationFrame(fitSlideToViewport);
@@ -900,10 +1569,24 @@ canvas.sim {
   prevBtn.addEventListener('click', () => showSlide(cur - 1));
   nextBtn.addEventListener('click', () => showSlide(cur + 1));
   startDeckBtn.addEventListener('click', () => showSlide(1));
-  tocBtn.addEventListener('click', () => tocPanel.classList.toggle('open'));
+  tocBtn.addEventListener('click', e => { e.stopPropagation(); tocPanel.classList.toggle('open'); });
+  document.addEventListener('click', e => {
+    if (tocPanel.classList.contains('open') && !tocPanel.contains(e.target) && e.target !== tocBtn) {
+      tocPanel.classList.remove('open');
+    }
+  });
 
   document.querySelectorAll('[data-jump]').forEach(btn => {
     btn.addEventListener('click', () => showSlide(Number(btn.dataset.jump)));
+  });
+
+  // Slide 5 interactive challenger check-in toggle
+  document.querySelectorAll('[data-qa-ticket]').forEach(ticket => {
+    ticket.addEventListener('click', () => {
+      const done = ticket.classList.toggle('done');
+      const status = ticket.querySelector('[data-qa-status]');
+      if (status) status.textContent = done ? '已提问 ✓' : '等待提问';
+    });
   });
 
   document.addEventListener('keydown', e => {
@@ -920,10 +1603,11 @@ canvas.sim {
     }
   });
 
-  // Theme toggle (persisted)
+  // Theme toggle (persisted + respects prefers-color-scheme)
   const root = document.documentElement;
   const savedTheme = localStorage.getItem('weilan-deck-theme');
   if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  else if (matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
   themeBtn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
@@ -1025,15 +1709,14 @@ canvas.sim {
     partBtns.forEach(b => b.classList.toggle('active-tab', b.dataset.part === key));
     partDetail.innerHTML = `
       <div><span class="badge accent">${esc(p.tag)}</span></div>
-      <h3 style="font-size:22px; margin:0;">${esc(p.title)}</h3>
-      <div class="panel-plain" style="padding:12px;">
-        <div style="font-size:13px; color:var(--muted);">相当于人类身上的：</div>
-        <div style="font-size:16px; font-weight:700; margin-top:2px;">${esc(p.human)}</div>
+      <h3 style="font-size:25px; margin:0; line-height:1.25;">${esc(p.title)}</h3>
+      <div class="part-analogy">
+        <span class="a-lbl">相当于人类身上的</span>
+        <span class="a-val">${esc(p.human)}</span>
       </div>
-      <p style="color:var(--text); font-size:16px; margin:0;">${esc(p.what)}</p>
-      <div class="panel-plain" style="padding:12px; background:var(--ok-soft); border-color:transparent;">
-        <strong style="color:var(--ok);">看真狗找一找：</strong>
-        <span style="font-size:15px;">${esc(p.look)}</span>
+      <p style="color:var(--text); font-size:16.5px; margin:0; line-height:1.65;">${esc(p.what)}</p>
+      <div class="part-look">
+        <strong>看真狗找一找：</strong>${esc(p.look)}
       </div>`;
   }
   hotspots.forEach(h => {
@@ -1190,7 +1873,7 @@ canvas.sim {
   document.getElementById('resetBalBtn').addEventListener('click', resetBalance);
   toggleImuBtn.addEventListener('click', () => {
     bal.imuOn = !bal.imuOn;
-    toggleImuBtn.textContent = bal.imuOn ? '自动平衡：已开启' : '自动平衡：已关闭（危险！）';
+    toggleImuBtn.innerHTML = `<span class="status-dot"></span>${bal.imuOn ? '自动平衡：已开启' : '自动平衡：已关闭（危险！）'}`;
     toggleImuBtn.classList.toggle('active-tab', bal.imuOn);
     toggleImuBtn.classList.toggle('danger', !bal.imuOn);
     balHzEl.textContent = bal.imuOn ? '500 次/秒' : '0 次/秒（关闭）';
@@ -1293,30 +1976,51 @@ canvas.sim {
     draw2SegLeg(lHipX, lHipY, lx, ly, -1);
     draw2SegLeg(rHipX, rHipY, rx, ry, 1);
 
-    // Body box (front-facing robot dog view)
+    // Body & cute front-facing Weilan robot dog head
     bCtx.save();
     bCtx.translate(bx, by);
     bCtx.rotate(bodyAngle);
+    const accentSoft = cs.getPropertyValue('--accent-soft').trim();
+    // Cute triangular robot-dog ears
+    bCtx.fillStyle = accentSoft;
+    bCtx.strokeStyle = bal.fallen ? bad : accent;
+    bCtx.lineWidth = 3.2;
+    bCtx.lineJoin = 'round';
+    bCtx.beginPath(); bCtx.moveTo(-42, -30); bCtx.lineTo(-52, -52); bCtx.lineTo(-24, -34); bCtx.closePath(); bCtx.fill(); bCtx.stroke();
+    bCtx.beginPath(); bCtx.moveTo(42, -30); bCtx.lineTo(52, -52); bCtx.lineTo(24, -34); bCtx.closePath(); bCtx.fill(); bCtx.stroke();
+
+    // Rounded chassis
     bCtx.fillStyle = cs.getPropertyValue('--surface').trim();
     bCtx.strokeStyle = bal.fallen ? bad : accent;
     bCtx.lineWidth = 4;
     bCtx.beginPath();
-    bCtx.roundRect(-58, -32, 116, 56, 14);
+    bCtx.roundRect(-58, -32, 116, 56, 20);
     bCtx.fill(); bCtx.stroke();
 
     // Face visor
     bCtx.fillStyle = text;
-    bCtx.beginPath(); bCtx.roundRect(-34, -22, 68, 28, 8); bCtx.fill();
-    // Eyes react to tilt/fall
-    bCtx.fillStyle = bal.fallen ? bad : Math.abs(bal.theta) > 0.14 ? warn : accent;
-    bCtx.beginPath(); bCtx.arc(-14, -8, 5, 0, Math.PI * 2); bCtx.arc(14, -8, 5, 0, Math.PI * 2); bCtx.fill();
+    bCtx.beginPath(); bCtx.roundRect(-36, -22, 72, 30, 12); bCtx.fill();
+    // Expressive eyes react to tilt/fall
+    if (bal.fallen) {
+      bCtx.strokeStyle = bad; bCtx.lineWidth = 3; bCtx.lineCap = 'round';
+      for (const ex of [-14, 14]) {
+        bCtx.beginPath(); bCtx.moveTo(ex - 4, -11); bCtx.lineTo(ex + 4, -3); bCtx.moveTo(ex + 4, -11); bCtx.lineTo(ex - 4, -3); bCtx.stroke();
+      }
+    } else if (Math.abs(bal.theta) > 0.14) {
+      bCtx.fillStyle = warn;
+      bCtx.beginPath(); bCtx.arc(-14, -7, 5.5, 0, Math.PI * 2); bCtx.arc(14, -7, 5.5, 0, Math.PI * 2); bCtx.fill();
+    } else {
+      bCtx.strokeStyle = accent; bCtx.lineWidth = 3.2; bCtx.lineCap = 'round';
+      bCtx.beginPath(); bCtx.arc(-14, -5, 6, Math.PI * 1.15, Math.PI * 1.85); bCtx.stroke();
+      bCtx.beginPath(); bCtx.arc(14, -5, 6, Math.PI * 1.15, Math.PI * 1.85); bCtx.stroke();
+    }
 
     // IMU indicator
     if (bal.imuOn && Math.abs(bal.theta) > 0.05 && !bal.fallen) {
       bCtx.fillStyle = ok;
       bCtx.font = 'bold 12px sans-serif';
       bCtx.textAlign = 'center';
-      bCtx.fillText('IMU 纠正中!', 0, -40);
+      bCtx.fillText('IMU 纠正中!', 0, -56);
     }
     bCtx.restore();
 
@@ -1877,7 +2581,7 @@ canvas.sim {
   document.getElementById('rlResetBtn').addEventListener('click', () => rlInitTask(rl.task));
   rlSoloBtn.addEventListener('click', () => {
     rl.solo = !rl.solo;
-    rlSoloBtn.textContent = rl.solo ? '👁 看全部 16 只' : '🔍 近看学霸';
+    rlSoloBtn.textContent = rl.solo ? '◎ 看全部 16 只' : '◎ 近看学霸';
     rlSoloBtn.classList.toggle('active-tab', rl.solo);
   });
   [rwGoalEl, rwStableEl, rwEnergyEl].forEach(el => el.addEventListener('input', rlGetRw));
@@ -1885,12 +2589,12 @@ canvas.sim {
     const isHacked = Number(rwStableEl.value) === 0;
     if (isHacked) {
       rwGoalEl.value = 100; rwStableEl.value = 100; rwEnergyEl.value = 40;
-      rlHackBtn.textContent = '😈 关掉防摔（奖励漏洞）';
+      rlHackBtn.textContent = '关掉防摔（奖励漏洞）';
       rlHackBtn.classList.add('danger');
       rlHackBtn.classList.remove('active-tab');
     } else {
       rwGoalEl.value = 140; rwStableEl.value = 0; rwEnergyEl.value = 0;
-      rlHackBtn.textContent = '✅ 恢复正常规则';
+      rlHackBtn.textContent = '恢复正常规则';
       rlHackBtn.classList.remove('danger');
       rlHackBtn.classList.add('active-tab');
     }
@@ -1935,9 +2639,15 @@ canvas.sim {
     }
   }
 
-  // Restore hash slide if opened with #slide-N
-  const m = location.hash.match(/^#slide-(\d+)$/);
-  showSlide(m ? Number(m[1]) - 1 : 0);
+  // Restore hash slide if opened with #slide-N and sync on hashchange
+  function syncFromHash() {
+    const m = location.hash.match(/^#slide-(\d+)$/);
+    const idx = m ? Number(m[1]) - 1 : 0;
+    if (idx !== cur || !slides[cur].classList.contains('active')) showSlide(idx);
+  }
+  window.addEventListener('hashchange', syncFromHash);
+  const initM = location.hash.match(/^#slide-(\d+)$/);
+  showSlide(initM ? Number(initM[1]) - 1 : 0);
   renderTimer();
 })();
 </script>
